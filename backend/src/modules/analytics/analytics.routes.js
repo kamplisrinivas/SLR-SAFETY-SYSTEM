@@ -18,6 +18,7 @@ router.get(
   authorize(
     'MANAGEMENT',
     'EMPLOYEE',
+    'ADMIN',
     'SAFETY_ADMIN'
   ),
   analyticsController.getDashboardSummary
@@ -32,6 +33,7 @@ router.get(
   authorize(
     'MANAGEMENT',
     'SAFETY_ADMIN',
+    'ADMIN',
     'EMPLOYEE',
     'SAFETY_AUDITOR'
   ),
@@ -47,6 +49,7 @@ router.get(
   authorize(
     'MANAGEMENT',
     'SAFETY_ADMIN',
+    'ADMIN',
     'EMPLOYEE',
     'SAFETY_AUDITOR'
   ),
@@ -61,6 +64,7 @@ router.get(
   authenticate,
   authorize(
     'MANAGEMENT',
+    'ADMIN',
     'SAFETY_ADMIN',
     'EMPLOYEE',
     'SAFETY_AUDITOR'

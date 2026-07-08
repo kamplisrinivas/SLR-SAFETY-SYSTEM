@@ -17,6 +17,7 @@ import AIAssistant from "../components/AIAssistant";
 import Select from "react-select";
 import { FiX } from "react-icons/fi";
 import { AiOutlineFileAdd } from "react-icons/ai";
+import { FiImage } from "react-icons/fi";
 
 
 /* =========================
@@ -81,7 +82,7 @@ const CAUSE_OPTIONS = [
   "Process Deviation",
   "Poor Training",
   "Lack of Supervision",
-  "Unsafe Condition",
+  
   "Contact with Chemical",
   "Contact with flammable material",
   "Contact with foreign particles",
@@ -108,6 +109,11 @@ const CAUSE_OPTIONS = [
   "Musculoskeletal Disorder",
   "Other",
 ];
+
+
+
+const loggedInUser = JSON.parse(localStorage.getItem("user") || "{}");
+console.log("Logged In User:", loggedInUser);
 
 /* =========================
    STAT CARD
@@ -462,59 +468,6 @@ function AuditModal({
       />
     </div>
 
-    {/* Corrective Action */}
-    <div style={{ gridColumn: "1 / span 2" }}>
-      <FieldLabel required>Corrective Action</FieldLabel>
-      <textarea
-        name="correctiveAction"
-        value={form.correctiveAction || ""}
-        onChange={onChange}
-        rows={3}
-        placeholder="Describe corrective actions..."
-        style={textareaStyle}
-      />
-    </div>
-
-    <div>
-  <FieldLabel required>Responsible Person</FieldLabel>
-
-  <Select
-    isMulti
-    placeholder="Select Responsible Person"
-    options={filteredEmployees.map((emp) => ({
-      value: emp.id,
-      label: `${emp.name} (${emp.employeeId})`,
-    }))}
-    value={filteredEmployees
-      .filter((emp) =>
-        (form.responsiblePersons || []).includes(emp.id)
-      )
-      .map((emp) => ({
-        value: emp.id,
-        label: `${emp.employeeName} (${emp.employeeId})`,
-      }))}
-    onChange={(selected) =>
-      setForm((prev) => ({
-        ...prev,
-        responsiblePersons:
-          selected?.map((s) => s.value) || [],
-      }))
-    }
-  />
-</div>
-
-    {/* Target Date */}
-    <div>
-      <FieldLabel>Target Date</FieldLabel>
-      <input
-        type="date"
-        name="targetDate"
-        value={form.targetDate || ""}
-        onChange={onChange}
-        style={inputStyle}
-      />
-    </div>
-
     {/* Severity/Priority */}
     <div>
       <FieldLabel required>Severity</FieldLabel>
@@ -532,72 +485,26 @@ function AuditModal({
       </select>
     </div>
 
-    {/* Status */}
-    <div>
-      <FieldLabel required>Status</FieldLabel>
-      <select
-        name="status"
-        value={form.status || ""}
-        onChange={onChange}
-        style={selectStyle}
-      >
-        <option value="Open">Incomplete</option>
-        <option value="Closed">Completed</option>
-      </select>
-    </div>
-
-
-    {/* Image Upload */}
-<div style={{ gridColumn: "1 / span 2" }}>
-  <FieldLabel>Photos</FieldLabel>
-
-  <div
-    style={{
-      border: "2px dashed #D1D5DB",
-      borderRadius: 10,
-      padding: 20,
-      textAlign: "center",
-      background: "#FAFAFA",
-    }}
-  >
-    <input
-      type="file"
-      accept="image/*"
-      multiple
-      onChange={onImageChange}
-      style={{
-        width: "100%",
-      }}
-    />
-
-    <p
-      style={{
-        marginTop: 8,
-        fontSize: 12,
-        color: "#6B7280",
-      }}
-    >
-      Upload one or more images
-    </p>
-  </div>
-</div>
-
     {/* Type of Observation */}
     <div>
-      <FieldLabel>Type of Observation</FieldLabel>
-      <input
-        type="text"
-        name="condition"
-        value={form.condition || ""}
-        onChange={onChange}
-        placeholder="e.g. Unsafe Act"
-        style={inputStyle}
-      />
-    </div>
+  <FieldLabel>Type of Observation</FieldLabel>
 
-    {/* Immediate Causes */}
+  <select
+    name="condition"
+    value={form.condition || ""}
+    onChange={onChange}
+    style={selectStyle}
+  >
+    <option value="">Select Type of Observation</option>
+    <option value="Unsafe Act">Unsafe Act</option>
+    <option value="Unsafe Condition">Unsafe Condition</option>
+  </select>
+</div>
+
+
+     {/* Immediate Causes */}
     <div>
-  <FieldLabel>Immediate Causes</FieldLabel>
+  <FieldLabel>Event Mechanism</FieldLabel>
 
   <Select
     placeholder="Search Causes..."
@@ -643,6 +550,118 @@ function AuditModal({
     </div>
   )}
 </div>
+
+
+    {/* Status */}
+    <div>
+      <FieldLabel required>Status</FieldLabel>
+      <select
+        name="status"
+        value={form.status || ""}
+        onChange={onChange}
+        style={selectStyle}
+      >
+        <option value="Open">Incomplete</option>
+        <option value="Closed">Completed</option>
+      </select>
+    </div>
+
+
+    {/* Corrective Action */}
+    <div style={{ gridColumn: "1 / span 2" }}>
+      <FieldLabel required>Corrective Action</FieldLabel>
+      <textarea
+        name="correctiveAction"
+        value={form.correctiveAction || ""}
+        onChange={onChange}
+        rows={3}
+        placeholder="Describe corrective actions..."
+        style={textareaStyle}
+      />
+    </div>
+
+    <div>
+  <FieldLabel required>Responsible Person</FieldLabel>
+
+  <Select
+  placeholder="Select Responsible Person"
+  options={filteredEmployees.map((emp) => ({
+    value: emp.name,          // Save name instead of ID
+    label: `${emp.name} (${emp.employeeId})`,
+  }))}
+  value={
+    form.responsiblePerson
+      ? {
+          value: form.responsiblePerson,
+          label: form.responsiblePerson,
+        }
+      : null
+  }
+  onChange={(selected) =>
+    setForm((prev) => ({
+      ...prev,
+      responsiblePerson: selected?.value || "",
+    }))
+  }
+/>
+</div>
+
+    {/* Target Date */}
+    <div>
+      <FieldLabel>Target Date</FieldLabel>
+      <input
+        type="date"
+        name="targetDate"
+        value={form.targetDate || ""}
+        onChange={onChange}
+        style={inputStyle}
+      />
+    </div>
+
+    
+
+    
+
+
+    {/* Image Upload */}
+<div style={{ gridColumn: "1 / span 2" }}>
+  <FieldLabel>Photos</FieldLabel>
+
+  <div
+    style={{
+      border: "2px dashed #D1D5DB",
+      borderRadius: 10,
+      padding: 20,
+      textAlign: "center",
+      background: "#FAFAFA",
+    }}
+  >
+    <input
+      type="file"
+      accept="image/*"
+      multiple
+      onChange={onImageChange}
+      style={{
+        width: "100%",
+      }}
+    />
+
+    <p
+      style={{
+        marginTop: 8,
+        fontSize: 12,
+        color: "#6B7280",
+      }}
+    >
+      Upload one or more images
+    </p>
+  </div>
+</div>
+
+    
+    
+
+   
 
     {/* Source */}
     <div style={{ gridColumn: "1 / span 2" }}>
@@ -744,6 +763,7 @@ const EMPTY_FORM = {
   observation: "",
   correctiveAction: "",
   responsiblePerson: "",
+  remark: "",
   targetDate: "",
   priority: "",
   status: "",
@@ -765,6 +785,14 @@ export default function AuditInspection() {
   const [form, setForm] = useState(EMPTY_FORM);
   const fileInputRef = useRef(null);
   const [employees, setEmployees] = useState([]);
+
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
+const [selectedAudit, setSelectedAudit] = useState(null);
+const [remark, setRemark] = useState("");
+const [newStatus, setNewStatus] = useState("");
+const [completionTargetDate, setCompletionTargetDate] = useState("");
+const [completionPhotos, setCompletionPhotos] = useState([]);
+const [adminRemark, setAdminRemark] = useState("");
 
   //console.log("FORM =", form);
 //console.log("DEPARTMENTS =", departments);
@@ -847,6 +875,50 @@ const handleExcelUpload = async (e) => {
     console.log(err);
     alert("Import failed.");
   }
+};
+
+
+const handleUpdate = async () => {
+  try {
+    const formData = new FormData();
+
+    formData.append("remark", remark);
+    formData.append("completionStatus", newStatus);
+    formData.append("completionTargetDate", completionTargetDate);
+
+    completionPhotos.forEach((file) => {
+      formData.append("completionPhotos", file);
+    });
+
+    await API.put(
+      `/audit-inspection/${selectedAudit.id}/status`,
+      formData
+    );
+
+    setShowUpdateModal(false);
+    loadData();
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+
+const approveAudit = async (id) => {
+  await API.put(`/audit-inspection/${id}/approve`);
+  loadData();
+};
+
+const rejectAudit = async (id) => {
+  const adminRemark = prompt("Enter rejection remark");
+
+  if (!adminRemark) return;
+
+  await API.put(`/audit-inspection/${id}/reject`, {
+    adminRemark,
+  });
+
+  loadData();
 };
 
 
@@ -1062,86 +1134,319 @@ console.log("SECTIONS =", sections);
         <h3 style={{ margin: "0 0 12px", fontSize: 14, fontWeight: 600, color: P.text }}>Audit Records</h3>
         <table width="100%" border="1" cellPadding="6" style={{ borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
-            <tr style={{ background: P.bg }}>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Date</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Division</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Department</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Section</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Observation</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Action</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Evidence</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Responsible</th>
-              <th style={{ textAlign: "left", padding: "8px 10px" }}>Status</th>
-            </tr>
-          </thead>
+  <tr style={{ background: P.bg }}>
+    <th>Date</th>
+    <th>Division</th>
+    <th>Department</th>
+    <th>Section</th>
+    <th>Observation</th>
+    <th>Corrective Action</th>
+    <th>Evidence</th>
+    <th>Responsible</th>
+    <th>Status</th>
+    <th>User Remark</th>
+    <th>Completion Evidence</th>
+    <th>Admin Remark</th>
+    <th>Approval</th>
+    <th>Actions</th>
+  </tr>
+</thead>
           <tbody>
-            {data.map((r, i) => (
-              <tr key={i} style={{ borderTop: `1px solid ${P.border}` }}>
-                <td style={{ padding: "8px 10px" }}>{r.date}</td>
-                <td style={{ padding: "8px 10px" }}>{r.division}</td>
-                <td style={{ padding: "8px 10px" }}>
-  {r.department?.name || "-"}
-</td>
+  {data.map((r) => (
+    <tr key={r.id}>
 
-<td style={{ padding: "8px 10px" }}>
-  {r.section?.name || "-"}
-</td>
-                <td style={{ padding: "8px 10px" }}>{r.observation}</td>
-                <td style={{ padding: "8px 10px" }}>{r.correctiveAction}</td>
-                <td>
-  {Array.isArray(r.photos) && r.photos.length > 0 ? (
-    r.photos.map((p, i) => {
-      const raw = p?.url;
+      <td>{new Date(r.date).toLocaleDateString("en-CA")}</td>
 
-      if (!raw) return null;
+      <td>{r.division}</td>
 
-      const imgUrl = raw.startsWith("http")
-        ? raw
-        : `http://localhost:5000${raw.replace(/\\/g, "/")}`;
+      <td>{r.department?.name || "-"}</td>
 
-      return (
-        <img
-          key={i}
-          src={imgUrl}
+      <td>{r.section?.name || "-"}</td>
+
+      <td>{r.observation}</td>
+
+      <td>{r.correctiveAction}</td>
+
+      <td style={{ textAlign: "center" }}>
+        {r.photos?.length ? (
+          <button
+            onClick={() => {
+              const img =
+                "http://localhost:5000" + r.photos[0].url;
+
+              window.open(img, "_blank");
+            }}
+            style={{
+              border: "1px solid #ddd",
+              background: "#fff",
+              borderRadius: 6,
+              cursor: "pointer",
+              padding: 6,
+            }}
+          >
+            <FiImage />
+          </button>
+        ) : (
+          "-"
+        )}
+      </td>
+
+      <td>{r.responsiblePerson}</td>
+
+      <td>
+        <span
           style={{
-            width: 45,
-            height: 45,
-            objectFit: "cover",
-            marginRight: 5,
-            borderRadius: 6,
-            cursor: "pointer",
+            padding: "4px 10px",
+            borderRadius: 20,
+            background:
+              r.status === "Completed"
+                ? "#dcfce7"
+                : "#fee2e2",
+            color:
+              r.status === "Completed"
+                ? "#166534"
+                : "#991b1b",
+            fontWeight: 600,
           }}
-          onClick={() => window.open(imgUrl, "_blank")}
-        />
-      );
-    })
+        >
+          {r.status}
+        </span>
+      </td>
+
+      {/* User Remark */}
+      <td>
+        {r.remark || "-"}
+      </td>
+
+      <td style={{ textAlign: "center" }}>
+  {r.completionPhotos?.length > 0 ? (
+    <button
+      onClick={() => {
+        const img =
+          "http://localhost:5000" + r.completionPhotos[0].url;
+
+        window.open(img, "_blank");
+      }}
+      style={{
+        border: "1px solid #ddd",
+        background: "#fff",
+        borderRadius: 6,
+        cursor: "pointer",
+        padding: 6,
+      }}
+    >
+      <FiImage />
+    </button>
   ) : (
     "-"
   )}
 </td>
-                <td style={{ padding: "8px 10px" }}>{r.responsiblePerson}</td>
-                <td style={{ padding: "8px 10px" }}>
-                  <span
-                    style={{
-                      padding: "3px 10px",
-                      borderRadius: 20,
-                      fontSize: 11,
-                      fontWeight: 600,
-                      background: r.status === "Closed" ? "#d1fae5" : "#fee2e2",
-                      color: r.status === "Closed" ? "#065f46" : "#991b1b",
-                    }}
-                  >
-                    {r.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
+
+      {/* Admin Remark */}
+      <td>
+        {r.adminRemark || "-"}
+      </td>
+
+      {/* Approval */}
+      <td>
+        <span
+          style={{
+            padding: "4px 10px",
+            borderRadius: 20,
+            fontWeight: 600,
+            color:
+              r.approvalStatus === "APPROVED"
+                ? "#166534"
+                : r.approvalStatus === "REJECTED"
+                ? "#991b1b"
+                : "#92400e",
+            background:
+              r.approvalStatus === "APPROVED"
+                ? "#dcfce7"
+                : r.approvalStatus === "REJECTED"
+                ? "#fee2e2"
+                : "#fef3c7",
+          }}
+        >
+          {r.approvalStatus}
+        </span>
+      </td>
+
+      {/* Actions */}
+      <td>
+
+        {/* Update */}
+
+        {(loggedInUser.role === "ADMIN" ||
+          loggedInUser.name === r.responsiblePerson) &&
+          r.approvalStatus !== "APPROVED" && (
+            <button
+              style={{
+                background: "#2563eb",
+                color: "#fff",
+                border: "none",
+                padding: "6px 12px",
+                borderRadius: 6,
+                cursor: "pointer",
+                marginBottom: 5,
+                display: "block",
+              }}
+              onClick={() => {
+                setSelectedAudit(r);
+                setRemark(r.remark || "");
+                setNewStatus(r.status);
+                setCompletionTargetDate(
+                  r.completionTargetDate
+                    ? r.completionTargetDate.substring(0, 10)
+                    : ""
+                );
+                setShowUpdateModal(true);
+              }}
+            >
+              Update
+            </button>
+          )}
+
+        {/* Admin Approve Reject */}
+
+        {loggedInUser.role === "ADMIN" &&
+          r.approvalStatus === "PENDING" && (
+            <>
+              <button
+                style={{
+                  background: "#16a34a",
+                  color: "#fff",
+                  border: "none",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  cursor: "pointer",
+                  marginBottom: 5,
+                  display: "block",
+                }}
+                onClick={() => approveAudit(r.id)}
+              >
+                Approve
+              </button>
+
+              <button
+                style={{
+                  background: "#dc2626",
+                  color: "#fff",
+                  border: "none",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  cursor: "pointer",
+                  display: "block",
+                }}
+                onClick={() => rejectAudit(r.id)}
+              >
+                Reject
+              </button>
+            </>
+          )}
+      </td>
+    </tr>
+  ))}
+</tbody>
         </table>
       </div>
 
       {/* AI */}
       <AIAssistant />
+
+      {
+  showUpdateModal && (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(0,0,0,.4)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: 9999,
+      }}
+    >
+      <div
+        style={{
+          width: 450,
+          background: "#fff",
+          borderRadius: 10,
+          padding: 20,
+        }}
+      >
+        <h3>Update Audit</h3>
+
+<label>Remark</label>
+
+<textarea
+  rows={4}
+  value={remark}
+  onChange={(e) => setRemark(e.target.value)}
+  style={{ width: "100%", marginBottom: 15 }}
+/>
+
+<label>Completion Target Date</label>
+
+<input
+  type="date"
+  value={completionTargetDate}
+  onChange={(e) => setCompletionTargetDate(e.target.value)}
+  style={{
+    width: "100%",
+    marginBottom: 15,
+  }}
+/>
+
+<label>Status</label>
+
+<select
+  value={newStatus}
+  onChange={(e) => setNewStatus(e.target.value)}
+  style={{
+    width: "100%",
+    marginBottom: 15,
+  }}
+>
+  <option value="Open">Open</option>
+  <option value="In Progress">In Progress</option>
+  <option value="Completed">Completed</option>
+</select>
+
+<label>Completion Evidence</label>
+
+<input
+  type="file"
+  multiple
+  accept="image/*"
+  onChange={(e) =>
+    setCompletionPhotos(Array.from(e.target.files))
+  }
+/>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            gap: 10,
+          }}
+        >
+          <button
+            onClick={() => setShowUpdateModal(false)}
+          >
+            Cancel
+          </button>
+
+          <button
+            onClick={handleUpdate}
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
       {/* MODAL */}
       {showForm && (
