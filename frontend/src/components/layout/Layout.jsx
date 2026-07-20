@@ -22,7 +22,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import API from "../../api/api";
 
 import "./Layout.css";
 import logo from "../../utils/SLR_Logo-removebg-preview.png";
@@ -80,6 +81,8 @@ const NAV_ITEMS = [
 
 function Breadcrumb() {
 
+
+
   const location = useLocation();
 
   const parts =
@@ -132,6 +135,49 @@ export default function Layout() {
 
   const [search, setSearch] =
     useState("");
+
+
+      const [notifications, setNotifications] = useState([]);
+const [showNotifications, setShowNotifications] = useState(false);
+
+useEffect(() => {
+  loadNotifications();
+
+  const interval = setInterval(() => {
+    loadNotifications();
+  }, 10000);
+
+  return () => clearInterval(interval);
+}, []);
+
+const loadNotifications = async () => {
+  try {
+    const res = await API.get("/notifications");
+
+    setNotifications(res.data.data || []);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+
+const markAsRead = async (id) => {
+  try {
+    await API.patch(`/notifications/${id}/read`);
+
+    setNotifications((prev) =>
+      prev.map((n) =>
+        n.id === id
+          ? { ...n, isRead: true }
+          : n
+      )
+    );
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+
 
   const user = JSON.parse(
     localStorage.getItem("user") || "{}"
@@ -255,13 +301,50 @@ export default function Layout() {
 
           {/* ACTION BUTTONS */}
 
-          <button className="icon-btn">
+          <div style={{ position: "relative" }}>
+  <button
+    className="icon-btn"
+    onClick={() =>
+      setShowNotifications(!showNotifications)
+    }
+  >
+    <Bell size={17} />
 
-            <Bell size={17} />
+    {notifications.some((n) => !n.isRead) && (
+      <span className="notif-dot" />
+    )}
+  </button>
 
-            <span className="notif-dot" />
+  {showNotifications && (
+    <div className="notification-dropdown">
 
-          </button>
+      {notifications.length === 0 ? (
+        <div style={{ padding: 15 }}>
+          No notifications
+        </div>
+      ) : (
+        notifications.map((n) => (
+          <div
+  key={n.id}
+  className={`notification-item ${n.isRead ? "" : "unread"}`}
+  onClick={() => markAsRead(n.id)}
+>
+            <strong>{n.title}</strong>
+
+            <div>{n.message}</div>
+
+            <small>
+              {new Date(
+                n.createdAt
+              ).toLocaleString()}
+            </small>
+          </div>
+        ))
+      )}
+
+    </div>
+  )}
+</div>
 
           <button className="icon-btn">
 

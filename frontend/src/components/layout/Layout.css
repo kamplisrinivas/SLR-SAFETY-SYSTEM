@@ -598,3 +598,37 @@ body{
     gap:12px;
   }
 }
+
+
+.notification-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 120px;
+  width: 350px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  z-index: 9999;
+}
+
+.notification-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-item:hover {
+  background: #f8fafc;
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}

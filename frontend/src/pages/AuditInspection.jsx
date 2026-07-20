@@ -60,7 +60,7 @@ const SOURCE_OPTIONS = [
   "Periodical Checklist",
   "CSC",
   "Customer Audit",
-  "Daily Line Walk",
+  "Line Walk",
   "DSC",
   "IMS Audit",
   "Incident Investigation",
@@ -82,7 +82,6 @@ const CAUSE_OPTIONS = [
   "Process Deviation",
   "Poor Training",
   "Lack of Supervision",
-  
   "Contact with Chemical",
   "Contact with flammable material",
   "Contact with foreign particles",
@@ -553,7 +552,7 @@ function AuditModal({
 
 
     {/* Status */}
-    <div>
+    {/* <div>
       <FieldLabel required>Status</FieldLabel>
       <select
         name="status"
@@ -564,7 +563,7 @@ function AuditModal({
         <option value="Open">Incomplete</option>
         <option value="Closed">Completed</option>
       </select>
-    </div>
+    </div> */}
 
 
     {/* Corrective Action */}
@@ -766,7 +765,7 @@ const EMPTY_FORM = {
   remark: "",
   targetDate: "",
   priority: "",
-  status: "",
+  //status: "",
   condition: "",
   immediateCauses: "",
   source: "",
@@ -793,6 +792,14 @@ const [newStatus, setNewStatus] = useState("");
 const [completionTargetDate, setCompletionTargetDate] = useState("");
 const [completionPhotos, setCompletionPhotos] = useState([]);
 const [adminRemark, setAdminRemark] = useState("");
+
+  const [divisionFilter, setDivisionFilter] = useState("");
+const [departmentFilter, setDepartmentFilter] = useState("");
+const [statusFilter, setStatusFilter] = useState("");
+const [priorityFilter, setPriorityFilter] = useState("");
+const [searchText, setSearchText] = useState("");
+const [fromDate, setFromDate] = useState("");
+const [toDate, setToDate] = useState("");
 
   //console.log("FORM =", form);
 //console.log("DEPARTMENTS =", departments);
@@ -1036,6 +1043,47 @@ const handleImageChange = (e) => {
   /* ---------- UI ---------- */
 console.log("DEPARTMENTS =", departments);
 console.log("SECTIONS =", sections);
+
+const filteredData = data.filter((item) => {
+  const divisionMatch =
+    !divisionFilter || item.division === divisionFilter;
+
+  const departmentMatch =
+    !departmentFilter ||
+    item.department?.name === departmentFilter;
+
+  const statusMatch =
+    !statusFilter || item.status === statusFilter;
+
+  const priorityMatch =
+    !priorityFilter || item.priority === priorityFilter;
+
+  const searchMatch =
+    !searchText ||
+    item.observation
+      ?.toLowerCase()
+      .includes(searchText.toLowerCase());
+
+  const itemDate = item.date
+    ? new Date(item.date).toISOString().split("T")[0]
+    : "";
+
+  const fromDateMatch =
+    !fromDate || itemDate >= fromDate;
+
+  const toDateMatch =
+    !toDate || itemDate <= toDate;
+
+  return (
+    divisionMatch &&
+    departmentMatch &&
+    statusMatch &&
+    priorityMatch &&
+    searchMatch &&
+    fromDateMatch &&
+    toDateMatch
+  );
+});
   return (
     <div style={{ background: P.bg, minHeight: "100vh", padding: 20 }}>
 
@@ -1131,6 +1179,127 @@ console.log("SECTIONS =", sections);
           border: `1px solid ${P.border}`,
         }}
       >
+
+        <div
+  style={{
+    display: "flex",
+    gap: 10,
+    marginBottom: 15,
+    flexWrap: "wrap",
+  }}
+>
+  <select
+    value={divisionFilter}
+    onChange={(e) => setDivisionFilter(e.target.value)}
+  >
+    <option value="">All Divisions</option>
+
+    {DIVISIONS.map((d) => (
+      <option key={d} value={d}>
+        {d}
+      </option>
+    ))}
+  </select>
+
+  <select
+    value={departmentFilter}
+    onChange={(e) => setDepartmentFilter(e.target.value)}
+  >
+    <option value="">All Departments</option>
+
+    {departments.map((dept) => (
+      <option key={dept.id} value={dept.name}>
+        {dept.name}
+      </option>
+    ))}
+  </select>
+
+  <select
+    value={statusFilter}
+    onChange={(e) => setStatusFilter(e.target.value)}
+  >
+    <option value="">All Status</option>
+    <option value="Open">Open</option>
+    <option value="In Progress">Pending</option>
+    <option value="Completed">Completed</option>
+    <option value="Closed">Closed</option>
+  </select>
+
+  {/* <select
+    value={priorityFilter}
+    onChange={(e) => setPriorityFilter(e.target.value)}
+  >
+    <option value="">All Priority</option>
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+    <option value="Critical">Critical</option>
+  </select> */}
+
+  <input
+    type="text"
+    placeholder="Search Observation..."
+    value={searchText}
+    onChange={(e) => setSearchText(e.target.value)}
+    style={{
+      padding: "6px 10px",
+      border: "1px solid #ddd",
+      borderRadius: 6,
+    }}
+  />
+
+  <div>
+  <label
+    style={{
+      display: "block",
+      fontSize: 12,
+      marginBottom: 4,
+    }}
+  >
+    From Date
+  </label>
+
+  <input
+    type="date"
+    value={fromDate}
+    onChange={(e) => setFromDate(e.target.value)}
+  />
+</div>
+
+<div>
+  <label
+    style={{
+      display: "block",
+      fontSize: 12,
+      marginBottom: 4,
+    }}
+  >
+    To Date
+  </label>
+
+  <input
+    type="date"
+    value={toDate}
+    onChange={(e) => setToDate(e.target.value)}
+  />
+</div>
+
+  <button
+    onClick={() => {
+      setDivisionFilter("");
+      setDepartmentFilter("");
+      setStatusFilter("");
+      //setPriorityFilter("");
+      setSearchText("");
+      setFromDate("");
+      setToDate("");
+    }}
+  >
+    Clear
+  </button>
+</div>
+
+
         <h3 style={{ margin: "0 0 12px", fontSize: 14, fontWeight: 600, color: P.text }}>Audit Records</h3>
         <table width="100%" border="1" cellPadding="6" style={{ borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
@@ -1144,7 +1313,7 @@ console.log("SECTIONS =", sections);
     <th>Evidence</th>
     <th>Responsible</th>
     <th>Status</th>
-    <th>User Remark</th>
+    <th>User Action</th>
     <th>Completion Evidence</th>
     <th>Admin Remark</th>
     <th>Approval</th>
@@ -1152,7 +1321,7 @@ console.log("SECTIONS =", sections);
   </tr>
 </thead>
           <tbody>
-  {data.map((r) => (
+  {filteredData.map((r) => (
     <tr key={r.id}>
 
       <td>{new Date(r.date).toLocaleDateString("en-CA")}</td>
@@ -1172,7 +1341,7 @@ console.log("SECTIONS =", sections);
           <button
             onClick={() => {
               const img =
-                "http://localhost:5000" + r.photos[0].url;
+                "http://192.168.11.38:5000" + r.photos[0].url;
 
               window.open(img, "_blank");
             }}
@@ -1223,7 +1392,7 @@ console.log("SECTIONS =", sections);
     <button
       onClick={() => {
         const img =
-          "http://localhost:5000" + r.completionPhotos[0].url;
+          "http://192.168.11.38:5000" + r.completionPhotos[0].url;
 
         window.open(img, "_blank");
       }}
@@ -1255,13 +1424,13 @@ console.log("SECTIONS =", sections);
             borderRadius: 20,
             fontWeight: 600,
             color:
-              r.approvalStatus === "APPROVED"
+              r.approvalStatus === "VERIFIED"
                 ? "#166534"
                 : r.approvalStatus === "REJECTED"
                 ? "#991b1b"
                 : "#92400e",
             background:
-              r.approvalStatus === "APPROVED"
+              r.approvalStatus === "VERIFIED"
                 ? "#dcfce7"
                 : r.approvalStatus === "REJECTED"
                 ? "#fee2e2"
@@ -1277,9 +1446,9 @@ console.log("SECTIONS =", sections);
 
         {/* Update */}
 
-        {(loggedInUser.role === "ADMIN" ||
+        {(
           loggedInUser.name === r.responsiblePerson) &&
-          r.approvalStatus !== "APPROVED" && (
+          r.approvalStatus !== "VERIFIED" && (
             <button
               style={{
                 background: "#2563eb",
@@ -1325,7 +1494,7 @@ console.log("SECTIONS =", sections);
                 }}
                 onClick={() => approveAudit(r.id)}
               >
-                Approve
+                VERIFIED
               </button>
 
               <button
@@ -1409,7 +1578,7 @@ console.log("SECTIONS =", sections);
   }}
 >
   <option value="Open">Open</option>
-  <option value="In Progress">In Progress</option>
+  <option value="Pending">Pending</option>
   <option value="Completed">Completed</option>
 </select>
 

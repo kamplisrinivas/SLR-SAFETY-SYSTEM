@@ -220,7 +220,7 @@ function AuditInspectionDetailsModal({ capa, onClose }) {
                 if (!raw) return null;
                 const imgUrl = raw.startsWith("http")
                   ? raw
-                  : `http://localhost:5000${raw.replace(/\\/g, "/")}`;
+                  : `http://192.168.11.38:5000${raw.replace(/\\/g, "/")}`;
                 return (
                   <img
                     key={i}
@@ -923,7 +923,7 @@ export default function CAPAList() {
   {capa.sourceType === "NEAR_MISS" ? (
     capa.nearMiss?.attachment ? (
       <a
-        href={`http://localhost:5000/${capa.nearMiss.attachment}`}
+        href={`http://192.168.11.38:5000/${capa.nearMiss.attachment}`}
         target="_blank"
         rel="noreferrer"
       >
@@ -935,7 +935,7 @@ export default function CAPAList() {
   ) : capa.sourceType === "AUDIT_INSPECTION" ? (
     capa.auditInspection?.photos?.length ? (
       <a
-        href={`http://localhost:5000${capa.auditInspection.photos[0].url}`}
+        href={`http://192.168.11.38:5000${capa.auditInspection.photos[0].url}`}
         target="_blank"
         rel="noreferrer"
       >

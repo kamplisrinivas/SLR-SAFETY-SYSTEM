@@ -19,6 +19,7 @@ router.post(
     'REPORTER',
     'SAFETY_ADMIN',
     'EMPLOYEE',
+    'ADMIN',
     'SAFETY_AUDITOR',
     'HOD'
   ),
@@ -34,6 +35,7 @@ router.get(
   authorize(
     'REPORTER',
     'SAFETY_ADMIN',
+    'ADMIN',
     'SAFETY_AUDITOR',
     'EMPLOYEE',
     'HOD',
@@ -56,6 +58,7 @@ router.get(
     'SAFETY_ADMIN',
     'SAFETY_AUDITOR',
     'EMPLOYEE',
+    'ADMIN',
     'HOD',
     'DEPARTMENT_MEMBER',
     'MANAGEMENT'
@@ -74,7 +77,8 @@ router.patch(
     'SAFETY_AUDITOR',
     'EMPLOYEE',
     'HOD',
-    'DEPARTMENT_MEMBER'
+    'DEPARTMENT_MEMBER',
+    'ADMIN'
   ),
   capaController.updateCAPAStatus
 );
@@ -89,6 +93,7 @@ router.get(
     'REPORTER',
     'SAFETY_ADMIN',
     'SAFETY_AUDITOR',
+    'ADMIN',
     'EMPLOYEE',
     'MANAGEMENT'
   ),
@@ -105,6 +110,7 @@ router.get(
     'REPORTER',
     'SAFETY_ADMIN',
     'SAFETY_AUDITOR',
+    'ADMIN',
     'EMPLOYEE',
     'HOD'
   ),

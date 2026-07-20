@@ -44,7 +44,7 @@ exports.createAuditInspection = async (req, res) => {
       responsiblePerson,
       targetDate,
       priority,
-      status,
+      //status,
       condition,
       immediateCauses,
       source,
@@ -66,7 +66,7 @@ exports.createAuditInspection = async (req, res) => {
         responsiblePerson,
         targetDate: targetDate ? new Date(targetDate) : null,
         priority,
-        status,
+        status: "Open",
         condition,
         immediateCauses,
         source,
@@ -80,6 +80,15 @@ exports.createAuditInspection = async (req, res) => {
         section: true,
       },
     });
+
+    await prisma.notification.create({
+  data: {
+    userName: responsiblePerson,
+    title: "New Audit Assigned",
+    message: `Audit assigned to you for "${observation}"`,
+    type: "AUDIT",
+  },
+});
 
     console.log("Created:", audit.id);
     
@@ -105,6 +114,8 @@ exports.createAuditInspection = async (req, res) => {
         status: "OPEN",
       },
     });
+
+    
 
     console.log(
       "✅ CAPA created for AuditInspection:",
@@ -167,6 +178,34 @@ exports.updateAuditStatus = async (req, res) => {
       },
     });
 
+    const adminUsers = await prisma.user.findMany({
+  where: {
+    role: "ADMIN",
+  },
+});
+
+for (const admin of adminUsers) {
+
+  await prisma.notification.create({
+    data: {
+      userName: admin.name,
+      title: "Audit Updated",
+      message: `${audit.responsiblePerson} submitted completion evidence.`,
+      type: "AUDIT",
+    },
+  });
+
+}
+
+    await prisma.notification.create({
+  data: {
+    userName: "ADMIN",
+    title: "Audit Updated",
+    message: `${audit.responsiblePerson} updated audit and waiting for verification`,
+    type: "AUDIT_UPDATE",
+  },
+});
+
     res.json({
       success: true,
       data: audit,
@@ -190,7 +229,7 @@ exports.approveAudit = async (req, res) => {
     const audit = await prisma.auditInspection.update({
       where: { id },
       data: {
-        approvalStatus: "APPROVED",
+        approvalStatus: "VERIFIED",
         approvedBy: req.user.name,
         approvedAt: new Date(),
       },
@@ -236,6 +275,51 @@ exports.rejectAudit = async (req, res) => {
   }
 };
 
+// ✅ Robust Excel date parser
+// Handles: real Date objects, Excel serial numbers, and date strings.
+//
+// IMPORTANT: whatever the input, we normalize the result to NOON UTC on the
+// intended calendar day (not midnight). Midnight UTC has zero buffer — any
+// timezone behind UTC (or any local-time formatting downstream) can roll it
+// back to the previous day, which is what caused "8" to show as "7".
+// Noon UTC gives a +/-12 hour cushion so that can't happen.
+function parseExcelDate(value) {
+  if (!value && value !== 0) return null;
+
+  let y, m, d;
+
+  if (value instanceof Date) {
+    if (isNaN(value.getTime())) return null;
+    // xlsx (with cellDates: true) hands back dates anchored at UTC midnight.
+    // Read the calendar day using UTC getters, not local getters, or you'll
+    // reintroduce the same shift on servers running in a non-UTC timezone.
+    y = value.getUTCFullYear();
+    m = value.getUTCMonth();
+    d = value.getUTCDate();
+  } else if (typeof value === "number") {
+    // Excel serial number (e.g. 45678).
+    // Excel's epoch is Dec 30 1899; 25569 is the day-offset to the Unix epoch.
+    const utcMs = Math.round(value) * 86400 * 1000 - 25569 * 86400 * 1000;
+    const asDate = new Date(utcMs);
+    if (isNaN(asDate.getTime())) return null;
+    y = asDate.getUTCFullYear();
+    m = asDate.getUTCMonth();
+    d = asDate.getUTCDate();
+  } else if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const asDate = new Date(trimmed);
+    if (isNaN(asDate.getTime())) return null;
+    y = asDate.getUTCFullYear();
+    m = asDate.getUTCMonth();
+    d = asDate.getUTCDate();
+  } else {
+    return null;
+  }
+
+  return new Date(Date.UTC(y, m, d, 12, 0, 0));
+}
+
 exports.importAuditInspection = async (req, res) => {
   try {
     if (!req.file) {
@@ -245,85 +329,111 @@ exports.importAuditInspection = async (req, res) => {
       });
     }
 
-    const workbook = XLSX.readFile(req.file.path);
+    // NOTE: cellDates: true asks xlsx to convert date-formatted cells into
+    // real JS Date objects instead of raw serial numbers where possible.
+    // parseExcelDate() still handles the cases where it doesn't (e.g. cells
+    // typed as plain numbers, or read as strings).
+    const workbook = XLSX.readFile(req.file.path, { cellDates: true });
 
-const sheetName = workbook.SheetNames[0];
+    const sheetName = workbook.SheetNames[0];
 
-const rows = XLSX.utils.sheet_to_json(
-  workbook.Sheets[sheetName]
-);
+    const rows = XLSX.utils.sheet_to_json(
+      workbook.Sheets[sheetName]
+    );
 
-let imported = 0;
+    let imported = 0;
+    let skipped = 0;
 
-for (const row of rows) {
+    for (const row of rows) {
 
-   console.log("Current Row:", row);
+      console.log("Current Row:", row);
 
-  const department = await prisma.department.findFirst({
-    where: {
-      name: row.Department?.trim(),
-    },
-  });
-
-  console.log("Department Found:", department);
-
-  const section = row.Section
-    ? await prisma.section.findFirst({
+      const department = await prisma.department.findFirst({
         where: {
-          name: row.Section.trim(),
+          name: row.Department?.trim(),
         },
-      })
-    : null;
+      });
 
-    console.log("Section Found:", section);
+      console.log("Department Found:", department);
 
+      const section = row.Section
+        ? await prisma.section.findFirst({
+            where: {
+              name: row.Section.trim(),
+            },
+          })
+        : null;
 
-  if (!department) {
-    console.log(`Department not found: ${row.Department}`);
-    continue;
-  }
+      console.log("Section Found:", section);
 
-   console.log("Creating audit...");
+      if (!department) {
+        console.log(`Department not found: ${row.Department}`);
+        skipped++;
+        continue;
+      }
 
-  await prisma.auditInspection.create({
-    data: {
-      date: new Date(row.Date),
+      const parsedDate = parseExcelDate(row.Date);
 
-      division: row.Division,
+      if (!parsedDate) {
+        console.log(`Skipping row - invalid/missing Date value:`, row.Date);
+        skipped++;
+        continue;
+      }
 
-      departmentId: department.id,
+      console.log("Creating audit...");
 
-      sectionId: section?.id || null,
+      const audit = await prisma.auditInspection.create({
+        data: {
+          date: parsedDate,
 
-      observation: row.Observation,
+          division: row.Division,
 
-      correctiveAction: row["Corrective Action"],
+          departmentId: department.id,
 
-      responsiblePerson: row["Responsible Person"],
+          sectionId: section?.id || null,
 
-      targetDate: row["Target Date"]
-        ? new Date(row["Target Date"])
-        : null,
+          observation: row.Observation,
 
-      priority: row.Priority,
+          correctiveAction: row["Corrective Action"],
 
-      status: row.Status,
+          responsiblePerson: row["Responsible Person"],
 
-      condition: row["Type of Observation"],
+          targetDate: row["Target Date"]
+            ? parseExcelDate(row["Target Date"])
+            : null,
 
-      immediateCauses: row["Event Mechanism"],
+          // Severity column
+          priority: row.Severity,
 
-      source: row["Mode of Observation"],
-    },
-  });
+          // Default values
+          status: "Open",
+          approvalStatus: "PENDING",
 
-  imported++;
-  
-}
+          condition: row["Type of Observation"],
+
+          immediateCauses: row["Event Mechanism"],
+
+          source: row["Mode of Observation"],
+        },
+      });
+
+      await prisma.notification.create({
+        data: {
+          userName: row["Responsible Person"],
+          title: "New Audit Assigned",
+          message: `Audit assigned to you for "${row.Observation}"`,
+          type: "AUDIT",
+        },
+      });
+
+      imported++;
+    }
 
     res.json({
       success: true,
-      message: `${rows.length} Audit records imported successfully.`,
+      message: `${imported} Audit records imported successfully.${
+        skipped ? ` ${skipped} row(s) skipped (missing department or invalid date).` : ""
+      }`,
     });
 
   } catch (err) {
