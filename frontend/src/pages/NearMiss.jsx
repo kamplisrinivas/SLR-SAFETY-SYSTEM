@@ -1,405 +1,321 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import API from "../api/api";
 import {
   FileText,
   CheckCircle2,
-  Clock
+  Clock,
+  Plus,
+  Search,
+  RotateCcw,
+  ChevronLeft,
+  ChevronRight,
+  Inbox,
 } from "lucide-react";
+import Nmf from "./Nmf";
 import "./NearMiss.css";
 
 /* ============================= */
+/* CONSTANTS */
+/* ============================= */
 
-const EMPTY = {
-  reportType: "",
-  category: "",
-  investigationRequirement: "",
-  locationId: "",
-  eventDate: "",
-  eventTime: "",
-  hazardDetails: "",
-  causeDetails: "",
-  causeOther: "",
-  preventionAction: "",
-  departmentId: "",
-  divisionId: "",
-sectionId: "",
-  severity: "",
-  incidentPhotos: [],
-  closurePhotos: [],
-  
+const PAGE_SIZE = 8;
+
+const SEVERITY_COLORS = { LOW: "#16a34a", HIGH: "#dc2626" };
+
+const STATUS_STYLE = {
+  PENDING: "status-review",
+  OPEN: "status-review",
+  IN_PROGRESS: "status-review",
+  RESOLVED: "status-safe",
+  CLOSED: "status-safe",
+  REJECTED: "status-critical",
 };
 
-const CAUSE_OPTIONS = [
-  "Human Error",
-  "Equipment Failure",
-  "Process Deviation",
-  "Poor Training",
-  "Lack of Supervision",
-  "Unsafe Condition",
-  "Contact with Chemical",
-  "Contact with Hot Material",
-  "Electrical Flash/Shock",
-  "Fall from Height",
-  "Fall of Material",
-  "Hit by Object",
-  "Slip, Trip & Fall",
-  "Vehicle Incident",
-  "Material Handling",
-  "Fire & Explosion",
-  "Manual Handling",
-  "Other",
-];
+const REPORT_TYPE_LABEL = {
+  NEAR_MISS: "Near Miss",
+  UNSAFE_ACT: "Unsafe Act",
+  UNSAFE_CONDITION: "Unsafe Condition",
+};
 
-const STEPS = ["Classification", "Location", "Details"];
+const EMPTY_FILTERS = {
+  reportType: "",
+  severity: "",
+  status: "",
+  departmentId: "",
+  dateFrom: "",
+  dateTo: "",
+  search: "",
+};
 
+/* ============================= */
+/* HELPERS */
+/* ============================= */
+
+const fmtDate = (d) => {
+  if (!d) return "—";
+  const date = new Date(d);
+  if (isNaN(date)) return "—";
+  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+};
+
+const monthKey = (d) => {
+  const date = new Date(d);
+  if (isNaN(date)) return null;
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+};
+
+const last6Months = () => {
+  const out = [];
+  const now = new Date();
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    out.push({
+      key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`,
+      label: d.toLocaleDateString("en-IN", { month: "short" }),
+    });
+  }
+  return out;
+};
+
+/* ============================= */
+/* DONUT CHART (pure CSS, no deps) */
+/* ============================= */
+
+function DonutChart({ data, total }) {
+  let cumulative = 0;
+  const stops = data
+    .filter((d) => d.value > 0)
+    .map((d) => {
+      const start = (cumulative / total) * 360;
+      cumulative += d.value;
+      const end = (cumulative / total) * 360;
+      return `${d.color} ${start}deg ${end}deg`;
+    });
+
+  const bg = total > 0 ? `conic-gradient(${stops.join(", ")})` : "#e2e8f0";
+
+  return (
+    <div className="nm-donut-row">
+      <div className="nm-donut-wrap">
+        <div className="nm-donut" style={{ background: bg }} />
+        <div className="nm-donut-hole">
+          <strong>{total}</strong>
+          <span>Total</span>
+        </div>
+      </div>
+
+      <div className="nm-donut-legend">
+        {data.map((d) => (
+          <div className="nm-legend-row" key={d.label}>
+            <span className="nm-legend-dot" style={{ background: d.color }} />
+            <span className="nm-legend-label">{d.label}</span>
+            <span className="nm-legend-value">{d.value}</span>
+          </div>
+        ))}
+        {total === 0 && <span className="nm-legend-empty">No records in range</span>}
+      </div>
+    </div>
+  );
+}
+
+/* ============================= */
+/* STACKED BAR CHART (pure CSS, no deps) */
+/* ============================= */
+
+function TrendChart({ months, data }) {
+  const max = Math.max(1, ...months.map((m) => (data[m.key]?.LOW || 0) + (data[m.key]?.HIGH || 0)));
+
+  return (
+    <div className="nm-bar-chart">
+      {months.map((m) => {
+        const low = data[m.key]?.LOW || 0;
+        const high = data[m.key]?.HIGH || 0;
+        const totalCount = low + high;
+
+        return (
+          <div className="nm-bar-col" key={m.key}>
+            <span className="nm-bar-count">{totalCount || ""}</span>
+            <div className="nm-bar-track">
+              <div
+                className="nm-bar-seg nm-bar-seg-high"
+                style={{ height: `${(high / max) * 100}%` }}
+                title={`${high} high`}
+              />
+              <div
+                className="nm-bar-seg nm-bar-seg-low"
+                style={{ height: `${(low / max) * 100}%` }}
+                title={`${low} low`}
+              />
+            </div>
+            <span className="nm-bar-label">{m.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ============================= */
+/* MAIN DASHBOARD */
 /* ============================= */
 
 export default function NearMiss() {
-
-  const [form, setForm] = useState(EMPTY);
-  const [step, setStep] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [records, setRecords] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [departments, setDepartments] = useState([]);
-  const [locations, setLocations] = useState([]);
-  const [errors, setErrors] = useState({});
-  const [sections, setSections] = useState([]);
-  const [divisions, setDivisions] = useState([]);
-  const [stats, setStats] = useState({
-  total: 0,
-  pending: 0,
-  resolved: 0,
-});
 
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [page, setPage] = useState(1);
 
+  const [stats, setStats] = useState({ total: 0, pending: 0, resolved: 0 });
 
+  /* ============================= */
+  /* LOAD LOOKUPS + STATS */
+  /* ============================= */
 
-useEffect(() => {
+  useEffect(() => {
+    API.get("/departments").then((r) => setDepartments(r.data.data || []));
+    loadStats();
+  }, []);
 
-  API.get("/departments")
-  .then(r =>
-    setDepartments(r.data.data || [])
-  );
+  const loadStats = async () => {
+    try {
+      const res = await API.get("/near-miss/stats");
+      setStats(res.data.data || { total: 0, pending: 0, resolved: 0 });
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
+  /* ============================= */
+  /* LOAD RECORDS (client-side filter/paginate over a wide fetch) */
+  /* ============================= */
 
-  API.get("/locations")
-  .then(r =>
-    setLocations(r.data.data || [])
-  );
+  const loadRecords = async () => {
+  setLoading(true);
 
-
-  API.get("/sections")
-  .then(r =>
-    setSections(r.data.data || [])
-  );
-
-
-  API.get("/divisions")
-.then((r)=>{
-  console.log("DIVISION RESPONSE:", r.data);
-  setDivisions(r.data.data || []);
-})
-.catch((err)=>{
-  console.log("DIVISION ERROR:", err);
-});
-
-
-  loadStats();
-
-}, []);
-
-const loadStats = async () => {
   try {
-    const res = await API.get("/near-miss/stats");
+    const res = await API.get("/near-miss", {
+      params: { limit: 500 },
+    });
 
-    setStats(res.data.data);
+    console.log("API Response:", res.data);
+
+    const list = res.data?.data?.data || [];
+
+    console.log("Records:", list);
+
+    setRecords(Array.isArray(list) ? list : []);
+
   } catch (err) {
     console.error(err);
+    setRecords([]);
+  } finally {
+    setLoading(false);
   }
 };
 
-
-
-  /* ============================= */
-  /* LOAD DATA */
-  /* ============================= */
-
   useEffect(() => {
-    API.get("/departments").then(r => setDepartments(r.data.data || []));
-    API.get("/locations").then(r => setLocations(r.data.data || []));
+    loadRecords();
   }, []);
 
   /* ============================= */
-  /* AUTO SAVE */
+  /* FILTERING */
   /* ============================= */
 
-  useEffect(() => {
-    const saved = localStorage.getItem("nearMissDraft");
-    localStorage.removeItem("nearMissDraft");
-    if (saved) {
-      try {
-        setForm({
-  ...EMPTY,
-  ...JSON.parse(saved),
-});
-      } catch {}
-    }
-  }, []);
+  const filteredRecords = useMemo(() => {
+  if (!Array.isArray(records)) return [];
 
-  useEffect(() => {
-  const {
-    incidentPhotos,
-    closurePhotos,
-    ...draft
-  } = form;
+  return records.filter((r) => {
+      if (filters.reportType && r.reportType !== filters.reportType) return false;
+      if (filters.severity && r.severity !== filters.severity) return false;
+      if (filters.status && r.status !== filters.status) return false;
+      if (filters.departmentId && String(r.departmentId ?? r.department?.id) !== filters.departmentId)
+        return false;
 
-  localStorage.setItem(
-    "nearMissDraft",
-    JSON.stringify(draft)
-  );
-}, [form]);
+      if (filters.dateFrom && new Date(r.eventDate) < new Date(filters.dateFrom)) return false;
+      if (filters.dateTo && new Date(r.eventDate) > new Date(filters.dateTo)) return false;
 
-  useEffect(() => {
-  if (form.severity === "HIGH") {
-    setForm((prev) => ({
-      ...prev,
-      investigationRequirement: "REQUIRED",
-    }));
-  }
-}, [form.severity]);
+      if (filters.search) {
+        const q = filters.search.toLowerCase();
+        const haystack = `${r.hazardDetails || ""} ${r.causeDetails || ""}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
 
-useEffect(() => {
-  if (form.causeDetails !== "Other") {
-    setForm((prev) => ({
-      ...prev,
-      causeOther: "",
-    }));
-  }
-}, [form.causeDetails]);
-
-  /* ============================= */
-  /* HANDLER */
-  /* ============================= */
-
-  const handleChange = (e) => {
-  const { name, value, files } = e.target;
-
-  if (files) {
-    setForm({
-      ...form,
-      [name]: Array.from(files),
+      return true;
     });
-  } else {
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  }
-};
+  }, [records, filters]);
 
-  /* ============================= */
-  /* VALIDATION */
-  /* ============================= */
+  const totalPages = Math.max(1, Math.ceil(filteredRecords.length / PAGE_SIZE));
+  const pagedRecords = filteredRecords.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const validateStep = () => {
-    let err = {};
+  const updateFilter = (name, value) => {
+    setFilters((prev) => ({ ...prev, [name]: value }));
+    setPage(1);
+  };
 
-    if (step === 0) {
-      if (!form.reportType) err.reportType = "Required";
-      if (!form.category) err.category = "Required";
-      if (!form.severity) err.severity = "Required";
-    }
-
-    if (step === 2) {
-  if (!form.hazardDetails)
-    err.hazardDetails = "Required";
-
-  if (
-    form.severity === "HIGH" &&
-    !form.investigationRequirement
-  ) {
-    err.investigationRequirement =
-      "Investigation Required";
-  }
-}
-
-    setErrors(err);
-    return Object.keys(err).length === 0;
+  const resetFilters = () => {
+    setFilters(EMPTY_FILTERS);
+    setPage(1);
   };
 
   /* ============================= */
-  /* AI SUGGESTION */
+  /* CHART DATA */
   /* ============================= */
 
-  const getSuggestion = () => {
-    if (!form.hazardDetails) return "";
+  const severityData = useMemo(() => {
+    const low = filteredRecords.filter((r) => r.severity === "LOW").length;
+    const high = filteredRecords.filter((r) => r.severity === "HIGH").length;
+    return [
+      { label: "Low Severity", value: low, color: SEVERITY_COLORS.LOW },
+      { label: "High Severity", value: high, color: SEVERITY_COLORS.HIGH },
+    ];
+  }, [filteredRecords]);
 
-    const text = form.hazardDetails.toLowerCase();
+  const months = useMemo(() => last6Months(), []);
 
-    if (text.includes("slip"))
-      return "Ensure floor cleaning and warning signage";
+  const trendData = useMemo(() => {
+    const map = {};
+    filteredRecords.forEach((r) => {
+      const key = monthKey(r.eventDate || r.createdAt);
+      if (!key) return;
+      if (!map[key]) map[key] = { LOW: 0, HIGH: 0 };
+      if (r.severity === "HIGH") map[key].HIGH += 1;
+      else map[key].LOW += 1;
+    });
+    return map;
+  }, [filteredRecords]);
 
-    if (text.includes("machine"))
-      return "Check machine guards and maintenance schedule";
+  /* ============================= */
+  /* FORM MODAL HANDLERS */
+  /* ============================= */
 
-    if (text.includes("fall"))
-      return "Use fall protection and secure platform";
-
-    return "Ensure proper safety controls and supervision";
+  const handleFormSuccess = () => {
+    setShowForm(false);
+    loadStats();
+    loadRecords();
   };
 
-  /* ============================= */
-  /* SUBMIT */
-  /* ============================= */
-
-  const submit = async (e) => {
-  e.preventDefault();
-  setSubmitting(true);
-
-  try {
-    const formData = new FormData();
-
-    formData.append("reportType", form.reportType);
-    formData.append("category", form.category);
-    formData.append(
-      "investigationRequirement",
-      form.investigationRequirement
-    );
-    formData.append("locationId", form.locationId);
-
-    const eventDateTime =
-  form.eventDate && form.eventTime
-    ? `${form.eventDate}T${form.eventTime}:00`
-    : "";
-
-formData.append(
-  "eventDate",
-  eventDateTime
-);
-
-    formData.append(
-      "causeDetails",
-      form.causeDetails === "Other"
-        ? form.causeOther
-        : form.causeDetails
-    );
-
-    formData.append(
-      "hazardDetails",
-      form.hazardDetails
-    );
-
-    formData.append(
-      "preventionAction",
-      form.preventionAction
-    );
-
-    formData.append(
-      "departmentId",
-      form.departmentId
-    );
-
-    formData.append(
- "sectionId",
- form.sectionId
-);
-
-
-formData.append(
- "divisionId",
- form.divisionId
-);
-    formData.append("severity", form.severity);
-
-
-
-    console.log("incidentPhotos", form.incidentPhotos);
-console.log("closurePhotos", form.closurePhotos);
-console.log("form", form);
-
-    (form.incidentPhotos || []).forEach((file) => {
-  formData.append("incidentPhotos", file);
-});
-
-(form.closurePhotos || []).forEach((file) => {
-  formData.append("closurePhotos", file);
-});
-
-    console.log("=== FORM DATA ===");
-
-for (let pair of formData.entries()) {
-  console.log(pair[0], pair[1]);
-}
-    await API.post("/near-miss", formData, {
-      headers: {
-        "Content-Type":
-          "multipart/form-data",
-      },
-    });
-
-    setSubmitted(true);
-    setForm(EMPTY);
-    setStep(0);
-
-    localStorage.removeItem(
-      "nearMissDraft"
-    );
-
-    setTimeout(
-      () => setSubmitted(false),
-      4000
-    );
-  } catch (err) {
-  console.log("STATUS:", err.response?.status);
-  console.log("DATA:", JSON.stringify(err.response?.data, null, 2));
-  console.log("HEADERS:", err.response?.headers);
-
-  alert(
-    err.response?.data?.message ||
-    JSON.stringify(err.response?.data) ||
-    err.message
-  );
-}
- finally {
-  setSubmitting(false);
-}
-};
-
-  const isUnsafeCondition =
-  form.reportType === "UNSAFE_CONDITION";
-
-useEffect(() => {
-  if (isUnsafeCondition) {
-    setForm((prev) => ({
-      ...prev,
-      investigationRequirement: "NOT_REQUIRED",
-      causeDetails: "",
-    }));
-  }
-}, [isUnsafeCondition]);
+  const handleFormCancel = () => setShowForm(false);
 
   /* ============================= */
 
   return (
-    <div className={`nm-page severity-${form.severity}`}>
-
+    <div className="nm-page">
       {/* HEADER */}
       <div className="nm-header">
-
-
         <div>
           <h1 className="nm-title">Near Miss Reporting</h1>
-          <p className="nm-subtitle">
-            Safety • Risk • Environment Intelligence
-          </p>
+          <p className="nm-subtitle">Safety • Risk • Environment Intelligence</p>
         </div>
+
         <div className="nm-mini-status">
           <span>Safety Score : </span>
-           <strong> 91%</strong>
-          </div>
+          <strong> 91%</strong>
+        </div>
 
         <div className="nm-stats">
-
           <div className="nm-stat status-safe">
             <div>
               <span>Total</span>
@@ -423,416 +339,217 @@ useEffect(() => {
             </div>
             <CheckCircle2 size={18} />
           </div>
+        </div>
 
+        <button type="button" className="nm-btn-primary nm-add-btn" onClick={() => setShowForm(true)}>
+          <Plus size={18} />
+          Add Near Miss
+        </button>
+      </div>
+
+      {/* CHARTS */}
+      <div className="nm-chart-grid">
+        <div className="nm-card nm-chart-card">
+          <div className="nm-section-label">
+            <span className="nm-section-icon">🥧</span>
+            Severity Split
+          </div>
+          <DonutChart data={severityData} total={severityData[0].value + severityData[1].value} />
+        </div>
+
+        <div className="nm-card nm-chart-card">
+          <div className="nm-section-label">
+            <span className="nm-section-icon">📊</span>
+            6-Month Trend
+          </div>
+          <TrendChart months={months} data={trendData} />
+          <div className="nm-donut-legend nm-trend-legend">
+            <div className="nm-legend-row">
+              <span className="nm-legend-dot" style={{ background: SEVERITY_COLORS.LOW }} />
+              <span className="nm-legend-label">Low</span>
+            </div>
+            <div className="nm-legend-row">
+              <span className="nm-legend-dot" style={{ background: SEVERITY_COLORS.HIGH }} />
+              <span className="nm-legend-label">High</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* SUCCESS */}
-      {submitted && (
-        <div className="nm-success-banner">
-          <CheckCircle2 size={16} />
-          Report submitted successfully
+      {/* FILTERS */}
+      <div className="nm-card nm-filter-card">
+        <div className="nm-section-label">
+          <span className="nm-section-icon">🔍</span>
+          Filters
         </div>
-      )}
 
-<div className="nm-stepper-wrapper">
+        <div className="nm-filter-bar">
+          <div className="nm-field nm-search-field">
+            <label>Search</label>
+            <div className="nm-search-input">
+              <Search size={14} />
+              <input
+                type="text"
+                placeholder="Search hazard or cause..."
+                value={filters.search}
+                onChange={(e) => updateFilter("search", e.target.value)}
+              />
+            </div>
+          </div>
 
- 
+          <div className="nm-field">
+            <label>Report Type</label>
+            <select value={filters.reportType} onChange={(e) => updateFilter("reportType", e.target.value)}>
+              <option value="">All</option>
+              <option value="NEAR_MISS">Near Miss</option>
+              <option value="UNSAFE_ACT">Unsafe Act</option>
+              <option value="UNSAFE_CONDITION">Unsafe Condition</option>
+            </select>
+          </div>
 
-  {/* STEPPER */}
-  <div className="nm-stepper">
-    {STEPS.map((label, i) => (
-      <div
-        key={i}
-        className={`nm-step ${step === i ? "active" : ""} ${step > i ? "done" : ""}`}
-        onClick={() => setStep(i)}
-      >
-        <div className="nm-step-circle">{i + 1}</div>
-        <span>{label}</span>
-      </div>
-    ))}
-  </div>
-   {/* PROGRESS BAR */}
-  <div className="nm-progress">
-    <div
-      className="nm-progress-bar"
-      style={{ width: `${(step + 1) * 33}%` }}
-    />
-  </div>
+          <div className="nm-field">
+            <label>Severity</label>
+            <select value={filters.severity} onChange={(e) => updateFilter("severity", e.target.value)}>
+              <option value="">All</option>
+              <option value="LOW">Low</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
 
-</div>
-      {/* FORM */}
-      <form className="nm-card" onSubmit={submit}>
+          <div className="nm-field">
+            <label>Status</label>
+            <select value={filters.status} onChange={(e) => updateFilter("status", e.target.value)}>
+              <option value="">All</option>
+              <option value="PENDING">Pending</option>
+              <option value="RESOLVED">Resolved</option>
+            </select>
+          </div>
 
-        {/* STEP 1 */}
-     {step === 0 && (
-  <>
-    <div className="nm-section-label">
-  <span className="nm-section-icon">📋</span>
-  Classification
-</div>
+          <div className="nm-field">
+            <label>Department</label>
+            <select
+              value={filters.departmentId}
+              onChange={(e) => updateFilter("departmentId", e.target.value)}
+            >
+              <option value="">All</option>
+              {departments.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-    {/* ROW 1 */}
-    <div className="nm-grid-3">
+          <div className="nm-field nm-date-field">
+            <label>From</label>
+            <input type="date" value={filters.dateFrom} onChange={(e) => updateFilter("dateFrom", e.target.value)} />
+          </div>
 
-      <div className="nm-field">
-        <label>Report Type</label>
-        <select name="reportType" value={form.reportType} onChange={handleChange}>
-          <option value="">Select</option>
-          <option value="NEAR_MISS">Near Miss</option>
-          <option value="UNSAFE_ACT">Unsafe Act</option>
-          <option value="UNSAFE_CONDITION">Unsafe Condition</option>
-        </select>
-        {errors.reportType && <small className="nm-error">{errors.reportType}</small>}
-      </div>
+          <div className="nm-field nm-date-field">
+            <label>To</label>
+            <input type="date" value={filters.dateTo} onChange={(e) => updateFilter("dateTo", e.target.value)} />
+          </div>
 
-      <div className="nm-field">
-        <label>Category</label>
-        <select
-  name="category"
-  value={form.category}
-  onChange={handleChange}
->
-  <option value="">Select</option>
-
-  <option value="WORKPLACE">
-    Workplace
-  </option>
-
-  <option value="PROCESS_NEAR">
-    Process
-  </option>
-</select>
-        {errors.category && <small className="nm-error">{errors.category}</small>}
-      </div>
-
-      <div className="nm-field">
-        <label>Severity</label>
-        <select name="severity" value={form.severity} onChange={handleChange}>
-          <option value="">Select</option>
-          <option value="LOW">Low</option>
-          <option value="HIGH">High</option>
-        </select>
-        {errors.severity && <small className="nm-error">{errors.severity}</small>}
+          <button type="button" className="nm-btn-secondary nm-reset-btn" onClick={resetFilters}>
+            <RotateCcw size={14} />
+            Reset
+          </button>
+        </div>
       </div>
 
-    </div>
+      {/* TABLE */}
+      <div className="nm-card nm-table-card">
+        <div className="nm-section-label">
+          <span className="nm-section-icon">📄</span>
+          Records ({filteredRecords.length})
+        </div>
 
-    {/* ROW 2 (FULL WIDTH) */}
-   <div className="nm-grid-3">
+        <div className="nm-table-wrap">
+          <table className="nm-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Severity</th>
+                <th>Department</th>
+                <th>Hazard</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loading && (
+                <tr>
+                  <td colSpan={7} className="nm-table-msg">
+                    Loading records...
+                  </td>
+                </tr>
+              )}
 
-  <div className="nm-field nm-date-field">
-    <label>Date</label>
-    <input
-      type="date"
-      name="eventDate"
-      value={form.eventDate}
-      onChange={handleChange}
-    />
-  </div>
+              {!loading && pagedRecords.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="nm-table-msg">
+                    <div className="nm-empty-state">
+                      <Inbox size={22} />
+                      <span>No near miss records match these filters</span>
+                    </div>
+                  </td>
+                </tr>
+              )}
 
-  <div className="nm-field nm-date-field">
-    <label>Time</label>
-    <input
-      type="time"
-      name="eventTime"
-      value={form.eventTime || ""}
-      onChange={handleChange}
-    />
-  </div>
+              {!loading &&
+                pagedRecords.map((r) => (
+                  <tr key={r.id || r._id}>
+                    <td>{fmtDate(r.eventDate)}</td>
+                    <td>{REPORT_TYPE_LABEL[r.reportType] || r.reportType || "—"}</td>
+                    <td>{r.category === "WORKPLACE" ? "Workplace" : r.category === "PROCESS_NEAR" ? "Process" : r.category || "—"}</td>
+                    <td>
+                      <span className={`nm-badge ${r.severity === "HIGH" ? "nm-badge-high" : "nm-badge-low"}`}>
+                        {r.severity || "—"}
+                      </span>
+                    </td>
+                    <td>{r.department?.name || r.departmentId || "—"}</td>
+                    <td className="nm-table-truncate">{r.hazardDetails || "—"}</td>
+                    <td>
+                      <span className={`status-pill ${STATUS_STYLE[r.status] || "status-review"}`}>
+                        {r.status || "PENDING"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
 
-</div>
-  </>
-)}
- {/* STEP 2 */}
-{step === 1 && !isUnsafeCondition && (
-  <>
-    <div className="nm-section-label">
-  <span className="nm-section-icon">📍</span>
-  Location
-</div>
+        {totalPages > 1 && (
+          <div className="nm-pagination">
+            <button
+              type="button"
+              className="nm-btn-secondary nm-page-btn"
+              disabled={page === 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+            >
+              <ChevronLeft size={16} />
+            </button>
 
-    <div className="nm-grid-3">
+            <span className="nm-page-info">
+              Page {page} of {totalPages}
+            </span>
 
-      <div className="nm-field">
-
-<label>Division</label>
-
-<select
- name="divisionId"
- value={form.divisionId}
- onChange={handleChange}
->
-
-<option value="">
-Select Division
-</option>
-
-
-{divisions.map((d)=>(
-
-<option
- key={d.id}
- value={d.id}
->
-{d.name}
-</option>
-
-))}
-
-
-</select>
-
-</div>
-
-      <div className="nm-field">
-        <label>Department</label>
-        <select
-  name="departmentId"
-  value={form.departmentId}
-  onChange={handleChange}
->
-  <option value="">Select</option>
-
-  {departments.map((d) => (
-    <option key={d.id} value={d.id}>
-      {d.name}
-    </option>
-  ))}
-</select>
-      </div>
-
-      <div className="nm-field">
-        <label>Location</label>
-        <select
-  name="locationId"
-  value={form.locationId}
-  onChange={handleChange}
->
-  <option value="">Select</option>
-
-  {locations.map((l) => (
-    <option key={l.id} value={l.id}>
-      {l.name}
-    </option>
-  ))}
-</select>
-      </div>
-
-      {/* ✅ ADD SECTION FIELD */}
-      <div className="nm-field">
-  <label>Section</label>
-
-  <select
- name="sectionId"
- value={form.sectionId}
- onChange={handleChange}
->
-    <option value="">Select Section</option>
-
-    {sections.map((section) => (
-      <option 
- key={section.id} 
- value={section.id}
->
-        {section.name}
-      </option>
-    ))}
-
-  </select>
-</div>
-
-    </div>
-  </>
-)}
-
-{step === 2 && (
-  <>
-    <div className="nm-section-label">
-        <span className="nm-section-icon">⚠️</span>
-          Incident Details
-      </div>
-
-    {/* ROW 1 */}
-    <div className="nm-grid-2 align-top">
-
-      {/* DESCRIPTION */}
-      <div className="nm-field nm-desc">
-        <label>Description</label>
-
-        <textarea
-          name="hazardDetails"
-          value={form.hazardDetails}
-          onChange={handleChange}
-          placeholder="Describe incident..."
-        />
-
-        {form.hazardDetails && (
-          <div className="nm-ai-box">
-            💡 {getSuggestion()}
+            <button
+              type="button"
+              className="nm-btn-secondary nm-page-btn"
+              disabled={page === totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
         )}
       </div>
 
-      {/* RIGHT SIDE STACK */}
-      <div className="nm-stack">
-
-        {/* CAUSE */}
-        <div className="nm-field">
-          <label>Cause Details</label>
-          <select
-  name="causeDetails"
-  value={form.causeDetails}
-  onChange={handleChange}
->
-  <option value="">Select Cause</option>
-
-  {CAUSE_OPTIONS.map((cause) => (
-    <option
-      key={cause}
-      value={cause}
-    >
-      {cause}
-    </option>
-  ))}
-</select>
-
-        </div>
-        {form.causeDetails === "Other" && (
-  <div className="nm-field">
-    <label>Specify Cause</label>
-
-    <input
-      type="text"
-      name="causeOther"
-      value={form.causeOther}
-      onChange={handleChange}
-      placeholder="Enter cause"
-    />
-  </div>
-)}
-
-        {/* IMMEDIATE ACTION */}
-        <div className="nm-field">
-          <label>Immediate Action</label>
-          <textarea
-            name="preventionAction"
-            value={form.preventionAction}
-            onChange={handleChange}
-          />
-        </div>
-
-      </div>
-    </div>
-
-    {/* ROW 3 */}
-    <div className="nm-grid-3">
-      <div className="nm-field">
-  <label>Incident Photos</label>
-
-  <input
-    type="file"
-    name="incidentPhotos"
-    multiple
-    accept="image/*"
-    onChange={handleChange}
-  />
-</div>
-
-      {/* PHOTO */}
-      <div className="nm-field">
-        <label>Corrective Photo</label>
-        <input
-  type="file"
-  name="closurePhotos"
-  multiple
-  accept="image/*"
-  onChange={handleChange}
-/>
-      </div>
-
-      {/* INVESTIGATION */}
-      <div className="nm-field">
-        <label>Investigation</label>
-        <select
-  name="investigationRequirement"
-  value={form.investigationRequirement}
-  onChange={handleChange}
-  disabled={
-  form.severity === "HIGH" ||
-  isUnsafeCondition
-}
->
-  <option value="">
-    Select
-  </option>
-
-  <option value="REQUIRED">
-    Required
-  </option>
-
-  <option value="NOT_REQUIRED">
-    Not Required
-  </option>
-</select>
-      </div>
-
-      {form.severity === "HIGH" && (
-  <small className="nm-warning">
-    Investigation mandatory for High Severity
-  </small>
-)}
-
-      
-
-    </div>
-  </>
-)}
-        {/* ACTION BAR */}
-        <div className="nm-actions">
-
-        {step > 0 && (
-             <button
-                type="button"
-               className="nm-btn-secondary nm-back-btn"
-            onClick={() => setStep(step - 1)}
-             >
-             ← Back
-            </button>
-        )}
-
-          {step < 2 ? (
-            <button
-              type="button"
-              className="nm-btn-primary"
-              onClick={() => {
-  if (!validateStep()) return;
-
-  if (
-  step === 0 &&
-  form.reportType === "UNSAFE_CONDITION"
-) {
-  setStep(2);
-} else {
-  setStep(step + 1);
-}
-}}
-            >
-              Next
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={submitting}
-              className="nm-btn-primary"
-            >
-              {submitting ? "Submitting..." : "Submit"}
-            </button>
-          )}
-
-        </div>
-
-      </form>
+      {/* ADD NEAR MISS MODAL */}
+      {showForm && <Nmf onSuccess={handleFormSuccess} onCancel={handleFormCancel} />}
     </div>
   );
 }

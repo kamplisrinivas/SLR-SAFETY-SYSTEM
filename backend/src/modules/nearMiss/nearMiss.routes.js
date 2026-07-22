@@ -17,7 +17,8 @@ router.post(
   authorize(
     'REPORTER',
     'SAFETY_ADMIN',
-    'SAFETY_AUDITOR'
+    'SAFETY_AUDITOR',
+    'ADMIN',
   ),
   upload.fields([
     {

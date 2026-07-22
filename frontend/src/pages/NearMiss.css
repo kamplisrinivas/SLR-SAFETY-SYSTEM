@@ -1053,3 +1053,446 @@ body::before{
   padding: 6px;
   font-size: 12px;
 }
+/* =========================================================
+   DASHBOARD ADDITIONS — append below the existing NearMiss.css
+   (Add Near Miss button, charts, filters, table, modal)
+========================================================= */
+
+/* ADD BUTTON IN HEADER */
+.nm-add-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+
+/* =========================================
+   CHART GRID
+========================================= */
+
+.nm-chart-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.nm-chart-card{
+  padding:24px;
+}
+
+/* DONUT */
+
+.nm-donut-row{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  flex-wrap:wrap;
+}
+
+.nm-donut-wrap{
+  position:relative;
+  width:170px;
+  height:170px;
+  flex-shrink:0;
+}
+
+.nm-donut{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  box-shadow:var(--shadow-sm);
+  transition:background .4s ease;
+}
+
+.nm-donut-hole{
+  position:absolute;
+  inset:26px;
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(6px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 2px 8px rgba(15,23,42,.06);
+}
+
+.nm-donut-hole strong{
+  font-size:26px;
+  font-weight:800;
+  color:var(--text);
+}
+
+.nm-donut-hole span{
+  font-size:11px;
+  color:var(--text-muted);
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+}
+
+.nm-donut-legend{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.nm-legend-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+
+.nm-legend-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.nm-legend-label{
+  color:var(--text-light);
+  font-weight:600;
+  min-width:110px;
+}
+
+.nm-legend-value{
+  font-weight:800;
+  color:var(--text);
+}
+
+.nm-legend-empty{
+  color:var(--text-muted);
+  font-size:13px;
+}
+
+.nm-trend-legend{
+  flex-direction:row;
+  gap:18px;
+  margin-top:14px;
+}
+
+/* BAR / TREND CHART */
+
+.nm-bar-chart{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  height:180px;
+  padding-top:20px;
+}
+
+.nm-bar-col{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+}
+
+.nm-bar-count{
+  font-size:11px;
+  font-weight:700;
+  color:var(--text-muted);
+  min-height:14px;
+}
+
+.nm-bar-track{
+  width:100%;
+  max-width:34px;
+  flex:1;
+  display:flex;
+  flex-direction:column-reverse;
+  background:#eef2f7;
+  border-radius:8px 8px 4px 4px;
+  overflow:hidden;
+}
+
+.nm-bar-seg{
+  width:100%;
+  transition:height .35s ease;
+}
+
+.nm-bar-seg-low{
+  background:linear-gradient(180deg,#22c55e,#16a34a);
+}
+
+.nm-bar-seg-high{
+  background:linear-gradient(180deg,#ef4444,#dc2626);
+}
+
+.nm-bar-label{
+  margin-top:8px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--text-muted);
+}
+
+/* =========================================
+   FILTER BAR
+========================================= */
+
+.nm-filter-card{
+  padding:22px 26px;
+}
+
+.nm-filter-bar{
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.nm-filter-bar .nm-field{
+  min-width:150px;
+}
+
+.nm-search-field{
+  min-width:220px;
+  flex:1 1 220px;
+}
+
+.nm-search-input{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:44px;
+  padding:0 14px;
+  background:linear-gradient(180deg,#ffffff,#f8fafc);
+  border:1px solid #dbe3ef;
+  border-radius:14px;
+  color:var(--text-muted);
+}
+
+.nm-search-input input{
+  border:none;
+  outline:none;
+  background:transparent;
+  font-size:13px;
+  width:100%;
+  color:var(--text);
+}
+
+.nm-reset-btn{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 18px;
+  font-weight:600;
+  color:var(--text-light);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.nm-table-card{
+  padding:24px;
+}
+
+.nm-table-wrap{
+  overflow-x:auto;
+  border-radius:16px;
+  border:1px solid rgba(226,232,240,.8);
+}
+
+.nm-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+.nm-table thead th{
+  text-align:left;
+  padding:12px 16px;
+  background:rgba(0,167,111,.06);
+  color:var(--text-light);
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.nm-table tbody td{
+  padding:13px 16px;
+  border-top:1px solid rgba(226,232,240,.7);
+  color:var(--text);
+  vertical-align:middle;
+}
+
+.nm-table tbody tr:hover{
+  background:rgba(14,165,233,.04);
+}
+
+.nm-table-truncate{
+  max-width:240px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.nm-table-msg{
+  text-align:center;
+  padding:36px 16px;
+  color:var(--text-muted);
+}
+
+.nm-empty-state{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  color:var(--text-muted);
+}
+
+.nm-badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+.nm-badge-low{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+.nm-badge-high{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+.status-pill{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--text);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.nm-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:18px;
+}
+
+.nm-page-btn{
+  width:38px;
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+
+.nm-page-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.nm-page-info{
+  font-size:13px;
+  font-weight:600;
+  color:var(--text-light);
+}
+
+/* =========================================
+   MODAL (Add Near Miss)
+========================================= */
+
+.nm-modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 16px;
+  overflow-y:auto;
+
+  background:rgba(15,23,42,.45);
+  backdrop-filter:blur(6px);
+}
+
+.nm-modal-panel{
+  width:100%;
+  max-width:1800px;
+
+  background:var(--bg-gradient), #fff;
+  border-radius:30px;
+  padding:28px;
+
+  box-shadow:var(--shadow-lg);
+  animation:fadeIn .25s ease;
+}
+
+.nm-modal-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.nm-modal-title{
+  font-size:1.4rem;
+  font-weight:800;
+  color:var(--text);
+}
+
+.nm-modal-sub{
+  color:var(--text-light);
+  font-size:13px;
+  margin-top:2px;
+}
+
+.nm-modal-close{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid rgba(203,213,225,.8);
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text-muted);
+  transition:.2s;
+}
+
+.nm-modal-close:hover{
+  background:#f1f5f9;
+  color:var(--text);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width:900px){
+  .nm-chart-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:640px){
+  .nm-donut-row{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nm-filter-bar{
+    flex-direction:column;
+    align-items:stretch;
+  }
+}
