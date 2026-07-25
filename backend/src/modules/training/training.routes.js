@@ -15,6 +15,7 @@ router.post(
   "/",
   authenticate,
   authorize(
+    "ADMIN",
     "SAFETY_ADMIN",
     "SAFETY_AUDITOR",
     "EMPLOYEE",
@@ -43,6 +44,7 @@ router.patch(
   "/:id/attendance",
   authenticate,
   authorize(
+    "ADMIN",
     "SAFETY_ADMIN",
     "SAFETY_AUDITOR",
     "EMPLOYEE"
@@ -55,6 +57,7 @@ router.get(
   "/:id/report",
   authenticate,
   authorize(
+    "ADMIN",
     "SAFETY_ADMIN",
     "SAFETY_AUDITOR",
     "EMPLOYEE"
@@ -65,7 +68,7 @@ router.get(
 router.post(
   "/attendance/bulk",
   authenticate,
-  authorize("SAFETY_ADMIN", "SAFETY_AUDITOR", "EMPLOYEE", "HOD"),
+  authorize("SAFETY_ADMIN", "ADMIN","SAFETY_AUDITOR", "EMPLOYEE", "HOD"),
   controller.bulkSaveAttendance
 );
 

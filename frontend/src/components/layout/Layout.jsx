@@ -207,40 +207,39 @@ const handleNotificationClick = async (notification) => {
 
 
 const submitHDResponse = async () => {
+  console.log("Selected Notification:", selectedNotification);
+  console.log("Deployment ID:", selectedNotification?.id);
+  console.log("Status:", hdStatus);
+  console.log("Remark:", hdRemark);
 
-    if (
-        hdStatus === "REJECTED" &&
-        !hdRemark.trim()
-    ) {
+  if (hdStatus === "REJECTED" && !hdRemark.trim()) {
+    alert("Remark is mandatory.");
+    return;
+  }
 
-        alert("Remark is mandatory.");
-
-        return;
-
-    }
-
-    await API.patch(
-
-        `/horizontal-deployment/${selectedNotification.id}/respond`,
-
-        {
-
-            status: hdStatus,
-
-            remark: hdRemark
-
-        }
-
+  try {
+    const res = await API.patch(
+      `/horizontal-deployment/${selectedNotification.id}/respond`,
+      {
+        status: hdStatus,
+        remark: hdRemark,
+      }
     );
+
+    console.log("API Response:", res.data);
 
     alert("Response Submitted");
 
     setShowHDPopup(false);
-
+    setHdStatus("");
     setHdRemark("");
 
-    setHdStatus("");
+  } catch (err) {
+    console.log("Error:", err.response?.data);
+    console.log(err);
 
+    alert(err.response?.data?.message || "Failed");
+  }
 };
 
 

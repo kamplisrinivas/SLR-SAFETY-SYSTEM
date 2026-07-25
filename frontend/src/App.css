@@ -60,11 +60,14 @@ button{
   position:sticky;
   top:0;
   z-index:1000;
-  height:78px;
+  min-height: 78px;
+  height:auto;
   display:flex;
   align-items:center;
+  flex-wrap: wrap;
   justify-content:space-between;
-  padding:0 20px;
+  gap: 12px;
+  padding: 12px 20px;
   background:
     linear-gradient(
       135deg,
@@ -105,7 +108,7 @@ button{
 
 .company-name{
   color:white;
-  font-size:26px;
+  font-size:clamp(18px,2vw,26px);
   font-weight:800;
   letter-spacing:-0.02em;
 }
@@ -165,7 +168,7 @@ button{
 .nav-link{
   position:relative;
   height:46px;
-  padding:0 18px;
+  padding:0 12px;
   border-radius:16px;
   transition:.3s ease;
 }
@@ -210,7 +213,8 @@ button{
 ================================== */
 
 .search-box{
-  width:340px;
+  width:100%;
+    max-width:340px;
   height:46px;
   border-radius:18px;
   background:
@@ -371,4 +375,51 @@ button{
   .company-subtitle{
     display:none;
   }
+}
+
+@media (max-width:768px){
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .topbar-right{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .search-box{
+        display:block;
+        max-width:100%;
+    }
+
+    .company-name{
+        font-size:20px;
+    }
+
+    .user-info{
+        display:none;
+    }
+}
+
+@media (max-width:480px){
+
+    .logo-box{
+        width:40px;
+        height:40px;
+    }
+
+    .company-name{
+        font-size:18px;
+    }
+
+    .topbar{
+        padding:10px;
+    }
+
+    .live-btn{
+        padding:0 12px;
+        font-size:13px;
+    }
 }

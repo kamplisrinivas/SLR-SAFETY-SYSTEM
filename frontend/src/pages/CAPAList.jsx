@@ -18,6 +18,12 @@ import {
 
 import "./CAPA.css";
 
+{/* Add near STATUS_CONFIG, at the top of the file */}
+const HD_RESPONSE_CONFIG = {
+  ACCEPTED: { color: "#059669", bg: "#d1fae5", label: "Accepted" },
+  REJECTED: { color: "#dc2626", bg: "#fee2e2", label: "Rejected" },
+};
+
 const STATUS_CONFIG = {
   OPEN: {
     color: "#2563eb",
@@ -1137,21 +1143,56 @@ const matchSearch =
                         : "-"}
                       </td>
 
-                      <td>
+                     <td>
   {capa.horizontalDeployments?.length > 0 ? (
     <div className="hd-assigned-list">
       {capa.horizontalDeployments.map((hd) => {
-
-        console.log("HD ID:", hd.id);
-        console.log(hd);
+        const hdSta =
+          HD_RESPONSE_CONFIG[hd.responseStatus] || {
+            color: "#d97706",
+            bg: "#fef3c7",
+            label: "Pending Response",
+          };
 
         return (
           <div key={hd.id} className="hd-card">
             <strong>{hd.division?.name || "-"}</strong>
-
             <div>{hd.department?.name || "-"}</div>
-
             <small>{hd.section?.name || "-"}</small>
+
+            <div style={{ marginTop: 6 }}>
+              <span
+                className="capa-badge"
+                style={{
+                  background: hdSta.bg,
+                  color: hdSta.color,
+                  fontSize: 10,
+                }}
+              >
+                {hdSta.label}
+              </span>
+            </div>
+
+            {hd.responseStatus === "REJECTED" && hd.responseRemark && (
+              <div
+                style={{
+                  marginTop: 4,
+                  fontSize: 11,
+                  color: "#6B7280",
+                  fontStyle: "italic",
+                }}
+              >
+                "{hd.responseRemark}"
+              </div>
+            )}
+
+            {hd.respondedBy?.name && (
+              <div style={{ marginTop: 2, fontSize: 10, color: "#9CA3AF" }}>
+                by {hd.respondedBy.name}
+                {hd.respondedAt &&
+                  ` · ${new Date(hd.respondedAt).toLocaleDateString()}`}
+              </div>
+            )}
           </div>
         );
       })}
