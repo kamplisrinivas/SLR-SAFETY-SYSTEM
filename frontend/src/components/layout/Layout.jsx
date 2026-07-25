@@ -140,6 +140,14 @@ export default function Layout() {
       const [notifications, setNotifications] = useState([]);
 const [showNotifications, setShowNotifications] = useState(false);
 
+const [showHDPopup, setShowHDPopup] = useState(false);
+
+const [selectedNotification, setSelectedNotification] = useState(null);
+
+const [hdRemark, setHdRemark] = useState("");
+
+const [hdStatus, setHdStatus] = useState("");
+
 useEffect(() => {
   loadNotifications();
 
@@ -175,6 +183,64 @@ const markAsRead = async (id) => {
   } catch (err) {
     console.error(err);
   }
+};
+
+const handleNotificationClick = async (notification) => {
+
+  await markAsRead(notification.id);
+
+  // Only Horizontal Deployment notifications
+  if (
+      notification.type === "HORIZONTAL_DEPLOYMENT"
+  ) {
+
+      const res = await API.get(`/horizontal-deployment/deployment/${notification.referenceId}`);
+
+      setSelectedNotification(res.data.data);
+
+      setShowHDPopup(true);
+
+      return;
+  }
+
+};
+
+
+const submitHDResponse = async () => {
+
+    if (
+        hdStatus === "REJECTED" &&
+        !hdRemark.trim()
+    ) {
+
+        alert("Remark is mandatory.");
+
+        return;
+
+    }
+
+    await API.patch(
+
+        `/horizontal-deployment/${selectedNotification.id}/respond`,
+
+        {
+
+            status: hdStatus,
+
+            remark: hdRemark
+
+        }
+
+    );
+
+    alert("Response Submitted");
+
+    setShowHDPopup(false);
+
+    setHdRemark("");
+
+    setHdStatus("");
+
 };
 
 
@@ -327,7 +393,7 @@ const markAsRead = async (id) => {
           <div
   key={n.id}
   className={`notification-item ${n.isRead ? "" : "unread"}`}
-  onClick={() => markAsRead(n.id)}
+  onClick={() => handleNotificationClick(n)}
 >
             <strong>{n.title}</strong>
 
@@ -344,6 +410,125 @@ const markAsRead = async (id) => {
 
     </div>
   )}
+
+  {
+showHDPopup && (
+
+<div className="modal-overlay">
+
+<div className="modal-card">
+
+<h2>Horizontal Deployment</h2>
+
+<p>
+
+<strong>CAPA :</strong>
+
+{selectedNotification?.capa?.capaNumber}
+
+</p>
+
+<p>
+
+<strong>Caution :</strong>
+
+{selectedNotification?.caution}
+
+</p>
+
+<div
+style={{
+display:"flex",
+gap:15,
+marginTop:20
+}}
+>
+
+<button
+
+className={
+hdStatus==="ACCEPTED"
+?"active-btn":""
+}
+
+onClick={()=>setHdStatus("ACCEPTED")}
+
+>
+
+Accept
+
+</button>
+
+<button
+
+className={
+hdStatus==="REJECTED"
+?"reject-btn":""
+}
+
+onClick={()=>setHdStatus("REJECTED")}
+
+>
+
+Reject
+
+</button>
+
+</div>
+
+{
+
+hdStatus==="REJECTED" && (
+
+<textarea
+
+placeholder="Enter Remark"
+
+value={hdRemark}
+
+onChange={(e)=>setHdRemark(e.target.value)}
+
+/>
+
+)
+
+}
+
+<div
+style={{
+marginTop:20,
+display:"flex",
+justifyContent:"flex-end",
+gap:10
+}}
+>
+
+<button
+onClick={()=>{
+setShowHDPopup(false);
+}}
+>
+
+Cancel
+
+</button>
+
+<button
+onClick={submitHDResponse}
+>
+
+Submit
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+)
+}
 </div>
 
           <button className="icon-btn">

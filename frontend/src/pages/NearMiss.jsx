@@ -468,14 +468,18 @@ export default function NearMiss() {
           <table className="nm-table">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Type</th>
-                <th>Category</th>
-                <th>Severity</th>
-                <th>Department</th>
-                <th>Hazard</th>
-                <th>Status</th>
-              </tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Severity</th>
+              <th>Department</th>
+              <th>Hazard</th>
+
+              <th>Incident Photo</th>
+              <th>Corrective Photo</th>
+
+              <th>Status</th>
+            </tr>
             </thead>
             <tbody>
               {loading && (
@@ -509,7 +513,48 @@ export default function NearMiss() {
                       </span>
                     </td>
                     <td>{r.department?.name || r.departmentId || "—"}</td>
-                    <td className="nm-table-truncate">{r.hazardDetails || "—"}</td>
+                    <td className="nm-table-truncate">
+                      {r.hazardDetails || "—"}
+                    </td>
+
+                    {/* Incident Photo */}
+                    <td>
+                      {r.incidentPhotos?.length ? (
+                        <img
+                          src={`http://192.168.11.38:5000/${r.incidentPhotos[0]}`}
+                          alt="Incident"
+                          className="nm-photo"
+                          onClick={() =>
+                            window.open(
+                              `http://192.168.11.38:5000/${r.incidentPhotos[0]}`,
+                              "_blank"
+                            )
+                          }
+                        />
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+
+                    {/* Closure Photo */}
+                    <td>
+                      {r.closurePhotos?.length ? (
+                        <img
+                          src={`http://192.168.11.38:5000/${r.closurePhotos[0]}`}
+                          alt="Closure"
+                          className="nm-photo"
+                          onClick={() =>
+                            window.open(
+                              `http://192.168.11.38:5000/${r.closurePhotos[0]}`,
+                              "_blank"
+                            )
+                          }
+                        />
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+
                     <td>
                       <span className={`status-pill ${STATUS_STYLE[r.status] || "status-review"}`}>
                         {r.status || "PENDING"}

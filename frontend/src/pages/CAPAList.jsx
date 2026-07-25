@@ -253,6 +253,26 @@ export default function CAPAList() {
   const [form, setForm] = useState(EMPTY_FORM);
 
   const [detailsCapa, setDetailsCapa] = useState(null);
+  const [showHDModal, setShowHDModal] = useState(false);
+
+const [selectedCAPA, setSelectedCAPA] = useState(null);
+
+const [divisions, setDivisions] = useState([]);
+
+const [departments, setDepartments] = useState([]);
+
+const [sections, setSections] = useState([]);
+
+const loggedInUser = JSON.parse(
+  localStorage.getItem("user") || "{}"
+);
+
+const [hdForm, setHdForm] = useState({
+  divisionId: "",
+  departmentIds: [],
+  sectionIds: [],
+  caution: "",
+});
 
   const [showForm, setShowForm] = useState(false);
 
@@ -271,6 +291,16 @@ export default function CAPAList() {
   // =========================
   // FETCH CAPAs
   // =========================
+
+  console.log({
+  capaId: selectedCAPA?.id,
+  divisionId: hdForm.divisionId,
+  departmentIds: hdForm.departmentIds,
+  sectionIds: hdForm.sectionIds,
+  caution: hdForm.caution,
+});
+
+
   const fetchCAPAs = async () => {
 
     setLoading(true);
@@ -317,8 +347,32 @@ export default function CAPAList() {
 
   fetchAuditInspections();
 
+  fetchDivisions();
+
+  fetchDepartments();
+
+  fetchSections();
+
 }, []);
 
+
+const fetchDivisions = async () => {
+  const res = await API.get("/divisions");
+  setDivisions(res.data.data || []);
+};
+
+const fetchDepartments = async () => {
+  const res = await API.get("/departments");
+  setDepartments(res.data.data || []);
+};
+
+const fetchSections = async (departmentIds = "") => {
+  const res = await API.get(
+    `/sections${departmentIds ? `?departmentIds=${departmentIds}` : ""}`
+  );
+
+  setSections(res.data.data || []);
+};
 
   const fetchAuditInspections = async () => {
   try {
@@ -332,6 +386,42 @@ export default function CAPAList() {
   // =========================
   // HANDLE FORM
   // =========================
+
+
+
+  const assignHorizontalDeployment = async () => {
+  if (!selectedCAPA) {
+    alert("Please select a CAPA first.");
+    return;
+  }
+
+  try {
+    await API.post("/horizontal-deployment/assign", {
+      capaId: selectedCAPA.id,
+      divisionId: hdForm.divisionId,
+      departmentIds: hdForm.departmentIds,
+      sectionIds: hdForm.sectionIds,
+      caution: hdForm.caution,
+    });
+
+    alert("Horizontal Deployment Assigned");
+
+    setShowHDModal(false);
+
+    setHdForm({
+      divisionId: "",
+      departmentIds: [],
+      sectionIds: [],
+      caution: "",
+    });
+
+    fetchCAPAs();
+  } catch (err) {
+    alert(err.response?.data?.message);
+  }
+};
+
+
   const handleChange = (e) => {
 
     setForm({
@@ -409,12 +499,20 @@ export default function CAPAList() {
   // =========================
   const filtered = capas.filter((c) => {
 
-    const matchSearch =
-  c.actionTitle?.toLowerCase().includes(search.toLowerCase()) ||
-  c.capaNumber?.toLowerCase().includes(search.toLowerCase()) ||
-  c.nearMiss?.caseNumber?.toLowerCase().includes(search.toLowerCase()) ||
-  c.auditInspection?.observation?.toLowerCase().includes(search.toLowerCase()) ||
-  c.auditInspection?.division?.toLowerCase().includes(search.toLowerCase());
+    const q = search.toLowerCase();
+
+const matchSearch =
+  c.capaNumber?.toLowerCase().includes(q) ||
+  c.actionTitle?.toLowerCase().includes(q) ||
+
+  c.auditInspection?.source?.toLowerCase().includes(q) ||
+  c.auditInspection?.observation?.toLowerCase().includes(q) ||
+  c.auditInspection?.correctiveAction?.toLowerCase().includes(q) ||
+
+  c.nearMiss?.reportType?.toLowerCase().includes(q) ||
+  c.nearMiss?.caseNumber?.toLowerCase().includes(q) ||
+  c.nearMiss?.hazardDetails?.toLowerCase().includes(q) ||
+  c.nearMiss?.preventionAction?.toLowerCase().includes(q);
 
     const matchStatus =
 
@@ -450,9 +548,11 @@ export default function CAPAList() {
       ).length,
   };
 
-  return (
+     return (
 
-    <div className="capa-page">
+      <>
+
+      <div className="capa-page">
 
       {/* HEADER */}
       <div className="capa-header">
@@ -832,28 +932,17 @@ export default function CAPAList() {
           <table className="capa-table">
 
             <thead>
-
-              <tr>
-
-                <th>CAPA No.</th>
-
-                <th>Reference</th>
-
-                <th>Evidence</th>
-
-                <th>Action</th>
-
-                <th>Assigned To</th>
-
-                <th>Status</th>
-
-                <th>Source</th>
-
-                <th>Actions</th>
-
-
-              </tr>
-
+            <tr>
+              <th>CAPA No.</th>
+              <th>Source / Reference</th>
+              <th>Observation</th>
+              <th>Evidence</th>
+              <th>Corrective Action</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>Horizontal Deployment</th>
+              <th>Action By Users</th>
+            </tr>
             </thead>
 
             <tbody>
@@ -899,105 +988,129 @@ export default function CAPAList() {
                       </td>
 
                       <td>
-  {capa.sourceType === "NEAR_MISS" && capa.nearMiss ? (
-    <div className="capa-nm">
-      <strong>{capa.nearMiss.caseNumber}</strong>
-      <small>{capa.nearMiss.hazardDetails}</small>
-    </div>
-  ) : capa.sourceType === "AUDIT_INSPECTION" && capa.auditInspection ? (
-    <div
-      className="capa-nm"
-      style={{ cursor: "pointer" }}
-      onClick={() => setDetailsCapa(capa)}
-      title="Click to view full audit inspection details"
-    >
-      <strong>{capa.auditInspection.division}</strong>
-      <small>{capa.auditInspection.observation}</small>
-    </div>
-  ) : (
-    "-"
-  )}
-</td>
-
-                      <td>
-  {capa.sourceType === "NEAR_MISS" ? (
-    capa.nearMiss?.attachment ? (
-      <a
-        href={`http://192.168.11.38:5000/${capa.nearMiss.attachment}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        View Evidence
-      </a>
-    ) : (
-      "-"
-    )
-  ) : capa.sourceType === "AUDIT_INSPECTION" ? (
-    capa.auditInspection?.photos?.length ? (
-      <a
-        href={`http://192.168.11.38:5000${capa.auditInspection.photos[0].url}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        View Photo
-      </a>
-    ) : (
-      "-"
-    )
-  ) : (
-    "-"
-  )}
-</td>
-
-                      <td>
-
-                        <div className="capa-action-content">
-
-                          <strong>
-                            {capa.actionTitle}
-                          </strong>
-
-                         <div className="capa-action-description">
-  {capa.sourceType === "NEAR_MISS"
-    ? capa.nearMiss?.preventionAction || capa.actionDescription
-    : capa.auditInspection?.correctiveAction || capa.actionDescription}
-</div>
-
-
-                        </div>
-
-                      </td>
-
-                      <td>
-
-                        {capa.assignedTo ? (
-
-                          <div className="capa-user-chip">
-
-                            <div className="capa-user-avatar">
-
-                              {
-                                capa.assignedTo.name
-                                  ?.charAt(0)
-                                  .toUpperCase()
-                              }
-
-                            </div>
-
-                            <span>
-                              {
-                                capa.assignedTo
-                                  .name
-                              }
-                            </span>
-
-                          </div>
-
+                        {capa.sourceType === "AUDIT_INSPECTION" ? (
+                          <>
+                            <strong>{capa.auditInspection?.source || "-"}</strong>
+                            <br />
+                            <small>{capa.auditInspection?.division}</small>
+                          </>
+                        ) : capa.sourceType === "NEAR_MISS" ? (
+                          <>
+                            <strong>{capa.nearMiss?.reportType}</strong>
+                            <br />
+                            <small>{capa.nearMiss?.caseNumber}</small>
+                          </>
                         ) : (
                           "-"
                         )}
-
                       </td>
+
+                      <td>
+                        {capa.sourceType === "AUDIT_INSPECTION"
+                          ? capa.auditInspection?.observation
+                          : capa.nearMiss?.hazardDetails}
+                      </td>
+
+                      <td>
+                        {capa.sourceType === "NEAR_MISS" ? (
+                          capa.nearMiss?.incidentPhotos?.length ? (
+                            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                              {capa.nearMiss.incidentPhotos.map((photo, index) => (
+                                <img
+                                  key={index}
+                                  src={`http://192.168.11.38:5000/${photo}`}
+                                  alt="Incident"
+                                  onClick={() =>
+                                    window.open(
+                                      `http://192.168.11.38:5000/${photo}`,
+                                      "_blank"
+                                    )
+                                  }
+                                  style={{
+                                    width: 45,
+                                    height: 45,
+                                    objectFit: "cover",
+                                    borderRadius: 6,
+                                    cursor: "pointer",
+                                    border: "1px solid #ddd",
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          ) : (
+                            "-"
+                          )
+                        ) : capa.sourceType === "AUDIT_INSPECTION" ? (
+                          capa.auditInspection?.photos?.length ? (
+                            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                              {capa.auditInspection.photos.map((photo, index) => {
+                                const url = photo.url.startsWith("http")
+                                  ? photo.url
+                                  : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+
+                                return (
+                                  <img
+                                    key={index}
+                                    src={url}
+                                    alt="Audit"
+                                    onClick={() => window.open(url, "_blank")}
+                                    style={{
+                                      width: 45,
+                                      height: 45,
+                                      objectFit: "cover",
+                                      borderRadius: 6,
+                                      cursor: "pointer",
+                                      border: "1px solid #ddd",
+                                    }}
+                                  />
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            "-"
+                          )
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+
+                      <td>
+                      {capa.sourceType === "AUDIT_INSPECTION"
+                        ? capa.auditInspection?.correctiveAction
+                        : capa.nearMiss?.preventionAction}
+                    </td>
+
+                      <td>
+                      {capa.sourceType === "AUDIT_INSPECTION" ? (
+                        capa.auditInspection?.responsiblePerson ? (
+                          <div className="capa-user-chip">
+                            <div className="capa-user-avatar">
+                              {capa.auditInspection.responsiblePerson
+                                .charAt(0)
+                                .toUpperCase()}
+                            </div>
+
+                            <span>
+                              {capa.auditInspection.responsiblePerson}
+                            </span>
+                          </div>
+                        ) : (
+                          "-"
+                        )
+                      ) : capa.assignedTo ? (
+                        <div className="capa-user-chip">
+                          <div className="capa-user-avatar">
+                            {capa.assignedTo.name
+                              ?.charAt(0)
+                              .toUpperCase()}
+                          </div>
+
+                          <span>{capa.assignedTo.name}</span>
+                        </div>
+                      ) : (
+                        "-"
+                      )}
+                    </td>
 
                       <td>
 
@@ -1016,9 +1129,49 @@ export default function CAPAList() {
 
                       </td>
 
-                      <td>{capa.source || "-"}</td>
+                      <td>
+                      {capa.sourceType === "AUDIT_INSPECTION"
+                        ? capa.auditInspection?.source || "-"
+                        : capa.sourceType === "NEAR_MISS"
+                        ? capa.nearMiss?.source || "-"
+                        : "-"}
+                      </td>
 
                       <td>
+  {capa.horizontalDeployments?.length > 0 ? (
+    <div className="hd-assigned-list">
+      {capa.horizontalDeployments.map((hd) => {
+
+        console.log("HD ID:", hd.id);
+        console.log(hd);
+
+        return (
+          <div key={hd.id} className="hd-card">
+            <strong>{hd.division?.name || "-"}</strong>
+
+            <div>{hd.department?.name || "-"}</div>
+
+            <small>{hd.section?.name || "-"}</small>
+          </div>
+        );
+      })}
+    </div>
+  ) : loggedInUser.role === "ADMIN" ? (
+    <button
+      className="capa-action-btn blue"
+      onClick={() => {
+        setSelectedCAPA(capa);
+        setShowHDModal(true);
+      }}
+    >
+      Assign
+    </button>
+  ) : (
+    "-"
+  )}
+</td>
+
+                      {/* <td>
 
                         <div className="capa-action-btns">
 
@@ -1118,7 +1271,7 @@ export default function CAPAList() {
 
                         </div>
 
-                      </td>
+                      </td> */}
 
                     </tr>
                   );
@@ -1134,5 +1287,181 @@ export default function CAPAList() {
       </div>
 
     </div>
-  );
+
+{showHDModal && (
+
+<div className="modal-overlay">
+
+<div className="modal-card">
+
+<h3>Horizontal Deployment</h3>
+
+<select
+value={hdForm.divisionId}
+onChange={(e)=>
+setHdForm({
+...hdForm,
+divisionId:e.target.value
+})
+}
+>
+
+<option value="">Select Division</option>
+
+{divisions.map(div=>(
+<option key={div.id} value={div.id}>
+{div.name}
+</option>
+))}
+
+</select>
+
+<div className="hd-section-box">
+  <div className="hd-section-title">
+    Select Departments
+  </div>
+
+  <div className="hd-section-list">
+    {departments.map((dep) => (
+      <label key={dep.id} className="hd-section-item">
+        <input
+          type="checkbox"
+          checked={hdForm.departmentIds.includes(dep.id)}
+          onChange={async (e) => {
+            let updatedDepartments;
+
+            if (e.target.checked) {
+              updatedDepartments = [
+                ...hdForm.departmentIds,
+                dep.id,
+              ];
+            } else {
+              updatedDepartments =
+                hdForm.departmentIds.filter(
+                  (id) => id !== dep.id
+                );
+            }
+
+            setHdForm({
+              ...hdForm,
+              departmentIds: updatedDepartments,
+            });
+
+            // Load sections for all selected departments
+            // Load sections for all selected departments
+let allSections = [];
+
+for (const id of updatedDepartments) {
+  const res = await API.get(`/sections?departmentId=${id}`);
+  allSections.push(...res.data.data);
+}
+
+// Remove duplicate sections
+const uniqueSections = Array.from(
+  new Map(allSections.map((section) => [section.id, section])).values()
+);
+
+setSections(uniqueSections);
+          }}
+        />
+
+        <span>{dep.name}</span>
+      </label>
+    ))}
+  </div>
+</div>
+
+<div className="hd-section-box">
+  <div className="hd-section-title">
+    Select Sections
+  </div>
+
+  <div className="hd-section-list">
+    {sections.length === 0 ? (
+      <div className="hd-empty">
+        Please select a department first
+      </div>
+    ) : (
+      sections.map((sec) => (
+        <label key={sec.id} className="hd-section-item">
+          <input
+            type="checkbox"
+            checked={hdForm.sectionIds.includes(sec.id)}
+            onChange={(e) => {
+              if (e.target.checked) {
+                setHdForm({
+                  ...hdForm,
+                  sectionIds: [...hdForm.sectionIds, sec.id],
+                });
+              } else {
+                setHdForm({
+                  ...hdForm,
+                  sectionIds: hdForm.sectionIds.filter(
+                    (id) => id !== sec.id
+                  ),
+                });
+              }
+            }}
+          />
+
+          <span>{sec.name}</span>
+        </label>
+      ))
+    )}
+  </div>
+</div>
+
+<textarea
+
+placeholder="Enter Caution"
+
+value={hdForm.caution}
+
+onChange={(e)=>
+
+setHdForm({
+
+...hdForm,
+
+caution:e.target.value
+
+})
+
+}
+
+/>
+
+<div
+style={{
+display:"flex",
+justifyContent:"flex-end",
+gap:10,
+marginTop:20
+}}
+>
+
+<button
+onClick={()=>setShowHDModal(false)}
+>
+Cancel
+</button>
+
+<button
+onClick={assignHorizontalDeployment}
+>
+Assign
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+)}
+
+</>
+
+);
+
 }

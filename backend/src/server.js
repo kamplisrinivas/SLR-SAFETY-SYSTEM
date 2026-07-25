@@ -29,13 +29,33 @@ const trainingMaster = require("./modules/trainingMaster/trainingMaster.routes")
 const divisionRoutes =
 require("./modules/division/divisionRoutes");
 
+const horizontalDeploymentRoutes = require(
+  "./modules/horizontalDeployment/horizontalDeployment.routes"
+);
+
 
 const app = express();
 
 app.disable('etag');   // ✅ stops Express from returning 304 based on ETags
 
-app.use(cors());
-app.use(helmet());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5174",
+      "http://192.168.11.38:5174",
+    ],
+    credentials: true,
+  })
+);
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: {
+      policy: "cross-origin",
+    },
+  })
+);
+
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(setUserFromToken);
@@ -79,15 +99,29 @@ divisionRoutes
 );
 
 app.use(
-    '/uploads',
-    express.static(
-        path.join(__dirname, '../uploads')
-    )
+  "/uploads",
+  express.static(path.join(__dirname, "../uploads"), {
+    setHeaders: (res) => {
+      res.setHeader(
+        "Cross-Origin-Resource-Policy",
+        "cross-origin"
+      );
+      res.setHeader(
+        "Access-Control-Allow-Origin",
+        "*"
+      );
+    },
+  })
 );
 
 app.use(
   "/api/notifications",
   require("./modules/notification/notification.routes")
+);
+
+app.use(
+  "/api/horizontal-deployment",
+  horizontalDeploymentRoutes
 );
 
 const PORT = process.env.PORT || 5000;

@@ -71,72 +71,72 @@ const createCAPA = async (data, userId) => {
 // GET ALL CAPAs
 // --------------------
 const getAllCAPAs = async () => {
-  return prisma.cAPA.findMany({
+  try {
+    return await prisma.cAPA.findMany({
+      include: {
+        assignedTo: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            department: true,
+          },
+        },
+
+        auditFinding: true,
+
+        auditInspection: {
+          include: {
+            department: true,
+            section: true,
+            photos: true,
+          },
+        },
+
+        verifiedBy: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+
+        nearMiss: {
+          include: {
+            department: true,
+            location: true,
+            reportedBy: true,
+          },
+        },
+
+        history: {
+          orderBy: {
+            createdAt: "desc",
+          },
+        },
+
+        horizontalDeployments: {
     include: {
-      assignedTo: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          department: true,
-        },
-      },
-
-      auditFinding: true,
-
-      // NEW
-      auditInspection: {
-        include: {
-          department: true,
-          section: true,
-          photos: true,
-        },
-      },
-
-      verifiedBy: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-
-      nearMiss: {
-        include: {
-          department: {
+        section: true,
+        department: true,
+        respondedBy: {
             select: {
-              id: true,
-              name: true,
-            },
-          },
-
-          location: {
-            select: {
-              id: true,
-              name: true,
-            },
-          },
-
-          reportedBy: {
-            select: {
-              id: true,
-              name: true,
-              email: true,
-            },
-          },
-        },
+                id: true,
+                name: true
+            }
+        }
+    }
+},
       },
 
-      history: {
-        orderBy: {
-          createdAt: "desc",
-        },
+      orderBy: {
+        createdAt: "desc",
       },
-    },
-
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+    });
+  } catch (err) {
+    console.error("GET CAPA ERROR:");
+    console.error(err);
+    throw err;
+  }
 };
 
 // --------------------
@@ -205,6 +205,20 @@ const getCAPAById = async (id) => {
           createdAt: "desc",
         },
       },
+
+      horizontalDeployments: {
+  include: {
+    division: true,
+    department: true,
+    section: true,
+    assignedBy: {
+      select: {
+        id: true,
+        name: true,
+      },
+    },
+  },
+},
     },
   });
 };

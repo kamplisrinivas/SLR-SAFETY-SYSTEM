@@ -124,6 +124,12 @@ model User {
   markedTrainingAttendances TrainingAttendance[] @relation("TrainingMarkedBy")
 
   activityLog ActivityLog[] // ✅ ADD THIS
+
+  horizontalDeploymentsAssigned HorizontalDeployment[] @relation("HorizontalDeploymentAssignedBy")
+
+  horizontalDeploymentsResponded HorizontalDeployment[] @relation("HorizontalDeploymentRespondedBy")
+
+  
 }
 
 //
@@ -245,17 +251,17 @@ model AuditFinding {
 }
 
 model Employee {
-  id String @id @default(uuid())
-  employeeId   String      @unique
-  name         String
-  departmentId String?
-  department   Department? @relation(fields: [departmentId], references: [id])
-  designation  String?
+  id            String      @id @default(uuid())
+  employeeId    String      @unique
+  name          String
+  departmentId  String?
+  department    Department? @relation(fields: [departmentId], references: [id])
+  designation   String?
   personalEmail String?
   companyEmail  String?
-  superiorName String?
-  hodName      String?
-  createdAt DateTime @default(now())
+  superiorName  String?
+  hodName       String?
+  createdAt     DateTime    @default(now())
 
   // ADD THIS
   trainingAttendances TrainingAttendance[] @relation("TrainingEmployee")
@@ -308,47 +314,83 @@ model CAPA {
 
   assignments CAPAAssignment[]
   history     CAPAHistory[]
+
+  horizontalDeployments HorizontalDeployment[]
+}
+
+model HorizontalDeployment {
+  id String @id @default(uuid())
+
+  capaId String
+
+  divisionId   String?
+  departmentId String?
+  sectionId    String?
+
+  caution String
+
+  assignedById String
+
+  createdAt DateTime @default(now())
+
+  // NEW
+  responseStatus String? // ACCEPTED / REJECTED
+  responseRemark String?
+  respondedAt    DateTime?
+  respondedById  String?
+
+  capa CAPA @relation(fields: [capaId], references: [id], onDelete: Cascade)
+
+  division Division? @relation(fields: [divisionId], references: [id])
+
+  department Department? @relation(fields: [departmentId], references: [id])
+
+  section Section? @relation(fields: [sectionId], references: [id])
+
+  assignedBy User @relation("HorizontalDeploymentAssignedBy", fields: [assignedById], references: [id])
+
+  respondedBy User? @relation("HorizontalDeploymentRespondedBy", fields: [respondedById], references: [id])
 }
 
 model AuditInspection {
   id String @id @default(uuid())
 
-  date DateTime
+  date     DateTime
   division String?
 
   capa CAPA? @relation("AuditInspectionToCAPA")
 
   departmentId String
-  department Department @relation(fields: [departmentId], references: [id])
+  department   Department @relation(fields: [departmentId], references: [id])
 
   sectionId String?
-  section Section? @relation(fields: [sectionId], references: [id])
+  section   Section? @relation(fields: [sectionId], references: [id])
 
-  observation String
+  observation      String
   correctiveAction String
 
   // Assigned Employee
   responsiblePerson String
 
   // Responsible Person Update
-  remark String?
+  remark               String?
   completionTargetDate DateTime?
-  completionStatus String? @default("Open")
+  completionStatus     String?   @default("Open")
 
   // Admin Approval
-  approvalStatus String @default("PENDING") // PENDING, APPROVED, REJECTED
-  adminRemark String?
-  approvedBy String?
-  approvedAt DateTime?
+  approvalStatus String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  adminRemark    String?
+  approvedBy     String?
+  approvedAt     DateTime?
 
   // Original Audit
   targetDate DateTime?
-  priority String
-  status String @default("Open")
+  priority   String
+  status     String    @default("Open")
 
-  condition String?
+  condition       String?
   immediateCauses String?
-  source String?
+  source          String?
 
   // Initial Audit Evidence
   photos AuditInspectionPhoto[] @relation("AuditInspectionPhotos")
@@ -366,7 +408,7 @@ model AuditInspectionPhoto {
   url String
 
   auditInspectionId String
-  auditInspection AuditInspection @relation("AuditInspectionPhotos", fields: [auditInspectionId], references: [id])
+  auditInspection   AuditInspection @relation("AuditInspectionPhotos", fields: [auditInspectionId], references: [id])
 
   createdAt DateTime @default(now())
 }
@@ -377,7 +419,7 @@ model AuditInspectionCompletionPhoto {
   url String
 
   auditInspectionId String
-  auditInspection AuditInspection @relation("AuditCompletionPhotos", fields: [auditInspectionId], references: [id])
+  auditInspection   AuditInspection @relation("AuditCompletionPhotos", fields: [auditInspectionId], references: [id])
 
   createdAt DateTime @default(now())
 }
@@ -441,7 +483,8 @@ model Department {
   auditInspections    AuditInspection[]
 
   // ✅ ADD THIS LINE (important)
-  employees Employee[]
+  employees            Employee[]
+  HorizontalDeployment HorizontalDeployment[]
 }
 
 model Section {
@@ -459,7 +502,8 @@ model Section {
 
   users User[]
 
-  auditInspections AuditInspection[]
+  auditInspections     AuditInspection[]
+  HorizontalDeployment HorizontalDeployment[]
 
   @@unique([name, departmentId])
 }
@@ -473,7 +517,8 @@ model Division {
 
   users User[]
 
-  nearMisses NearMiss[] @relation("NearMissDivision")
+  nearMisses           NearMiss[]             @relation("NearMissDivision")
+  HorizontalDeployment HorizontalDeployment[]
 }
 
 //
@@ -618,10 +663,13 @@ model Notification {
 
   userName String
 
-  title String
+  title   String
   message String
 
   type String?
+
+  referenceId String?
+referenceType String?
 
   isRead Boolean @default(false)
 

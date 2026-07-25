@@ -1761,3 +1761,138 @@ body{
   word-break: break-word;
 }
 
+
+/* Overlay */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.45);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+/* Card */
+
+.modal-card{
+    width:520px;
+    max-width:95%;
+    background:#fff;
+    border-radius:22px;
+    padding:28px;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-card h3{
+    margin:0 0 20px;
+    font-size:22px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+/* Inputs */
+
+.modal-card select,
+.modal-card textarea{
+    width:100%;
+    margin-bottom:18px;
+    border:1px solid #dbe4ee;
+    border-radius:14px;
+    padding:12px 15px;
+    font-size:14px;
+    outline:none;
+}
+
+.modal-card select:focus,
+.modal-card textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* Section Box */
+
+.hd-section-box{
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:18px;
+}
+
+.hd-section-title{
+    padding:12px 16px;
+    background:#f8fafc;
+    font-weight:700;
+    color:#334155;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.hd-section-list{
+    max-height:220px;
+    overflow-y:auto;
+}
+
+.hd-section-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 16px;
+    cursor:pointer;
+    transition:.2s;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.hd-section-item:hover{
+    background:#eff6ff;
+}
+
+.hd-section-item input{
+    width:18px;
+    height:18px;
+}
+
+.hd-empty{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+}
+
+.hd-assigned-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.hd-card{
+    background:#f8fafc;
+    border:1px solid #dbeafe;
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:12px;
+}
+
+.hd-card strong{
+    display:block;
+    color:#2563eb;
+    margin-bottom:2px;
+}
+
+.hd-card small{
+    color:#666;
+}
