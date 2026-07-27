@@ -417,6 +417,37 @@ exports.importAuditInspection = async (req, res) => {
         },
       });
 
+
+      // ================================
+      // AUTO CREATE CAPA FOR IMPORTED AUDIT
+      // ================================
+
+      await prisma.cAPA.create({
+        data: {
+          capaNumber: `CAPA-${Date.now()}-${imported}`,
+
+          auditInspectionId: audit.id,
+
+          sourceType: "AUDIT_INSPECTION",
+
+          actionTitle:
+            `Action for Audit Inspection - ${
+              row.Division || department.name || "General"
+            }`,
+
+          actionDescription:
+            row["Corrective Action"] || row.Observation,
+
+          assignedToId: req.user?.id || null,
+
+          dueDate: row["Target Date"]
+            ? parseExcelDate(row["Target Date"])
+            : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+
+          status: "OPEN",
+        },
+      });
+
       await prisma.notification.create({
         data: {
           userName: row["Responsible Person"],

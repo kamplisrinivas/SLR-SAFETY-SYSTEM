@@ -632,3 +632,96 @@ body{
   top: 8px;
   right: 8px;
 }
+
+body,
+#root {
+  width:100%;
+  min-height:100vh;
+}
+
+/* =========================================================
+   OPTIMIZED FOR 1680 x 1050 DISPLAY
+========================================================= */
+
+@media (min-width: 1600px) and (max-width: 1750px) {
+
+  .topbar {
+    height: 78px;
+    padding: 0 26px;
+  }
+
+
+  .topbar-left {
+    gap: 24px;
+  }
+
+
+  .brand-logo {
+    width: 90px;
+    height: 55px;
+  }
+
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+
+  .top-navigation {
+    gap: 6px;
+  }
+
+
+  .nav-link {
+    height: 40px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+
+  .search-box {
+    width: 260px;
+    height: 42px;
+  }
+
+
+  .live-chip {
+    height: 42px;
+    padding: 0 14px;
+  }
+
+
+  .icon-btn,
+  .logout-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  .page-header {
+    padding: 24px 30px 18px;
+  }
+
+
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+
+  .page-content {
+    padding: 0 30px 30px;
+  }
+
+
+  .notification-dropdown {
+    top: 65px;
+    right: 100px;
+    width: 330px;
+  }
+}

@@ -1,6 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import API from "../api/api";
 import Select from "react-select";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  ResponsiveContainer,
+} from "recharts";
 
 import {
   GraduationCap,
@@ -12,9 +25,28 @@ import {
   Plus,
   Save,
   RefreshCw,
+  ChevronLeft,
+  ChevronRight,
+  PieChart as PieChartIcon,
+  BarChart3,
 } from "lucide-react";
 
 import "./Training.css";
+
+// How many employees to show per page in the attendance table
+const EMPLOYEES_PER_PAGE = 15;
+
+// Colors used for the department pie chart slices
+const PIE_COLORS = [
+  "#2563eb",
+  "#16a34a",
+  "#f59e0b",
+  "#ef4444",
+  "#8b5cf6",
+  "#06b6d4",
+  "#ec4899",
+  "#84cc16",
+];
 
 export default function Training() {
   // =========================
@@ -31,8 +63,11 @@ export default function Training() {
   const [trainingMasters, setTrainingMasters] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [showProgramForm, setShowProgramForm] = useState(false);
-  const [employeeStats, setEmployeeStats] = useState([]); // ADDED: per-employee completion %
-  const [loadingStats, setLoadingStats] = useState(false); // ADDED
+  const [employeeStats, setEmployeeStats] = useState([]);
+  const [loadingStats, setLoadingStats] = useState(false);
+
+  // ADDED: current page for the attendance table (15 employees per page)
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [programForm, setProgramForm] = useState({
     trainingMasterId: "",
@@ -82,7 +117,7 @@ export default function Training() {
     }
   };
 
-  // ADDED: fetch per-employee attendance percentage across all programs
+  // Fetch per-employee attendance percentage across all programs
   const fetchEmployeeStats = async () => {
     setLoadingStats(true);
     try {
@@ -136,30 +171,34 @@ export default function Training() {
     fetchDepartments();
     fetchTrainingMasters();
     fetchPrograms();
-    fetchEmployeeStats(); // ADDED
+    fetchEmployeeStats();
   }, []);
 
   // Reload attendance any time the selected program changes
   useEffect(() => {
     fetchAttendanceForProgram(selectedProgram);
+    setCurrentPage(1); // ADDED: jump back to page 1 whenever the program changes
   }, [selectedProgram]);
+
+  // ADDED: jump back to page 1 whenever the visible employee list changes shape
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, selectedEmployee]);
 
   // =========================
   // FILTER EMPLOYEES
   // =========================
 
-  // ADDED: figure out which departments are "active" right now -
-  // the ones picked in the open New Program form take priority (live preview
-  // while building a program), otherwise fall back to the selected program's
-  // own departments. Empty array means "no department filter, show everyone".
+  // Figure out which departments are "active" right now - the ones picked in
+  // the open New Program form take priority (live preview while building a
+  // program), otherwise fall back to the selected program's own departments.
+  // Empty array means "no department filter, show everyone".
   const selectedProgramObj = programs.find((p) => p.id === selectedProgram);
 
   const activeDepartmentIds =
     showProgramForm && programForm.departmentIds.length > 0
       ? programForm.departmentIds
       : selectedProgramObj?.departmentIds || [];
-
-
 
   const filteredEmployees = employees.filter((emp) => {
     const textMatch =
@@ -169,14 +208,70 @@ export default function Training() {
 
     const employeeMatch = !selectedEmployee || emp.id === selectedEmployee.value;
 
-    // ADDED: only show employees belonging to the active departments, if any are set
+    // Only show employees belonging to the active departments, if any are set
     const departmentMatch =
       activeDepartmentIds.length === 0 || activeDepartmentIds.includes(emp.departmentId);
 
     return textMatch && employeeMatch && departmentMatch;
-
-    return textMatch && employeeMatch;
   });
+
+  // ADDED: paginate the filtered list, 15 employees per page
+  const totalPages = Math.max(1, Math.ceil(filteredEmployees.length / EMPLOYEES_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedEmployees = filteredEmployees.slice(
+    (safePage - 1) * EMPLOYEES_PER_PAGE,
+    safePage * EMPLOYEES_PER_PAGE
+  );
+
+  const goToPage = (page) => {
+    setCurrentPage(Math.min(Math.max(1, page), totalPages));
+  };
+
+  // ADDED: only show employees with a completion percentage greater than 1%
+  // (hides employees sitting at 0% / not yet trained)
+  const visibleEmployeeStats = employeeStats.filter((s) => s.percentage > 1);
+
+  // ADDED: department-wise completion percentage, used by the pie chart
+  const departmentChartData = useMemo(() => {
+    const byDept = {};
+
+    employeeStats.forEach((s) => {
+      const key = s.department || "Unassigned";
+      if (!byDept[key]) {
+        byDept[key] = { applicable: 0, attended: 0 };
+      }
+      byDept[key].applicable += s.applicableCount || 0;
+      byDept[key].attended += s.attendedCount || 0;
+    });
+
+    return Object.entries(byDept)
+      .map(([name, { applicable, attended }]) => ({
+        name,
+        value: applicable > 0 ? Math.round((attended / applicable) * 100) : 0,
+      }))
+      .filter((d) => d.value > 0);
+  }, [employeeStats]);
+
+  // ADDED: training trend - number of training programs conducted per month
+  const trainingTrendData = useMemo(() => {
+    const byMonth = {};
+
+    programs.forEach((p) => {
+      if (!p.trainingDate) return;
+      const d = new Date(p.trainingDate);
+      if (Number.isNaN(d.getTime())) return;
+
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const label = d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+
+      if (!byMonth[key]) {
+        byMonth[key] = { key, label, count: 0 };
+      }
+      byMonth[key].count += 1;
+    });
+
+    return Object.values(byMonth).sort((a, b) => (a.key > b.key ? 1 : -1));
+  }, [programs]);
 
   // =========================
   // CREATE PROGRAM
@@ -262,7 +357,7 @@ export default function Training() {
 
       // Refresh from server so the UI reflects what was actually persisted
       fetchAttendanceForProgram(selectedProgram);
-      fetchEmployeeStats(); // ADDED: percentages change after a save
+      fetchEmployeeStats();
     } catch (err) {
       alert(err.response?.data?.message || "Attendance save failed");
     } finally {
@@ -412,7 +507,6 @@ export default function Training() {
               ))}
             </select>
 
-            {/* ADDED: free-text remarks/note on the training program */}
             <input
               type="text"
               placeholder="Remarks (e.g. annual refresher)"
@@ -429,7 +523,60 @@ export default function Training() {
           </button>
         </form>
       )}
+{/* CHARTS: department completion pie chart + training trend bar chart */}
+      <div className="charts-grid">
+        <div className="training-table-card chart-card">
+          <h3 className="stats-heading">
+            <PieChartIcon size={18} />
+            Completion by Department
+          </h3>
 
+          {departmentChartData.length === 0 ? (
+            <div className="table-loading">No department data yet</div>
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={departmentChartData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={100}
+                  label={(entry) => `${entry.name}: ${entry.value}%`}
+                >
+                  {departmentChartData.map((entry, index) => (
+                    <Cell key={entry.name} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip formatter={(value) => `${value}%`} />
+                <Legend />
+              </PieChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+
+        <div className="training-table-card chart-card">
+          <h3 className="stats-heading">
+            <BarChart3 size={18} />
+            Training Trend (Programs / Month)
+          </h3>
+
+          {trainingTrendData.length === 0 ? (
+            <div className="table-loading">No training programs yet</div>
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={trainingTrendData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
+                <XAxis dataKey="label" tick={{ fontSize: 12 }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Bar dataKey="count" name="Programs" fill="#2563eb" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
       {/* TOOLBAR */}
       <div className="training-toolbar">
         <div className="toolbar-left">
@@ -477,6 +624,12 @@ export default function Training() {
           <div className="table-loading">Loading attendance…</div>
         )}
 
+        {!selectedProgram && !loadingAttendance && (
+          <div className="training-empty">
+            Select a training program above to mark attendance.
+          </div>
+        )}
+
         {activeDepartmentIds.length > 0 && (
           <div className="department-filter-note">
             Showing employees from selected department(s) only —{" "}
@@ -487,60 +640,126 @@ export default function Training() {
           </div>
         )}
 
-        <table className="training-table">
-          <thead>
-            <tr>
-              <th>Employee</th>
-              <th>Department</th>
-              <th>Applicable</th>
-              <th>Attended</th>
-            </tr>
-          </thead>
+        {(selectedProgram || activeDepartmentIds.length > 0) && (
+          <>
+            <table className="training-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Applicable</th>
+                  <th>Attended</th>
+                </tr>
+              </thead>
 
-          <tbody>
-            {filteredEmployees.map((emp) => (
-              <tr key={emp.id}>
-                <td>
-                  <div className="employee-info">
-                    <div className="avatar">{emp.name?.charAt(0).toUpperCase()}</div>
-                    <div>
-                      <strong>{emp.name}</strong>
-                      <small>{emp.email}</small>
-                    </div>
-                  </div>
-                </td>
+              <tbody>
+                {paginatedEmployees.length === 0 && (
+                  <tr>
+                    <td colSpan={4} style={{ textAlign: "center", opacity: 0.6 }}>
+                      No employees match the current filters.
+                    </td>
+                  </tr>
+                )}
 
-                <td>{emp.department?.name || "-"}</td>
+                {paginatedEmployees.map((emp) => (
+                  <tr key={emp.id}>
+                    <td>
+                      <div className="employee-info">
+                        <div className="avatar">{emp.name?.charAt(0).toUpperCase()}</div>
+                        <div>
+                          <strong>{emp.name}</strong>
+                          <small>{emp.email}</small>
+                        </div>
+                      </div>
+                    </td>
 
-                <td>
-                  <input
-                    type="checkbox"
-                    checked={attendance[emp.id]?.applicable || false}
-                    onChange={(e) =>
-                      updateAttendance(emp.id, "applicable", e.target.checked)
-                    }
-                  />
-                </td>
+                    <td>{emp.department?.name || "-"}</td>
 
-                <td>
-                  <input
-                    type="checkbox"
-                    checked={attendance[emp.id]?.attended || false}
-                    onChange={(e) =>
-                      updateAttendance(emp.id, "attended", e.target.checked)
-                    }
-                    disabled={!attendance[emp.id]?.applicable}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={attendance[emp.id]?.applicable || false}
+                        onChange={(e) =>
+                          updateAttendance(emp.id, "applicable", e.target.checked)
+                        }
+                      />
+                    </td>
+
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={attendance[emp.id]?.attended || false}
+                        onChange={(e) =>
+                          updateAttendance(emp.id, "attended", e.target.checked)
+                        }
+                        disabled={!attendance[emp.id]?.applicable}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* ADDED: pagination controls - 15 employees per page */}
+            {filteredEmployees.length > EMPLOYEES_PER_PAGE && (
+              <div className="pagination-bar">
+                <span className="pagination-info">
+                  Showing {(safePage - 1) * EMPLOYEES_PER_PAGE + 1}–
+                  {Math.min(safePage * EMPLOYEES_PER_PAGE, filteredEmployees.length)} of{" "}
+                  {filteredEmployees.length} employees
+                </span>
+
+                <div className="pagination-controls">
+                  <button
+                    type="button"
+                    className="page-btn"
+                    onClick={() => goToPage(safePage - 1)}
+                    disabled={safePage === 1}
+                  >
+                    <ChevronLeft size={16} />
+                    Prev
+                  </button>
+
+                  <span className="page-indicator">
+                    Page {safePage} of {totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    className="page-btn"
+                    onClick={() => goToPage(safePage + 1)}
+                    disabled={safePage === totalPages}
+                  >
+                    Next
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
       </div>
 
-      {/* ADDED: EMPLOYEE COMPLETION PERCENTAGE (across all programs, not just the selected one) */}
+      {/* SAVE (directly below the attendance table + pagination) */}
+      <div className="training-footer">
+        <button
+          className="save-btn"
+          onClick={saveAttendance}
+          disabled={saving || !selectedProgram}
+        >
+          <Save size={16} />
+          {saving ? "Saving..." : "Save Attendance"}
+        </button>
+      </div>
+
+      
+
+      {/* EMPLOYEE COMPLETION PERCENTAGE (across all programs, not just the selected one) */}
       <div className="training-table-card">
         <h3 className="stats-heading">Employee Training Completion</h3>
+        <p className="stats-subnote">
+          Only employees with completion above 1% are listed below.
+        </p>
 
         {loadingStats && <div className="table-loading">Loading stats…</div>}
 
@@ -556,7 +775,7 @@ export default function Training() {
           </thead>
 
           <tbody>
-            {employeeStats.length === 0 && !loadingStats && (
+            {visibleEmployeeStats.length === 0 && !loadingStats && (
               <tr>
                 <td colSpan={5} style={{ textAlign: "center", opacity: 0.6 }}>
                   No attendance data yet
@@ -564,7 +783,7 @@ export default function Training() {
               </tr>
             )}
 
-            {employeeStats.map((s) => (
+            {visibleEmployeeStats.map((s) => (
               <tr key={s.employeeId}>
                 <td>
                   <strong>{s.employeeName}</strong>{" "}
@@ -586,18 +805,6 @@ export default function Training() {
             ))}
           </tbody>
         </table>
-      </div>
-
-      {/* SAVE */}
-      <div className="training-footer">
-        <button
-          className="save-btn"
-          onClick={saveAttendance}
-          disabled={saving || !selectedProgram}
-        >
-          <Save size={16} />
-          {saving ? "Saving..." : "Save Attendance"}
-        </button>
       </div>
     </div>
   );
