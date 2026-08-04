@@ -32,6 +32,13 @@ router.get(
   controller.getDeploymentById
 );
 
+router.patch(
+  "/:id/approve",
+  authenticate,
+  authorize("ADMIN", "SAFETY_ADMIN"),
+  controller.approveDeployment
+);
+
 
 router.patch(
 

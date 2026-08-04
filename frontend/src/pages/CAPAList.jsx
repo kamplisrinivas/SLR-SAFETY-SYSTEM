@@ -18,10 +18,17 @@ import {
 
 import "./CAPA.css";
 
-{/* Add near STATUS_CONFIG, at the top of the file */}
 const HD_RESPONSE_CONFIG = {
-  ACCEPTED: { color: "#059669", bg: "#d1fae5", label: "Accepted" },
+  PENDING: { color: "#d97706", bg: "#fef3c7", label: "Pending Response" },
+  ACCEPTED: { color: "#2563eb", bg: "#eff6ff", label: "Accepted" },
+  COMPLETED: { color: "#0f766e", bg: "#ccfbf1", label: "Completed" },
   REJECTED: { color: "#dc2626", bg: "#fee2e2", label: "Rejected" },
+};
+
+const HD_APPROVAL_CONFIG = {
+  PENDING: { color: "#d97706", bg: "#fef3c7", label: "Approval Pending" },
+  APPROVED: { color: "#059669", bg: "#d1fae5", label: "Approved" },
+  REJECTED: { color: "#dc2626", bg: "#fee2e2", label: "Approval Rejected" },
 };
 
 const STATUS_CONFIG = {
@@ -31,35 +38,30 @@ const STATUS_CONFIG = {
     icon: <Circle size={11} />,
     label: "Open",
   },
-
   IN_PROGRESS: {
     color: "#d97706",
     bg: "#fef3c7",
     icon: <Clock size={11} />,
     label: "In Progress",
   },
-
   PENDING_VERIFICATION: {
     color: "#7c3aed",
     bg: "#ede9fe",
     icon: <RefreshCw size={11} />,
     label: "Pending Verification",
   },
-
   VERIFIED: {
     color: "#0f766e",
     bg: "#ccfbf1",
     icon: <CheckCircle2 size={11} />,
     label: "Verified",
   },
-
   REJECTED: {
     color: "#dc2626",
     bg: "#fee2e2",
     icon: <AlertTriangle size={11} />,
     label: "Rejected",
   },
-
   CLOSED: {
     color: "#059669",
     bg: "#d1fae5",
@@ -70,18 +72,12 @@ const STATUS_CONFIG = {
 
 const EMPTY_FORM = {
   auditInspectionId: "",
-
   auditFindingId: "",
-
   actionTitle: "",
-
   actionDescription: "",
-
   assignedToId: "",
-
   dueDate: "",
-
-  sourceType: "AUDIT_INSPECTION"
+  sourceType: "AUDIT_INSPECTION",
 };
 
 const SOURCE_OPTIONS = [
@@ -104,6 +100,18 @@ const SOURCE_OPTIONS = [
   "PSSR",
   "Other",
 ];
+
+const EMPTY_RESPOND_FORM = {
+  responseStatus: "ACCEPTED",
+  actionTaken: "",
+  responseRemark: "",
+  completionDate: "",
+};
+
+const EMPTY_APPROVE_FORM = {
+  approvalStatus: "APPROVED",
+  adminRemark: "",
+};
 
 function AuditInspectionDetailsModal({ capa, onClose }) {
   if (!capa?.auditInspection) return null;
@@ -252,7 +260,6 @@ function AuditInspectionDetailsModal({ capa, onClose }) {
 }
 
 export default function CAPAList() {
-
   const [capas, setCapas] = useState([]);
   const [users, setUsers] = useState([]);
   const [auditInspections, setAuditInspections] = useState([]);
@@ -261,209 +268,255 @@ export default function CAPAList() {
   const [detailsCapa, setDetailsCapa] = useState(null);
   const [showHDModal, setShowHDModal] = useState(false);
 
-const [selectedCAPA, setSelectedCAPA] = useState(null);
+  const [selectedCAPA, setSelectedCAPA] = useState(null);
 
-const [divisions, setDivisions] = useState([]);
+  const [divisions, setDivisions] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [sections, setSections] = useState([]);
 
-const [departments, setDepartments] = useState([]);
+  const loggedInUser = JSON.parse(localStorage.getItem("user") || "{}");
 
-const [sections, setSections] = useState([]);
+  const [hdForm, setHdForm] = useState({
+    divisionId: "",
+    departmentIds: [],
+    sectionIds: [],
+    caution: "",
+  });
 
-const loggedInUser = JSON.parse(
-  localStorage.getItem("user") || "{}"
-);
+  // -------- Respond modal (department side) --------
+  const [showRespondModal, setShowRespondModal] = useState(false);
+  const [respondingHD, setRespondingHD] = useState(null);
+  const [respondForm, setRespondForm] = useState(EMPTY_RESPOND_FORM);
+  const [respondSubmitting, setRespondSubmitting] = useState(false);
 
-const [hdForm, setHdForm] = useState({
-  divisionId: "",
-  departmentIds: [],
-  sectionIds: [],
-  caution: "",
-});
+  // -------- Approve modal (admin side) --------
+  const [showApproveModal, setShowApproveModal] = useState(false);
+  const [approvingHD, setApprovingHD] = useState(null);
+  const [approveForm, setApproveForm] = useState(EMPTY_APPROVE_FORM);
+  const [approveSubmitting, setApproveSubmitting] = useState(false);
 
   const [showForm, setShowForm] = useState(false);
-
   const [submitting, setSubmitting] = useState(false);
-
   const [loading, setLoading] = useState(true);
-
   const [search, setSearch] = useState("");
+  const [filterStatus, setFilterStatus] = useState("ALL");
+  const [updatingId, setUpdatingId] = useState(null);
 
-  const [filterStatus, setFilterStatus] =
-    useState("ALL");
-
-  const [updatingId, setUpdatingId] =
-    useState(null);
+  const TABLE_COLUMN_COUNT = 9;
 
   // =========================
   // FETCH CAPAs
   // =========================
-
-  console.log({
-  capaId: selectedCAPA?.id,
-  divisionId: hdForm.divisionId,
-  departmentIds: hdForm.departmentIds,
-  sectionIds: hdForm.sectionIds,
-  caution: hdForm.caution,
-});
-
-
   const fetchCAPAs = async () => {
-
     setLoading(true);
-
     try {
-
       const res = await API.get("/capa");
-
       setCapas(res.data.data || []);
-
     } catch (err) {
-
       console.error(err);
-
     } finally {
-
       setLoading(false);
     }
   };
 
-  // =========================
-  // FETCH USERS
-  // =========================
   const fetchUsers = async () => {
-
     try {
-
-      const res =
-        await API.get("/auth/users");
-
+      const res = await API.get("/auth/users");
       setUsers(res.data.data || []);
-
     } catch (err) {
-
       console.error(err);
     }
   };
 
   useEffect(() => {
+    fetchCAPAs();
+    fetchUsers();
+    fetchAuditInspections();
+    fetchDivisions();
+    fetchDepartments();
+    fetchSections();
+  }, []);
 
-  fetchCAPAs();
+  const fetchDivisions = async () => {
+    const res = await API.get("/divisions");
+    setDivisions(res.data.data || []);
+  };
 
-  fetchUsers();
+  const fetchDepartments = async () => {
+    const res = await API.get("/departments");
+    setDepartments(res.data.data || []);
+  };
 
-  fetchAuditInspections();
-
-  fetchDivisions();
-
-  fetchDepartments();
-
-  fetchSections();
-
-}, []);
-
-
-const fetchDivisions = async () => {
-  const res = await API.get("/divisions");
-  setDivisions(res.data.data || []);
-};
-
-const fetchDepartments = async () => {
-  const res = await API.get("/departments");
-  setDepartments(res.data.data || []);
-};
-
-const fetchSections = async (departmentIds = "") => {
-  const res = await API.get(
-    `/sections${departmentIds ? `?departmentIds=${departmentIds}` : ""}`
-  );
-
-  setSections(res.data.data || []);
-};
+  const fetchSections = async (departmentIds = "") => {
+    const res = await API.get(
+      `/sections${departmentIds ? `?departmentIds=${departmentIds}` : ""}`
+    );
+    setSections(res.data.data || []);
+  };
 
   const fetchAuditInspections = async () => {
-  try {
-    const res = await API.get("/audit-inspection");
-    setAuditInspections(res.data.data || []);
-  } catch (err) {
-    console.error(err);
-  }
-};
+    try {
+      const res = await API.get("/audit-inspection");
+      setAuditInspections(res.data.data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   // =========================
-  // HANDLE FORM
+  // ASSIGN HORIZONTAL DEPLOYMENT
   // =========================
-
-
-
   const assignHorizontalDeployment = async () => {
-  if (!selectedCAPA) {
-    alert("Please select a CAPA first.");
-    return;
-  }
+    if (!selectedCAPA) {
+      alert("Please select a CAPA first.");
+      return;
+    }
+    if (!hdForm.divisionId) {
+      alert("Please select a division.");
+      return;
+    }
+    if (hdForm.departmentIds.length === 0) {
+      alert("Please select at least one department.");
+      return;
+    }
+    if (hdForm.sectionIds.length === 0) {
+      alert("Please select at least one section.");
+      return;
+    }
 
-  try {
-    await API.post("/horizontal-deployment/assign", {
-      capaId: selectedCAPA.id,
-      divisionId: hdForm.divisionId,
-      departmentIds: hdForm.departmentIds,
-      sectionIds: hdForm.sectionIds,
-      caution: hdForm.caution,
+    try {
+      await API.post("/horizontal-deployment/assign", {
+        capaId: selectedCAPA.id,
+        divisionId: hdForm.divisionId,
+        departmentIds: hdForm.departmentIds,
+        sectionIds: hdForm.sectionIds,
+        caution: hdForm.caution,
+      });
+
+      alert("Horizontal Deployment Assigned");
+
+      setShowHDModal(false);
+      setSelectedCAPA(null);
+      setHdForm({ divisionId: "", departmentIds: [], sectionIds: [], caution: "" });
+
+      fetchCAPAs();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to assign deployment");
+    }
+  };
+
+  // =========================
+  // DEPARTMENT RESPOND
+  // =========================
+  const openRespondModal = (hd) => {
+    setRespondingHD(hd);
+    setRespondForm({
+      responseStatus: hd.responseStatus && hd.responseStatus !== "PENDING"
+        ? hd.responseStatus
+        : "ACCEPTED",
+      actionTaken: hd.actionTaken || "",
+      responseRemark: hd.responseRemark || "",
+      completionDate: hd.completionDate
+        ? new Date(hd.completionDate).toISOString().slice(0, 10)
+        : "",
     });
+    setShowRespondModal(true);
+  };
 
-    alert("Horizontal Deployment Assigned");
+  const submitRespond = async () => {
+    if (!respondingHD) return;
 
-    setShowHDModal(false);
+    if (respondForm.responseStatus === "REJECTED" && !respondForm.responseRemark) {
+      alert("Please add a remark explaining the rejection.");
+      return;
+    }
 
-    setHdForm({
-      divisionId: "",
-      departmentIds: [],
-      sectionIds: [],
-      caution: "",
+    if (
+      respondForm.responseStatus === "COMPLETED" &&
+      !respondForm.completionDate
+    ) {
+      alert("Please provide the completion date.");
+      return;
+    }
+
+    setRespondSubmitting(true);
+    try {
+      await API.patch(`/horizontal-deployment/${respondingHD.id}/respond`, {
+        responseStatus: respondForm.responseStatus,
+        actionTaken: respondForm.actionTaken,
+        responseRemark: respondForm.responseRemark,
+        completionDate: respondForm.completionDate || null,
+      });
+
+      alert("Response submitted");
+      setShowRespondModal(false);
+      setRespondingHD(null);
+      setRespondForm(EMPTY_RESPOND_FORM);
+      fetchCAPAs();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to submit response");
+    } finally {
+      setRespondSubmitting(false);
+    }
+  };
+
+  // =========================
+  // ADMIN APPROVE
+  // =========================
+  const openApproveModal = (hd) => {
+    setApprovingHD(hd);
+    setApproveForm({
+      approvalStatus: "APPROVED",
+      adminRemark: hd.adminRemark || "",
     });
+    setShowApproveModal(true);
+  };
 
-    fetchCAPAs();
-  } catch (err) {
-    alert(err.response?.data?.message);
-  }
-};
+  const submitApprove = async () => {
+    if (!approvingHD) return;
 
+    if (approveForm.approvalStatus === "REJECTED" && !approveForm.adminRemark) {
+      alert("Please add a remark explaining the rejection.");
+      return;
+    }
+
+    setApproveSubmitting(true);
+    try {
+      await API.patch(`/horizontal-deployment/${approvingHD.id}/approve`, {
+        approvalStatus: approveForm.approvalStatus,
+        adminRemark: approveForm.adminRemark,
+      });
+
+      alert("Approval updated");
+      setShowApproveModal(false);
+      setApprovingHD(null);
+      setApproveForm(EMPTY_APPROVE_FORM);
+      fetchCAPAs();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to update approval");
+    } finally {
+      setApproveSubmitting(false);
+    }
+  };
 
   const handleChange = (e) => {
-
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   // =========================
   // CREATE CAPA
   // =========================
   const createCAPA = async (e) => {
-
     e.preventDefault();
-
     setSubmitting(true);
-
     try {
-
       await API.post("/capa", form);
-
       setForm(EMPTY_FORM);
-
       setShowForm(false);
-
       fetchCAPAs();
-
     } catch (err) {
-
-      alert(
-        err.response?.data?.message ||
-        "Failed to create CAPA"
-      );
-
+      alert(err.response?.data?.message || "Failed to create CAPA");
     } finally {
-
       setSubmitting(false);
     }
   };
@@ -471,31 +524,14 @@ const fetchSections = async (departmentIds = "") => {
   // =========================
   // UPDATE STATUS
   // =========================
-  const updateStatus = async (
-    id,
-    status
-  ) => {
-
+  const updateStatus = async (id, status) => {
     setUpdatingId(id);
-
     try {
-
-      await API.patch(
-        `/capa/${id}/status`,
-        { status }
-      );
-
+      await API.patch(`/capa/${id}/status`, { status });
       fetchCAPAs();
-
     } catch (err) {
-
-      alert(
-        err.response?.data?.message ||
-        "Status update failed"
-      );
-
+      alert(err.response?.data?.message || "Status update failed");
     } finally {
-
       setUpdatingId(null);
     }
   };
@@ -504,29 +540,20 @@ const fetchSections = async (departmentIds = "") => {
   // FILTER
   // =========================
   const filtered = capas.filter((c) => {
-
     const q = search.toLowerCase();
 
-const matchSearch =
-  c.capaNumber?.toLowerCase().includes(q) ||
-  c.actionTitle?.toLowerCase().includes(q) ||
+    const matchSearch =
+      c.capaNumber?.toLowerCase().includes(q) ||
+      c.actionTitle?.toLowerCase().includes(q) ||
+      c.auditInspection?.source?.toLowerCase().includes(q) ||
+      c.auditInspection?.observation?.toLowerCase().includes(q) ||
+      c.auditInspection?.correctiveAction?.toLowerCase().includes(q) ||
+      c.nearMiss?.reportType?.toLowerCase().includes(q) ||
+      c.nearMiss?.caseNumber?.toLowerCase().includes(q) ||
+      c.nearMiss?.hazardDetails?.toLowerCase().includes(q) ||
+      c.nearMiss?.preventionAction?.toLowerCase().includes(q);
 
-  c.auditInspection?.source?.toLowerCase().includes(q) ||
-  c.auditInspection?.observation?.toLowerCase().includes(q) ||
-  c.auditInspection?.correctiveAction?.toLowerCase().includes(q) ||
-
-  c.nearMiss?.reportType?.toLowerCase().includes(q) ||
-  c.nearMiss?.caseNumber?.toLowerCase().includes(q) ||
-  c.nearMiss?.hazardDetails?.toLowerCase().includes(q) ||
-  c.nearMiss?.preventionAction?.toLowerCase().includes(q);
-
-    const matchStatus =
-
-      filterStatus === "ALL"
-
-      ||
-
-      c.status === filterStatus;
+    const matchStatus = filterStatus === "ALL" || c.status === filterStatus;
 
     return matchSearch && matchStatus;
   });
@@ -535,531 +562,391 @@ const matchSearch =
   // COUNTS
   // =========================
   const counts = {
-
     total: capas.length,
-
-    open:
-      capas.filter(
-        (c) => c.status === "OPEN"
-      ).length,
-
-    inProgress:
-      capas.filter(
-        (c) => c.status === "IN_PROGRESS"
-      ).length,
-
-    closed:
-      capas.filter(
-        (c) => c.status === "CLOSED"
-      ).length,
+    open: capas.filter((c) => c.status === "OPEN").length,
+    inProgress: capas.filter((c) => c.status === "IN_PROGRESS").length,
+    closed: capas.filter((c) => c.status === "CLOSED").length,
   };
 
-     return (
+  // Can the logged-in user respond to this particular deployment?
+  const canRespond = (hd) => {
+    const role = loggedInUser.role;
+    if (!["EMPLOYEE", "HOD", "DEPARTMENT_MEMBER"].includes(role)) return false;
+    // If we know the user's department, only let them respond for their own department
+    if (loggedInUser.departmentId && hd.departmentId) {
+      return loggedInUser.departmentId === hd.departmentId;
+    }
+    return true;
+  };
 
-      <>
+  const canApprove = (hd) => {
+    return (
+      loggedInUser.role === "ADMIN" &&
+      !!hd.respondedById &&
+      hd.approvalStatus === "PENDING"
+    );
+  };
 
+  return (
+    <>
       <div className="capa-page">
-
-      {/* HEADER */}
-      <div className="capa-header">
-
-        <div className="capa-header-left">
-
-          <div className="capa-header-icon">
-            <AlertTriangle size={22} />
-          </div>
-
-          <div>
-            <h1 className="capa-title">
-              CAPA Management
-            </h1>
-
-            <p className="capa-subtitle">
-              Corrective and Preventive Action tracking
-            </p>
-          </div>
-        </div>
-
-        <div className="capa-header-actions">
-
-          <button
-            className="capa-btn-secondary"
-            onClick={fetchCAPAs}
-          >
-            <RefreshCw size={14} />
-            Refresh
-          </button>
-
-          <button
-            className="capa-btn-primary"
-            onClick={() =>
-              setShowForm(!showForm)
-            }
-          >
-            <Plus size={15} />
-            New CAPA
-          </button>
-
-        </div>
-      </div>
-
-      {/* STATS */}
-      <div className="capa-stats">
-
-        <div className="capa-stat-card">
-          <div className="csc-label">
-            Total CAPAs
-          </div>
-
-          <div className="csc-value">
-            {counts.total}
-          </div>
-
-          <div className="csc-icon">
-            <AlertTriangle size={20} />
-          </div>
-        </div>
-
-        <div className="capa-stat-card blue">
-          <div className="csc-label">
-            Open
-          </div>
-
-          <div className="csc-value">
-            {counts.open}
-          </div>
-
-          <div className="csc-icon">
-            <Circle size={20} />
-          </div>
-        </div>
-
-        <div className="capa-stat-card amber">
-          <div className="csc-label">
-            In Progress
-          </div>
-
-          <div className="csc-value">
-            {counts.inProgress}
-          </div>
-
-          <div className="csc-icon">
-            <TrendingUp size={20} />
-          </div>
-        </div>
-
-        <div className="capa-stat-card green">
-          <div className="csc-label">
-            Closed
-          </div>
-
-          <div className="csc-value">
-            {counts.closed}
-          </div>
-
-          <div className="csc-icon">
-            <CheckCircle2 size={20} />
-          </div>
-        </div>
-      </div>
-
-      {/* CREATE FORM */}
-      {showForm && (
-
-        <form
-          className="capa-form-card"
-          onSubmit={createCAPA}
-        >
-
-          <div className="capa-form-header">
-
-            <div className="cfc-title">
-              <Plus size={15} />
-              Create New CAPA
+        {/* HEADER */}
+        <div className="capa-header">
+          <div className="capa-header-left">
+            <div className="capa-header-icon">
+              <AlertTriangle size={22} />
             </div>
+            <div>
+              <h1 className="capa-title">CAPA Management</h1>
+              <p className="capa-subtitle">
+                Corrective and Preventive Action tracking
+              </p>
+            </div>
+          </div>
 
-            <button
-              type="button"
-              className="cfc-close"
-              onClick={() => {
-                setShowForm(false);
-                setForm(EMPTY_FORM);
-              }}
-            >
-              <X size={16} />
+          <div className="capa-header-actions">
+            <button className="capa-btn-secondary" onClick={fetchCAPAs}>
+              <RefreshCw size={14} />
+              Refresh
             </button>
 
-          </div>
-
-          {/* REFERENCE */}
-          <div className="capa-section-label">
-            Reference
-          </div>
-
-          <div className="capa-grid-2">
-
-            <div className="capa-field">
-
-              <label>
-                <Hash size={12} />
-                Audit Finding ID
-              </label>
-
-              <select
-  name="auditInspectionId"
-  value={form.auditInspectionId}
-  onChange={handleChange}
-  required
->
-  <option value="">Select Audit Inspection</option>
-
-  {auditInspections.map((audit) => (
-    <option key={audit.id} value={audit.id}>
-      {audit.observation}
-    </option>
-  ))}
-</select>
-
-            </div>
-
-            <div className="capa-field">
-
-              <label>
-                <FileText size={12} />
-                Action Title
-              </label>
-
-              <input
-                name="actionTitle"
-                placeholder="Action title"
-                value={form.actionTitle}
-                onChange={handleChange}
-                required
-              />
-
-            </div>
-
-          </div>
-
-          {/* ASSIGNMENT */}
-          <div className="capa-section-label">
-            Assignment & Schedule
-          </div>
-
-          <div className="capa-grid-2">
-
-            <div className="capa-field">
-
-              <label>
-                <User size={12} />
-                Assign To
-              </label>
-
-              <select
-                name="assignedToId"
-                value={form.assignedToId}
-                onChange={handleChange}
-                required
-              >
-
-                <option value="">
-                  Select user
-                </option>
-
-                {users.map((user) => (
-
-                  <option
-                    key={user.id}
-                    value={user.id}
-                  >
-                    {user.name} â€” {user.role}
-                  </option>
-
-                ))}
-
-              </select>
-
-            </div>
-
-            <div className="capa-field">
-
-              <label>
-                <Calendar size={12} />
-                Due Date
-              </label>
-
-              <input
-                type="date"
-                name="dueDate"
-                value={form.dueDate}
-                onChange={handleChange}
-                required
-              />
-
-            </div>
-
-          </div>
-
-          {/* DESCRIPTION */}
-         {/* DESCRIPTION */}
-<div className="capa-section-label">
-  Description
-</div>
-
-<div className="capa-field">
-  <textarea
-    name="actionDescription"
-    placeholder="Describe action..."
-    value={form.actionDescription}
-    onChange={handleChange}
-    rows={4}
-  />
-</div>
-
-{/* SOURCE */}
-<div className="capa-field">
-  <label>Source</label>
-
-  <select
-    name="source"
-    value={form.source}
-    onChange={handleChange}
-    required
-  >
-    <option value="">Select Source</option>
-
-    {SOURCE_OPTIONS.map((item) => (
-      <option key={item} value={item}>
-        {item}
-      </option>
-    ))}
-  </select>
-</div>
-
-{/* ACTIONS */}
-<div className="capa-form-actions">
-  <button
-    type="button"
-    className="capa-btn-secondary"
-    onClick={() => {
-      setShowForm(false);
-      setForm(EMPTY_FORM);
-    }}
-  >
-    Cancel
-  </button>
-
-  <button
-    type="submit"
-    className="capa-btn-primary"
-    disabled={submitting}
-  >
-    {submitting ? "Creating..." : "Create CAPA"}
-  </button>
-</div>
-
-        </form>
-      )}
-
-      {/* TABLE */}
-      <div className="capa-table-card">
-
-        {/* TOOLBAR */}
-        <div className="capa-toolbar">
-
-          <div className="ct-left">
-
-            <span className="ct-title">
-              CAPA Records
-            </span>
-
-            <span className="ct-count">
-              {filtered.length} records
-            </span>
-
-          </div>
-
-          <div className="ct-right">
-
-            <input
-              className="capa-search"
-              placeholder="Search CAPAs..."
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-            />
-
-            <select
-              className="capa-filter-select"
-              value={filterStatus}
-              onChange={(e) =>
-                setFilterStatus(
-                  e.target.value
-                )
-              }
-            >
-              <option value="ALL">
-                All Statuses
-              </option>
-
-              <option value="OPEN">
-                Open
-              </option>
-
-              <option value="IN_PROGRESS">
-                In Progress
-              </option>
-
-              <option value="PENDING_VERIFICATION">
-                Pending Verification
-              </option>
-
-              <option value="VERIFIED">
-                Verified
-              </option>
-
-              <option value="REJECTED">
-                Rejected
-              </option>
-
-              <option value="CLOSED">
-                Closed
-              </option>
-
-            </select>
-
+            <button className="capa-btn-primary" onClick={() => setShowForm(!showForm)}>
+              <Plus size={15} />
+              New CAPA
+            </button>
           </div>
         </div>
 
+        {/* STATS */}
+        <div className="capa-stats">
+          <div className="capa-stat-card">
+            <div className="csc-label">Total CAPAs</div>
+            <div className="csc-value">{counts.total}</div>
+            <div className="csc-icon"><AlertTriangle size={20} /></div>
+          </div>
+
+          <div className="capa-stat-card blue">
+            <div className="csc-label">Open</div>
+            <div className="csc-value">{counts.open}</div>
+            <div className="csc-icon"><Circle size={20} /></div>
+          </div>
+
+          <div className="capa-stat-card amber">
+            <div className="csc-label">In Progress</div>
+            <div className="csc-value">{counts.inProgress}</div>
+            <div className="csc-icon"><TrendingUp size={20} /></div>
+          </div>
+
+          <div className="capa-stat-card green">
+            <div className="csc-label">Closed</div>
+            <div className="csc-value">{counts.closed}</div>
+            <div className="csc-icon"><CheckCircle2 size={20} /></div>
+          </div>
+        </div>
+
+        {/* CREATE FORM */}
+        {showForm && (
+          <form className="capa-form-card" onSubmit={createCAPA}>
+            <div className="capa-form-header">
+              <div className="cfc-title">
+                <Plus size={15} />
+                Create New CAPA
+              </div>
+
+              <button
+                type="button"
+                className="cfc-close"
+                onClick={() => {
+                  setShowForm(false);
+                  setForm(EMPTY_FORM);
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="capa-section-label">Reference</div>
+
+            <div className="capa-grid-2">
+              <div className="capa-field">
+                <label><Hash size={12} />Audit Finding ID</label>
+                <select
+                  name="auditInspectionId"
+                  value={form.auditInspectionId}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="">Select Audit Inspection</option>
+                  {auditInspections.map((audit) => (
+                    <option key={audit.id} value={audit.id}>
+                      {audit.observation}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="capa-field">
+                <label><FileText size={12} />Action Title</label>
+                <input
+                  name="actionTitle"
+                  placeholder="Action title"
+                  value={form.actionTitle}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="capa-section-label">Assignment & Schedule</div>
+
+            <div className="capa-grid-2">
+              <div className="capa-field">
+                <label><User size={12} />Assign To</label>
+                <select
+                  name="assignedToId"
+                  value={form.assignedToId}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="">Select user</option>
+                  {users.map((user) => (
+                    <option key={user.id} value={user.id}>
+                      {user.name} — {user.role}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="capa-field">
+                <label><Calendar size={12} />Due Date</label>
+                <input
+                  type="date"
+                  name="dueDate"
+                  value={form.dueDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="capa-section-label">Description</div>
+
+            <div className="capa-field">
+              <textarea
+                name="actionDescription"
+                placeholder="Describe action..."
+                value={form.actionDescription}
+                onChange={handleChange}
+                rows={4}
+              />
+            </div>
+
+            <div className="capa-field">
+              <label>Source</label>
+              <select name="source" value={form.source} onChange={handleChange} required>
+                <option value="">Select Source</option>
+                {SOURCE_OPTIONS.map((item) => (
+                  <option key={item} value={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="capa-form-actions">
+              <button
+                type="button"
+                className="capa-btn-secondary"
+                onClick={() => {
+                  setShowForm(false);
+                  setForm(EMPTY_FORM);
+                }}
+              >
+                Cancel
+              </button>
+
+              <button type="submit" className="capa-btn-primary" disabled={submitting}>
+                {submitting ? "Creating..." : "Create CAPA"}
+              </button>
+            </div>
+          </form>
+        )}
+
         {/* TABLE */}
-        <div className="capa-table-wrap">
+        <div className="capa-table-card">
+          <div className="capa-toolbar">
+            <div className="ct-left">
+              <span className="ct-title">CAPA Records</span>
+              <span className="ct-count">{filtered.length} records</span>
+            </div>
 
-          <table className="capa-table">
+            <div className="ct-right">
+              <input
+                className="capa-search"
+                placeholder="Search CAPAs..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
 
-            <thead>
-            <tr>
-              <th>CAPA No.</th>
-              <th>Source / Reference</th>
-              <th>Observation</th>
-              <th>Evidence</th>
-              <th>Corrective Action</th>
-              <th>Assigned To</th>
-              <th>Status</th>
-              <th>Horizontal Deployment</th>
-              <th>Action By Users</th>
-            </tr>
-            </thead>
+              <select
+                className="capa-filter-select"
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+              >
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="PENDING_VERIFICATION">Pending Verification</option>
+                <option value="VERIFIED">Verified</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="CLOSED">Closed</option>
+              </select>
+            </div>
+          </div>
 
-            <tbody>
-
-              {loading ? (
-
+          <div className="capa-table-wrap">
+            <table className="capa-table">
+              <thead>
                 <tr>
-                  <td
-                    colSpan={7}
-                    className="capa-table-empty"
-                  >
-                    Loading...
-                  </td>
+                  <th>CAPA No.</th>
+                  <th>Source / Reference</th>
+                  <th>Observation</th>
+                  <th>Evidence</th>
+                  <th>Corrective Action</th>
+                  <th>Assigned To</th>
+                  <th>Status</th>
+                  <th>Horizontal Deployment</th>
+                  <th>Department Response</th>
                 </tr>
+              </thead>
 
-              ) : filtered.length === 0 ? (
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan={TABLE_COLUMN_COUNT} className="capa-table-empty">Loading...</td>
+                  </tr>
+                ) : filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={TABLE_COLUMN_COUNT} className="capa-table-empty">No CAPA records found</td>
+                  </tr>
+                ) : (
+                  filtered.map((capa) => {
+                    const sta = STATUS_CONFIG[capa.status] || STATUS_CONFIG.OPEN;
 
-                <tr>
-                  <td
-                    colSpan={7}
-                    className="capa-table-empty"
-                  >
-                    No CAPA records found
-                  </td>
-                </tr>
+                    return (
+                      <tr key={capa.id}>
+                        <td><span className="capa-num">{capa.capaNumber}</span></td>
 
-              ) : (
-
-                filtered.map((capa) => {
-
-                  const sta =
-                    STATUS_CONFIG[capa.status]
-                    || STATUS_CONFIG.OPEN;
-
-                  return (
-
-                    <tr key={capa.id}>
-
-                      <td>
-                        <span className="capa-num">
-                          {capa.capaNumber}
-                        </span>
-                      </td>
-
-                      <td>
-                        {capa.sourceType === "AUDIT_INSPECTION" ? (
-                          <>
-                            <strong>{capa.auditInspection?.source || "-"}</strong>
-                            <br />
-                            <small>{capa.auditInspection?.division}</small>
-                          </>
-                        ) : capa.sourceType === "NEAR_MISS" ? (
-                          <>
-                            <strong>{capa.nearMiss?.reportType}</strong>
-                            <br />
-                            <small>{capa.nearMiss?.caseNumber}</small>
-                          </>
-                        ) : (
-                          "-"
-                        )}
-                      </td>
-
-                      <td>
-                        {capa.sourceType === "AUDIT_INSPECTION"
-                          ? capa.auditInspection?.observation
-                          : capa.nearMiss?.hazardDetails}
-                      </td>
-
-                      <td>
-                        {capa.sourceType === "NEAR_MISS" ? (
-                          capa.nearMiss?.incidentPhotos?.length ? (
-                            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                              {capa.nearMiss.incidentPhotos.map((photo, index) => (
-                                <img
-                                  key={index}
-                                  src={`http://192.168.11.38:5000/${photo}`}
-                                  alt="Incident"
-                                  onClick={() =>
-                                    window.open(
-                                      `http://192.168.11.38:5000/${photo}`,
-                                      "_blank"
-                                    )
-                                  }
-                                  style={{
-                                    width: 45,
-                                    height: 45,
-                                    objectFit: "cover",
-                                    borderRadius: 6,
-                                    cursor: "pointer",
-                                    border: "1px solid #ddd",
-                                  }}
-                                />
-                              ))}
-                            </div>
+                        <td>
+                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
+                            <>
+                              <strong>{capa.subPointNumber}</strong>
+                              <br />
+                              <small>
+                                {capa.parentCapa?.horizontalDeployments?.find(
+                                  (hd) => hd.id === capa.horizontalDeploymentId
+                                )?.department?.name || "-"}
+                              </small>
+                            </>
+                          ) : capa.sourceType === "AUDIT_INSPECTION" ? (
+                            <>
+                              <strong>{capa.auditInspection?.auditNumber || "-"}</strong>
+                              <br />
+                              <small>{capa.auditInspection?.source || "-"}</small>
+                            </>
+                          ) : capa.sourceType === "NEAR_MISS" ? (
+                            <>
+                              <strong>{capa.nearMiss?.reportType}</strong>
+                              <br />
+                              <small>{capa.nearMiss?.caseNumber}</small>
+                            </>
                           ) : (
                             "-"
-                          )
-                        ) : capa.sourceType === "AUDIT_INSPECTION" ? (
-                          capa.auditInspection?.photos?.length ? (
-                            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                              {capa.auditInspection.photos.map((photo, index) => {
-                                const url = photo.url.startsWith("http")
-                                  ? photo.url
-                                  : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+                          )}
+                        </td>
 
-                                return (
+                        <td>
+                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
+                            ? (
+                                capa.parentCapa?.sourceType === "NEAR_MISS"
+                                  ? capa.parentCapa?.nearMiss?.hazardDetails
+                                  : capa.parentCapa?.auditInspection?.observation
+                              )
+                            : capa.sourceType === "AUDIT_INSPECTION"
+                            ? capa.auditInspection?.observation
+                            : capa.nearMiss?.hazardDetails}
+                        </td>
+
+                        <td>
+                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
+                            capa.parentCapa?.sourceType === "NEAR_MISS" ? (
+                              capa.parentCapa?.nearMiss?.incidentPhotos?.length ? (
+                                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                  {capa.parentCapa.nearMiss.incidentPhotos.map((photo, index) => (
+                                    <img
+                                      key={index}
+                                      src={`http://192.168.11.38:5000/${photo}`}
+                                      alt="Incident"
+                                      onClick={() =>
+                                        window.open(
+                                          `http://192.168.11.38:5000/${photo}`,
+                                          "_blank"
+                                        )
+                                      }
+                                      style={{
+                                        width: 45,
+                                        height: 45,
+                                        objectFit: "cover",
+                                        borderRadius: 6,
+                                        cursor: "pointer",
+                                        border: "1px solid #ddd",
+                                      }}
+                                    />
+                                  ))}
+                                </div>
+                              ) : (
+                                "-"
+                              )
+                            ) : capa.parentCapa?.auditInspection?.photos?.length ? (
+                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                {capa.parentCapa.auditInspection.photos.map((photo, index) => {
+                                  const url = photo.url.startsWith("http")
+                                    ? photo.url
+                                    : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+
+                                  return (
+                                    <img
+                                      key={index}
+                                      src={url}
+                                      alt="Audit"
+                                      onClick={() => window.open(url, "_blank")}
+                                      style={{
+                                        width: 45,
+                                        height: 45,
+                                        objectFit: "cover",
+                                        borderRadius: 6,
+                                        cursor: "pointer",
+                                        border: "1px solid #ddd",
+                                      }}
+                                    />
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              "-"
+                            )
+                          ) : capa.sourceType === "NEAR_MISS" ? (
+                            capa.nearMiss?.incidentPhotos?.length ? (
+                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                {capa.nearMiss.incidentPhotos.map((photo, index) => (
                                   <img
                                     key={index}
-                                    src={url}
-                                    alt="Audit"
-                                    onClick={() => window.open(url, "_blank")}
+                                    src={`http://192.168.11.38:5000/${photo}`}
+                                    alt="Incident"
+                                    onClick={() =>
+                                      window.open(
+                                        `http://192.168.11.38:5000/${photo}`,
+                                        "_blank"
+                                      )
+                                    }
                                     style={{
                                       width: 45,
                                       height: 45,
@@ -1069,440 +956,506 @@ const matchSearch =
                                       border: "1px solid #ddd",
                                     }}
                                   />
+                                ))}
+                              </div>
+                            ) : (
+                              "-"
+                            )
+                          ) : capa.sourceType === "AUDIT_INSPECTION" ? (
+                            capa.auditInspection?.photos?.length ? (
+                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                {capa.auditInspection.photos.map((photo, index) => {
+                                  const url = photo.url.startsWith("http")
+                                    ? photo.url
+                                    : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+
+                                  return (
+                                    <img
+                                      key={index}
+                                      src={url}
+                                      alt="Audit"
+                                      onClick={() => window.open(url, "_blank")}
+                                      style={{
+                                        width: 45,
+                                        height: 45,
+                                        objectFit: "cover",
+                                        borderRadius: 6,
+                                        cursor: "pointer",
+                                        border: "1px solid #ddd",
+                                      }}
+                                    />
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              "-"
+                            )
+                          ) : (
+                            "-"
+                          )}
+                        </td>
+
+                        <td>
+                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
+                            ? (
+                                capa.parentCapa?.sourceType === "NEAR_MISS"
+                                  ? capa.parentCapa?.nearMiss?.preventionAction
+                                  : capa.parentCapa?.auditInspection?.correctiveAction
+                              )
+                            : capa.sourceType === "AUDIT_INSPECTION"
+                            ? capa.auditInspection?.correctiveAction
+                            : capa.actionDescription}
+                        </td>
+
+                        <td>
+                          {capa.sourceType === "AUDIT_INSPECTION" ? (
+                            capa.auditInspection?.responsiblePerson ? (
+                              <div className="capa-user-chip">
+                                <div className="capa-user-avatar">
+                                  {capa.auditInspection.responsiblePerson.charAt(0).toUpperCase()}
+                                </div>
+                                <span>{capa.auditInspection.responsiblePerson}</span>
+                              </div>
+                            ) : "-"
+                          ) : capa.assignedTo ? (
+                            <div className="capa-user-chip">
+                              <div className="capa-user-avatar">
+                                {capa.assignedTo.name?.charAt(0).toUpperCase()}
+                              </div>
+                              <span>{capa.assignedTo.name}</span>
+                            </div>
+                          ) : "-"}
+                        </td>
+
+                        <td>
+                          <span className="capa-badge" style={{ background: sta.bg, color: sta.color }}>
+                            {sta.icon}
+                            {sta.label}
+                          </span>
+                        </td>
+
+                        {/* HORIZONTAL DEPLOYMENT — who it's assigned to + Assign button */}
+                        <td>
+                          <div className="hd-assigned-list">
+                            {capa.horizontalDeployments?.length > 0 &&
+                              capa.horizontalDeployments.map((hd) => (
+                                <div key={hd.id} className="hd-card">
+                                  <strong>{hd.division?.name || "-"}</strong>
+                                  <div>{hd.department?.name || "-"}</div>
+                                  <small>{hd.section?.name || "-"}</small>
+                                  {hd.caution && (
+                                    <div style={{ marginTop: 4, fontSize: 11, color: "#9CA3AF" }}>
+                                      ⚠ {hd.caution}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+
+                            {loggedInUser.role === "ADMIN" &&
+                            capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
+                              <button
+                                className="capa-action-btn blue"
+                                style={{ marginTop: capa.horizontalDeployments?.length > 0 ? 8 : 0 }}
+                                onClick={() => {
+                                  setSelectedCAPA(capa);
+                                  setShowHDModal(true);
+                                }}
+                              >
+                                {capa.horizontalDeployments?.length > 0 ? "+ Assign More" : "Assign"}
+                              </button>
+                            )}
+
+                          {!capa.horizontalDeployments?.length &&
+                            (loggedInUser.role !== "ADMIN" ||
+                              capa.sourceType === "HORIZONTAL_DEPLOYMENT") &&
+                            "-"}
+                          </div>
+                        </td>
+
+                        {/* DEPARTMENT RESPONSE — action taken, remark, approval + Respond/Approve buttons */}
+                        <td>
+                          {capa.horizontalDeployments?.length > 0 ? (
+                            <div className="dept-action-list">
+                              {capa.horizontalDeployments.map((hd) => {
+                                const respSta =
+                                  HD_RESPONSE_CONFIG[hd.responseStatus] || HD_RESPONSE_CONFIG.PENDING;
+                                const apprSta =
+                                  HD_APPROVAL_CONFIG[hd.approvalStatus] || HD_APPROVAL_CONFIG.PENDING;
+
+                                return (
+                                  <div key={hd.id} className="dept-card">
+                                    <div><b>{hd.department?.name || "-"}</b></div>
+
+                                    <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "4px 0" }}>
+                                      <span
+                                        className="capa-badge"
+                                        style={{ background: respSta.bg, color: respSta.color, fontSize: 10 }}
+                                      >
+                                        {respSta.label}
+                                      </span>
+
+                                      {hd.respondedById && (
+                                        <span
+                                          className="capa-badge"
+                                          style={{ background: apprSta.bg, color: apprSta.color, fontSize: 10 }}
+                                        >
+                                          {apprSta.label}
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    {hd.actionTaken && (
+                                      <>
+                                        <div style={{ fontSize: 10, color: "#6B7280" }}>Action</div>
+                                        <div style={{ fontSize: 12 }}>{hd.actionTaken}</div>
+                                      </>
+                                    )}
+
+                                    {hd.responseRemark && (
+                                      <>
+                                        <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>Remark</div>
+                                        <div style={{ fontSize: 12, fontStyle: "italic" }}>"{hd.responseRemark}"</div>
+                                      </>
+                                    )}
+
+                                    {hd.completionDate && (
+                                      <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>
+                                        Completed: {new Date(hd.completionDate).toLocaleDateString()}
+                                      </div>
+                                    )}
+
+                                    {hd.completionPhotos?.length > 0 && (
+                                      <div style={{ fontSize: 11, marginTop: 2 }}>
+                                        📷 {hd.completionPhotos.length}
+                                      </div>
+                                    )}
+
+                                    {hd.adminRemark && (
+                                      <>
+                                        <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>Admin Remark</div>
+                                        <div style={{ fontSize: 12, fontStyle: "italic" }}>"{hd.adminRemark}"</div>
+                                      </>
+                                    )}
+
+                                    {hd.respondedBy?.name && (
+                                      <div style={{ marginTop: 4, fontSize: 10, color: "#9CA3AF" }}>
+                                        by {hd.respondedBy.name}
+                                        {hd.respondedAt && ` · ${new Date(hd.respondedAt).toLocaleDateString()}`}
+                                      </div>
+                                    )}
+
+                                    <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
+                                      {canRespond(hd) && (
+                                        <button
+                                          className="capa-action-btn amber"
+                                          onClick={() => openRespondModal(hd)}
+                                        >
+                                          {hd.respondedById ? "Update Response" : "Respond"}
+                                        </button>
+                                      )}
+
+                                      {canApprove(hd) && (
+                                        <button
+                                          className="capa-action-btn green"
+                                          onClick={() => openApproveModal(hd)}
+                                        >
+                                          Review
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
                                 );
                               })}
                             </div>
                           ) : (
                             "-"
-                          )
-                        ) : (
-                          "-"
-                        )}
-                      </td>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
-                      <td>
-                      {capa.sourceType === "AUDIT_INSPECTION"
-                        ? capa.auditInspection?.correctiveAction
-                        : capa.nearMiss?.preventionAction}
-                    </td>
+      {/* ============ ASSIGN MODAL ============ */}
+      {showHDModal && (
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <h3>Horizontal Deployment</h3>
 
-                      <td>
-                      {capa.sourceType === "AUDIT_INSPECTION" ? (
-                        capa.auditInspection?.responsiblePerson ? (
-                          <div className="capa-user-chip">
-                            <div className="capa-user-avatar">
-                              {capa.auditInspection.responsiblePerson
-                                .charAt(0)
-                                .toUpperCase()}
-                            </div>
+            <select
+              value={hdForm.divisionId}
+              onChange={(e) => setHdForm({ ...hdForm, divisionId: e.target.value })}
+            >
+              <option value="">Select Division</option>
+              {divisions.map((div) => (
+                <option key={div.id} value={div.id}>{div.name}</option>
+              ))}
+            </select>
 
-                            <span>
-                              {capa.auditInspection.responsiblePerson}
-                            </span>
-                          </div>
-                        ) : (
-                          "-"
-                        )
-                      ) : capa.assignedTo ? (
-                        <div className="capa-user-chip">
-                          <div className="capa-user-avatar">
-                            {capa.assignedTo.name
-                              ?.charAt(0)
-                              .toUpperCase()}
-                          </div>
+            <div className="hd-section-box">
+              <div className="hd-section-title">Select Departments</div>
+              <div className="hd-section-list">
+                {departments.map((dep) => (
+                  <label key={dep.id} className="hd-section-item">
+                    <input
+                      type="checkbox"
+                      checked={hdForm.departmentIds.includes(dep.id)}
+                      onChange={async (e) => {
+                        let updatedDepartments;
+                        if (e.target.checked) {
+                          updatedDepartments = [...hdForm.departmentIds, dep.id];
+                        } else {
+                          updatedDepartments = hdForm.departmentIds.filter((id) => id !== dep.id);
+                        }
 
-                          <span>{capa.assignedTo.name}</span>
-                        </div>
-                      ) : (
-                        "-"
-                      )}
-                    </td>
+                        setHdForm({ ...hdForm, departmentIds: updatedDepartments, sectionIds: [] });
 
-                      <td>
+                        if (updatedDepartments.length === 0) {
+                          setSections([]);
+                          return;
+                        }
 
-                        <span
-                          className="capa-badge"
-                          style={{
-                            background:
-                              sta.bg,
-                            color:
-                              sta.color,
-                          }}
-                        >
-                          {sta.icon}
-                          {sta.label}
-                        </span>
+                        let allSections = [];
+                        for (const id of updatedDepartments) {
+                          const res = await API.get(`/sections?departmentIds=${id}`);
+                          allSections.push(...res.data.data);
+                        }
 
-                      </td>
-
-                      <td>
-                      {capa.sourceType === "AUDIT_INSPECTION"
-                        ? capa.auditInspection?.source || "-"
-                        : capa.sourceType === "NEAR_MISS"
-                        ? capa.nearMiss?.source || "-"
-                        : "-"}
-                      </td>
-
-                     <td>
-  {capa.horizontalDeployments?.length > 0 ? (
-    <div className="hd-assigned-list">
-      {capa.horizontalDeployments.map((hd) => {
-        const hdSta =
-          HD_RESPONSE_CONFIG[hd.responseStatus] || {
-            color: "#d97706",
-            bg: "#fef3c7",
-            label: "Pending Response",
-          };
-
-        return (
-          <div key={hd.id} className="hd-card">
-            <strong>{hd.division?.name || "-"}</strong>
-            <div>{hd.department?.name || "-"}</div>
-            <small>{hd.section?.name || "-"}</small>
-
-            <div style={{ marginTop: 6 }}>
-              <span
-                className="capa-badge"
-                style={{
-                  background: hdSta.bg,
-                  color: hdSta.color,
-                  fontSize: 10,
-                }}
-              >
-                {hdSta.label}
-              </span>
+                        const uniqueSections = Array.from(
+                          new Map(allSections.map((section) => [section.id, section])).values()
+                        );
+                        setSections(uniqueSections);
+                      }}
+                    />
+                    <span>{dep.name}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
-            {hd.responseStatus === "REJECTED" && hd.responseRemark && (
-              <div
-                style={{
-                  marginTop: 4,
-                  fontSize: 11,
-                  color: "#6B7280",
-                  fontStyle: "italic",
+            <div className="hd-section-box">
+              <div className="hd-section-title">Select Sections</div>
+              <div className="hd-section-list">
+                {sections.length === 0 ? (
+                  <div className="hd-empty">Please select a department first</div>
+                ) : (
+                  sections.map((sec) => (
+                    <label key={sec.id} className="hd-section-item">
+                      <input
+                        type="checkbox"
+                        checked={hdForm.sectionIds.includes(sec.id)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setHdForm({ ...hdForm, sectionIds: [...hdForm.sectionIds, sec.id] });
+                          } else {
+                            setHdForm({
+                              ...hdForm,
+                              sectionIds: hdForm.sectionIds.filter((id) => id !== sec.id),
+                            });
+                          }
+                        }}
+                      />
+                      <span>{sec.name}</span>
+                    </label>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <textarea
+              placeholder="Enter Caution"
+              value={hdForm.caution}
+              onChange={(e) => setHdForm({ ...hdForm, caution: e.target.value })}
+            />
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 20 }}>
+              <button
+                onClick={() => {
+                  setShowHDModal(false);
+                  setSelectedCAPA(null);
+                  setHdForm({ divisionId: "", departmentIds: [], sectionIds: [], caution: "" });
                 }}
               >
-                "{hd.responseRemark}"
-              </div>
-            )}
-
-            {hd.respondedBy?.name && (
-              <div style={{ marginTop: 2, fontSize: 10, color: "#9CA3AF" }}>
-                by {hd.respondedBy.name}
-                {hd.respondedAt &&
-                  ` · ${new Date(hd.respondedAt).toLocaleDateString()}`}
-              </div>
-            )}
+                Cancel
+              </button>
+              <button onClick={assignHorizontalDeployment}>Assign</button>
+            </div>
           </div>
-        );
-      })}
-    </div>
-  ) : loggedInUser.role === "ADMIN" ? (
-    <button
-      className="capa-action-btn blue"
-      onClick={() => {
-        setSelectedCAPA(capa);
-        setShowHDModal(true);
-      }}
-    >
-      Assign
-    </button>
-  ) : (
-    "-"
-  )}
-</td>
-
-                      {/* <td>
-
-                        <div className="capa-action-btns">
-
-                          {capa.status ===
-                            "OPEN" && (
-
-                            <button
-                              className="capa-action-btn amber"
-                              onClick={() =>
-                                updateStatus(
-                                  capa.id,
-                                  "IN_PROGRESS"
-                                )
-                              }
-                            >
-                              Start
-                            </button>
-                          )}
-
-                          {capa.status ===
-                            "IN_PROGRESS" && (
-
-                            <button
-                              className="capa-action-btn blue"
-                              onClick={() =>
-                                updateStatus(
-                                  capa.id,
-                                  "PENDING_VERIFICATION"
-                                )
-                              }
-                            >
-                              Submit
-                            </button>
-                          )}
-
-                          {capa.status ===
-                            "PENDING_VERIFICATION" && (
-
-                            <>
-
-                              <button
-                                className="capa-action-btn green"
-                                onClick={() =>
-                                  updateStatus(
-                                    capa.id,
-                                    "VERIFIED"
-                                  )
-                                }
-                              >
-                                Approve
-                              </button>
-
-                              <button
-                                className="capa-action-btn red"
-                                onClick={() =>
-                                  updateStatus(
-                                    capa.id,
-                                    "REJECTED"
-                                  )
-                                }
-                              >
-                                Reject
-                              </button>
-
-                            </>
-                          )}
-
-                          {capa.status ===
-                            "VERIFIED" && (
-
-                            <button
-                              className="capa-action-btn green"
-                              onClick={() =>
-                                updateStatus(
-                                  capa.id,
-                                  "CLOSED"
-                                )
-                              }
-                            >
-                              Close
-                            </button>
-                          )}
-
-                          {capa.status ===
-                            "CLOSED" && (
-
-                            <span className="capa-done-tag">
-
-                              <CheckCircle2
-                                size={12}
-                              />
-
-                              Closed
-
-                            </span>
-                          )}
-
-                        </div>
-
-                      </td> */}
-
-                    </tr>
-                  );
-                })
-              )}
-
-            </tbody>
-
-          </table>
-
         </div>
+      )}
 
-      </div>
+      {/* ============ RESPOND MODAL (Department side) ============ */}
+      {showRespondModal && respondingHD && (
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3>Department Response</h3>
+              <button
+                onClick={() => {
+                  setShowRespondModal(false);
+                  setRespondingHD(null);
+                }}
+                style={{ border: "none", background: "transparent", cursor: "pointer" }}
+              >
+                <X size={18} />
+              </button>
+            </div>
 
-    </div>
+            <p style={{ fontSize: 12, color: "#6B7280", marginTop: 4 }}>
+              {respondingHD.department?.name} / {respondingHD.section?.name || "-"}
+            </p>
 
-{showHDModal && (
+            <div className="capa-field" style={{ marginTop: 12 }}>
+              <label>Response Status</label>
+              <select
+                value={respondForm.responseStatus}
+                onChange={(e) =>
+                  setRespondForm({ ...respondForm, responseStatus: e.target.value })
+                }
+              >
+                <option value="ACCEPTED">Accepted</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
 
-<div className="modal-overlay">
+            <div className="capa-field">
+              <label>Action Taken</label>
+              <textarea
+                rows={3}
+                value={respondForm.actionTaken}
+                onChange={(e) => setRespondForm({ ...respondForm, actionTaken: e.target.value })}
+                placeholder="Describe the action taken..."
+              />
+            </div>
 
-<div className="modal-card">
+            <div className="capa-field">
+              <label>Remark</label>
+              <textarea
+                rows={2}
+                value={respondForm.responseRemark}
+                onChange={(e) => setRespondForm({ ...respondForm, responseRemark: e.target.value })}
+                placeholder={
+                  respondForm.responseStatus === "REJECTED"
+                    ? "Reason for rejection (required)"
+                    : "Optional remark"
+                }
+              />
+            </div>
 
-<h3>Horizontal Deployment</h3>
+            {respondForm.responseStatus === "COMPLETED" && (
+              <div className="capa-field">
+                <label>Completion Date</label>
+                <input
+                  type="date"
+                  value={respondForm.completionDate}
+                  onChange={(e) =>
+                    setRespondForm({ ...respondForm, completionDate: e.target.value })
+                  }
+                />
+              </div>
+            )}
 
-<select
-value={hdForm.divisionId}
-onChange={(e)=>
-setHdForm({
-...hdForm,
-divisionId:e.target.value
-})
-}
->
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 16 }}>
+              <button
+                onClick={() => {
+                  setShowRespondModal(false);
+                  setRespondingHD(null);
+                }}
+              >
+                Cancel
+              </button>
+              <button onClick={submitRespond} disabled={respondSubmitting}>
+                {respondSubmitting ? "Submitting..." : "Submit Response"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
-<option value="">Select Division</option>
+      {/* ============ APPROVE MODAL (Admin side) ============ */}
+      {showApproveModal && approvingHD && (
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3>Review Department Response</h3>
+              <button
+                onClick={() => {
+                  setShowApproveModal(false);
+                  setApprovingHD(null);
+                }}
+                style={{ border: "none", background: "transparent", cursor: "pointer" }}
+              >
+                <X size={18} />
+              </button>
+            </div>
 
-{divisions.map(div=>(
-<option key={div.id} value={div.id}>
-{div.name}
-</option>
-))}
+            <p style={{ fontSize: 12, color: "#6B7280", marginTop: 4 }}>
+              {approvingHD.department?.name} / {approvingHD.section?.name || "-"}
+            </p>
 
-</select>
+            <div style={{ fontSize: 13, marginTop: 12 }}>
+              <div style={{ color: "#6B7280", fontSize: 11 }}>Action Taken</div>
+              <div>{approvingHD.actionTaken || "-"}</div>
+            </div>
 
-<div className="hd-section-box">
-  <div className="hd-section-title">
-    Select Departments
-  </div>
+            <div style={{ fontSize: 13, marginTop: 8 }}>
+              <div style={{ color: "#6B7280", fontSize: 11 }}>Remark</div>
+              <div>{approvingHD.responseRemark || "-"}</div>
+            </div>
 
-  <div className="hd-section-list">
-    {departments.map((dep) => (
-      <label key={dep.id} className="hd-section-item">
-        <input
-          type="checkbox"
-          checked={hdForm.departmentIds.includes(dep.id)}
-          onChange={async (e) => {
-            let updatedDepartments;
+            <div className="capa-field" style={{ marginTop: 12 }}>
+              <label>Approval Decision</label>
+              <select
+                value={approveForm.approvalStatus}
+                onChange={(e) =>
+                  setApproveForm({ ...approveForm, approvalStatus: e.target.value })
+                }
+              >
+                <option value="APPROVED">Approve</option>
+                <option value="REJECTED">Reject</option>
+              </select>
+            </div>
 
-            if (e.target.checked) {
-              updatedDepartments = [
-                ...hdForm.departmentIds,
-                dep.id,
-              ];
-            } else {
-              updatedDepartments =
-                hdForm.departmentIds.filter(
-                  (id) => id !== dep.id
-                );
-            }
+            <div className="capa-field">
+              <label>Admin Remark</label>
+              <textarea
+                rows={3}
+                value={approveForm.adminRemark}
+                onChange={(e) => setApproveForm({ ...approveForm, adminRemark: e.target.value })}
+                placeholder={
+                  approveForm.approvalStatus === "REJECTED"
+                    ? "Reason for rejection (required)"
+                    : "Optional remark"
+                }
+              />
+            </div>
 
-            setHdForm({
-              ...hdForm,
-              departmentIds: updatedDepartments,
-            });
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 16 }}>
+              <button
+                onClick={() => {
+                  setShowApproveModal(false);
+                  setApprovingHD(null);
+                }}
+              >
+                Cancel
+              </button>
+              <button onClick={submitApprove} disabled={approveSubmitting}>
+                {approveSubmitting ? "Submitting..." : "Submit Review"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
-            // Load sections for all selected departments
-            // Load sections for all selected departments
-let allSections = [];
-
-for (const id of updatedDepartments) {
-  const res = await API.get(`/sections?departmentId=${id}`);
-  allSections.push(...res.data.data);
-}
-
-// Remove duplicate sections
-const uniqueSections = Array.from(
-  new Map(allSections.map((section) => [section.id, section])).values()
-);
-
-setSections(uniqueSections);
-          }}
-        />
-
-        <span>{dep.name}</span>
-      </label>
-    ))}
-  </div>
-</div>
-
-<div className="hd-section-box">
-  <div className="hd-section-title">
-    Select Sections
-  </div>
-
-  <div className="hd-section-list">
-    {sections.length === 0 ? (
-      <div className="hd-empty">
-        Please select a department first
-      </div>
-    ) : (
-      sections.map((sec) => (
-        <label key={sec.id} className="hd-section-item">
-          <input
-            type="checkbox"
-            checked={hdForm.sectionIds.includes(sec.id)}
-            onChange={(e) => {
-              if (e.target.checked) {
-                setHdForm({
-                  ...hdForm,
-                  sectionIds: [...hdForm.sectionIds, sec.id],
-                });
-              } else {
-                setHdForm({
-                  ...hdForm,
-                  sectionIds: hdForm.sectionIds.filter(
-                    (id) => id !== sec.id
-                  ),
-                });
-              }
-            }}
-          />
-
-          <span>{sec.name}</span>
-        </label>
-      ))
-    )}
-  </div>
-</div>
-
-<textarea
-
-placeholder="Enter Caution"
-
-value={hdForm.caution}
-
-onChange={(e)=>
-
-setHdForm({
-
-...hdForm,
-
-caution:e.target.value
-
-})
-
-}
-
-/>
-
-<div
-style={{
-display:"flex",
-justifyContent:"flex-end",
-gap:10,
-marginTop:20
-}}
->
-
-<button
-onClick={()=>setShowHDModal(false)}
->
-Cancel
-</button>
-
-<button
-onClick={assignHorizontalDeployment}
->
-Assign
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-)}
-
-</>
-
-);
-
+      {detailsCapa && (
+        <AuditInspectionDetailsModal capa={detailsCapa} onClose={() => setDetailsCapa(null)} />
+      )}
+    </>
+  );
 }

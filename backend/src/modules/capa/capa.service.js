@@ -85,6 +85,12 @@ const getAllCAPAs = async () => {
 
         auditFinding: true,
 
+        subCAPAs: {
+          include: {
+            assignedTo: true,
+          },
+        },
+
         auditInspection: {
           include: {
             department: true,
@@ -126,6 +132,24 @@ const getAllCAPAs = async () => {
         }
     }
 },
+
+// ADD THIS — needed so HORIZONTAL_DEPLOYMENT sub-point rows can
+// show the original observation / evidence / corrective action
+parentCapa: {
+  include: {
+    auditInspection: {
+      include: {
+        photos: true,
+      },
+    },
+    nearMiss: true,
+    horizontalDeployments: {
+      include: {
+        department: true,
+      },
+    },
+  },
+},
       },
 
       orderBy: {
@@ -157,6 +181,30 @@ const getCAPAById = async (id) => {
       },
 
       auditFinding: true,
+
+      subCAPAs: {
+  include: {
+    assignedTo: {
+      select: {
+        id: true,
+        name: true,
+      },
+    },
+
+    horizontalDeployment: {
+      include: {
+        department: true,
+        section: true,
+      },
+    },
+
+    history: {
+      orderBy: {
+        createdAt: "desc",
+      },
+    },
+  },
+},
 
       // NEW
       auditInspection: {
@@ -368,6 +416,7 @@ const getCAPAHistory = async (capaId) => {
 };
 
 module.exports = {
+  generateCAPANumber,
   createCAPA,
   getAllCAPAs,
   getCAPAById,

@@ -2,6 +2,8 @@ const horizontalDeploymentService = require("./horizontalDeployment.service");
 
 const {
   assignHorizontalDeploymentSchema,
+  respondDeploymentSchema,
+  approveDeploymentSchema,
 } = require("./horizontalDeployment.validation");
 
 // ========================================
@@ -142,6 +144,50 @@ const respondDeployment = async(req,res)=>{
 
 }
 
+
+// ========================================
+// Admin Approval (NEW)
+// ========================================
+const approveDeployment = async (req, res) => {
+  try {
+    if (req.user.role !== "ADMIN" && req.user.role !== "SAFETY_ADMIN") {
+      return res.status(403).json({
+        success: false,
+        message: "Only Admin can approve deployment",
+      });
+    }
+
+    const { error } = approveDeploymentSchema.validate(req.body);
+
+    if (error) {
+      return res.status(400).json({
+        success: false,
+        message: error.details[0].message,
+      });
+    }
+
+    const deployment =
+      await horizontalDeploymentService.approveDeployment(
+        req.params.id,
+        req.body,
+        req.user
+      );
+
+    return res.json({
+      success: true,
+      message: "Deployment approval updated successfully.",
+      data: deployment,
+    });
+  } catch (err) {
+    console.error(err);
+
+    return res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
 const getDeploymentById = async (req, res) => {
   try {
     const deployment =
@@ -164,6 +210,7 @@ const getDeploymentById = async (req, res) => {
 module.exports = {
   assignHorizontalDeployment,
   getDeploymentsByCAPA,
+  approveDeployment,
   deleteDeployment,
   respondDeployment,
   getDeploymentById,

@@ -3,6 +3,31 @@ const prisma = require("../../config/db");
 // ===============================
 // Assign Horizontal Deployment
 // ===============================
+
+// const generateSubPointNumber = async (parentNumber) => {
+//   const count = await prisma.horizontalDeploymentAction.count({
+//     where: {
+//       parentNumber,
+//     },
+//   });
+
+//   return `${parentNumber}-${String(count + 1).padStart(2, "0")}`;
+// };
+
+const {
+  generateCAPANumber,
+} = require("../capa/capa.service");
+
+const generateSubPointNumber = async (parentNumber, parentCapaId) => {
+  const count = await prisma.cAPA.count({
+    where: {
+      parentCapaId,
+    },
+  });
+
+  return `${parentNumber}-${String(count + 1).padStart(2, "0")}`;
+};
+
 const assignHorizontalDeployment = async (data, user) => {
   const {
   capaId,
@@ -13,8 +38,16 @@ const assignHorizontalDeployment = async (data, user) => {
 } = data;
   // Check CAPA exists
   const capa = await prisma.cAPA.findUnique({
-    where: { id: capaId },
-  });
+  where: { id: capaId },
+  include: {
+    nearMiss: true,
+    auditInspection: {
+      select: {
+        auditNumber: true,
+      },
+    },
+  },
+});
 
   if (!capa) {
     throw new Error("CAPA not found");
@@ -74,12 +107,61 @@ for (const departmentId of departmentIds) {
     },
   });
 
-// Find ALL users in this department
+  // Parent Number
+const parentNumber =
+  capa.nearMiss?.caseNumber ||
+  capa.auditInspection?.auditNumber ||
+  capa.capaNumber;
+
+const childCount = await prisma.cAPA.count({
+  where: {
+    parentCapaId: capa.id,
+  },
+});
+
 const users = await prisma.user.findMany({
   where: {
     departmentId,
   },
 });
+
+const subPointNumber =
+  `${parentNumber}-${String(childCount + 1).padStart(2, "0")}`;
+
+await prisma.cAPA.create({
+  data: {
+    capaNumber: await generateCAPANumber(),
+
+    parentCapaId: capa.id,
+
+    subPointNumber,
+
+    horizontalDeploymentId: deployment.id,
+
+    sourceType: "HORIZONTAL_DEPLOYMENT",
+
+    nearMissId: capa.nearMissId,
+
+    // DO NOT include auditInspectionId
+
+    assignedToId: users.length
+      ? users[0].id
+      : capa.assignedToId,
+
+    dueDate: capa.dueDate,
+
+    status: "OPEN",
+
+    actionTitle: capa.actionTitle,
+
+    actionDescription: capa.actionDescription,
+
+    attachment: capa.attachment,
+  },
+});
+
+// Find ALL users in this department
+
 
 console.log("Department:", departmentId);
 console.log("Users Found:", users.length);
@@ -181,6 +263,57 @@ const deleteDeployment = async (id) => {
 };
 
 
+
+
+// ===============================
+// Admin Approval (NEW)
+// ===============================
+const approveDeployment = async (id, data, user) => {
+  const existing = await prisma.horizontalDeployment.findUnique({
+    where: { id },
+  });
+
+  if (!existing) {
+    throw new Error("Deployment not found");
+  }
+
+  if (!existing.respondedById) {
+    throw new Error("Department has not responded yet.");
+  }
+
+  return prisma.horizontalDeployment.update({
+    where: { id },
+
+    data: {
+      approvalStatus: data.approvalStatus,
+      adminRemark: data.adminRemark || null,
+      approvedById: user.id,
+      approvedAt: new Date(),
+    },
+
+    include: {
+      division: true,
+      department: true,
+      section: true,
+
+      respondedBy: {
+        select: { id: true, name: true },
+      },
+
+      approvedBy: {
+        select: { id: true, name: true },
+      },
+
+      capa: {
+        select: {
+          id: true,
+          capaNumber: true,
+        },
+      },
+    },
+  });
+};
+
 const getDeploymentById = async (id) => {
   return prisma.horizontalDeployment.findUnique({
     where: { id },
@@ -205,5 +338,6 @@ module.exports = {
   getDeploymentsByCAPA,
   deleteDeployment,
   respondDeployment,
+  approveDeployment,
   getDeploymentById,
 };

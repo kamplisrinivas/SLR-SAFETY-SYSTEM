@@ -287,6 +287,38 @@ export default function NearMiss() {
     return map;
   }, [filteredRecords]);
 
+  const departmentData = useMemo(() => {
+  const colors = [
+    "#3b82f6",
+    "#10b981",
+    "#f59e0b",
+    "#ef4444",
+    "#8b5cf6",
+    "#06b6d4",
+    "#84cc16",
+    "#ec4899",
+    "#f97316",
+    "#6366f1",
+  ];
+
+  const counts = {};
+
+  filteredRecords.forEach((r) => {
+    const dept =
+      r.department?.name ||
+      departments.find((d) => d.id === r.departmentId)?.name ||
+      "Unknown";
+
+    counts[dept] = (counts[dept] || 0) + 1;
+  });
+
+  return Object.entries(counts).map(([label, value], index) => ({
+    label,
+    value,
+    color: colors[index % colors.length],
+  }));
+}, [filteredRecords, departments]);
+
   /* ============================= */
   /* FORM MODAL HANDLERS */
   /* ============================= */
@@ -349,32 +381,62 @@ export default function NearMiss() {
 
       {/* CHARTS */}
       <div className="nm-chart-grid">
-        <div className="nm-card nm-chart-card">
-          <div className="nm-section-label">
-            <span className="nm-section-icon">🥧</span>
-            Severity Split
-          </div>
-          <DonutChart data={severityData} total={severityData[0].value + severityData[1].value} />
-        </div>
 
-        <div className="nm-card nm-chart-card">
-          <div className="nm-section-label">
-            <span className="nm-section-icon">📊</span>
-            6-Month Trend
-          </div>
-          <TrendChart months={months} data={trendData} />
-          <div className="nm-donut-legend nm-trend-legend">
-            <div className="nm-legend-row">
-              <span className="nm-legend-dot" style={{ background: SEVERITY_COLORS.LOW }} />
-              <span className="nm-legend-label">Low</span>
-            </div>
-            <div className="nm-legend-row">
-              <span className="nm-legend-dot" style={{ background: SEVERITY_COLORS.HIGH }} />
-              <span className="nm-legend-label">High</span>
-            </div>
-          </div>
-        </div>
+  {/* Severity */}
+  <div className="nm-card nm-chart-card">
+    <div className="nm-section-label">
+      <span className="nm-section-icon">🥧</span>
+      Severity Split
+    </div>
+
+    <DonutChart
+      data={severityData}
+      total={severityData.reduce((a, b) => a + b.value, 0)}
+    />
+  </div>
+
+  {/* Department */}
+  <div className="nm-card nm-chart-card">
+    <div className="nm-section-label">
+      <span className="nm-section-icon">🏢</span>
+      Department-wise Reports
+    </div>
+
+    <DonutChart
+      data={departmentData}
+      total={departmentData.reduce((a, b) => a + b.value, 0)}
+    />
+  </div>
+
+  {/* Trend */}
+  <div className="nm-card nm-chart-card">
+    <div className="nm-section-label">
+      <span className="nm-section-icon">📊</span>
+      6-Month Trend
+    </div>
+
+    <TrendChart months={months} data={trendData} />
+
+    <div className="nm-donut-legend nm-trend-legend">
+      <div className="nm-legend-row">
+        <span
+          className="nm-legend-dot"
+          style={{ background: SEVERITY_COLORS.LOW }}
+        />
+        <span className="nm-legend-label">Low</span>
       </div>
+
+      <div className="nm-legend-row">
+        <span
+          className="nm-legend-dot"
+          style={{ background: SEVERITY_COLORS.HIGH }}
+        />
+        <span className="nm-legend-label">High</span>
+      </div>
+    </div>
+  </div>
+
+</div>
 
       {/* FILTERS */}
       <div className="nm-card nm-filter-card">
@@ -476,6 +538,7 @@ export default function NearMiss() {
               <th>Hazard</th>
 
               <th>Incident Photo</th>
+              <th>Corrective Action</th>
               <th>Corrective Photo</th>
 
               <th>Status</th>
@@ -534,6 +597,12 @@ export default function NearMiss() {
                       ) : (
                         "-"
                       )}
+                    </td>
+
+                    <td>
+                      {r.capas?.length
+                        ? r.capas[0].actionDescription
+                        : "-"}
                     </td>
 
                     {/* Closure Photo */}

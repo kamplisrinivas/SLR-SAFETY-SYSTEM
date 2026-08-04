@@ -1,6 +1,30 @@
 const prisma = require("../../config/db");
 const XLSX = require("xlsx");
 
+async function generateAuditNumber() {
+  const lastAudit = await prisma.auditInspection.findFirst({
+    where: {
+      auditNumber: {
+        not: null,
+      },
+    },
+    orderBy: {
+      auditNumber: "desc",
+    },
+    select: {
+      auditNumber: true,
+    },
+  });
+
+  if (!lastAudit) {
+    return "A100001";
+  }
+
+  const lastNumber = Number(lastAudit.auditNumber.substring(1));
+
+  return `A${lastNumber + 1}`;
+}
+
 exports.getAuditInspections = async (req, res) => {
   try {
     const audits = await prisma.auditInspection.findMany({
@@ -55,31 +79,38 @@ exports.createAuditInspection = async (req, res) => {
         url: `/uploads/${file.filename}`
       })) || [];
 
-    const audit = await prisma.auditInspection.create({
-      data: {
-        date: new Date(date),
-        division,
-        departmentId,
-        sectionId,
-        observation,
-        correctiveAction,
-        responsiblePerson,
-        targetDate: targetDate ? new Date(targetDate) : null,
-        priority,
-        status: "Open",
-        condition,
-        immediateCauses,
-        source,
-        photos: {
-          create: photos,
-        },
-      },
-      include: {
-        photos: true,
-        department: true,
-        section: true,
-      },
-    });
+    const auditNumber = await generateAuditNumber();
+
+   
+
+    
+
+const audit = await prisma.auditInspection.create({
+  data: {
+    auditNumber,
+    date: new Date(date),
+    division,
+    departmentId,
+    sectionId,
+    observation,
+    correctiveAction,
+    responsiblePerson,
+    targetDate: targetDate ? new Date(targetDate) : null,
+    priority,
+    status: "Open",
+    condition,
+    immediateCauses,
+    source,
+    photos: {
+      create: photos,
+    },
+  },
+  include: {
+    photos: true,
+    department: true,
+    section: true,
+  },
+});
 
     await prisma.notification.create({
   data: {
@@ -382,8 +413,12 @@ exports.importAuditInspection = async (req, res) => {
 
       console.log("Creating audit...");
 
+      const auditNumber = await generateAuditNumber();
+
       const audit = await prisma.auditInspection.create({
         data: {
+          auditNumber, 
+
           date: parsedDate,
 
           division: row.Division,

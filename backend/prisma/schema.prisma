@@ -107,6 +107,8 @@ model User {
   // Near Miss
   nearMisses NearMiss[] @relation("UserNearMiss")
 
+  notifications Notification[] @relation("UserNotifications")
+
   // Audit
   auditsCreated  Audit[] @relation("AuditCreatedBy")
   auditsVerified Audit[] @relation("AuditVerifiedBy")
@@ -118,6 +120,10 @@ model User {
   // NEW CAPA ASSIGNMENT RELATION
   capaAssignments CAPAAssignment[]
 
+  capaHistory CAPAHistory[]
+
+horizontalDeploymentsApproved HorizontalDeployment[] @relation("HorizontalDeploymentApprovedBy")
+
   // Training
   createdTrainingSchedules TrainingSchedule[] @relation("TrainingScheduleCreatedBy")
 
@@ -128,6 +134,8 @@ model User {
   horizontalDeploymentsAssigned HorizontalDeployment[] @relation("HorizontalDeploymentAssignedBy")
 
   horizontalDeploymentsResponded HorizontalDeployment[] @relation("HorizontalDeploymentRespondedBy")
+
+  assignedHorizontalDeploymentActions HorizontalDeploymentAction[]
 
   
 }
@@ -297,6 +305,19 @@ model CAPA {
   verifiedById     String?
   verifiedAt       DateTime?
 
+  horizontalDeploymentId String?
+
+    // Parent/Child
+  parentCapaId String?
+
+  parentCapa CAPA? @relation("CAPAHierarchy", fields: [parentCapaId], references: [id])
+
+  subCAPAs CAPA[] @relation("CAPAHierarchy")
+
+  subPointNumber String?
+
+
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -316,6 +337,8 @@ model CAPA {
   history     CAPAHistory[]
 
   horizontalDeployments HorizontalDeployment[]
+
+  subPoints HorizontalDeploymentAction[]
 }
 
 model HorizontalDeployment {
@@ -323,9 +346,9 @@ model HorizontalDeployment {
 
   capaId String
 
-  divisionId   String?
+  divisionId String?
   departmentId String?
-  sectionId    String?
+  sectionId String?
 
   caution String
 
@@ -333,11 +356,30 @@ model HorizontalDeployment {
 
   createdAt DateTime @default(now())
 
-  // NEW
-  responseStatus String? // ACCEPTED / REJECTED
+  // Department Response
+  responseStatus String? // ACCEPTED / REJECTED / COMPLETED
   responseRemark String?
-  respondedAt    DateTime?
-  respondedById  String?
+
+  actionTaken String?
+
+  completionDate DateTime?
+
+  completionPhotos Json?
+
+  respondedAt DateTime?
+
+  respondedById String?
+
+  // Admin Verification
+  approvalStatus String @default("PENDING")
+
+  adminRemark String?
+
+  approvedById String?
+
+  approvedAt DateTime?
+
+  actions HorizontalDeploymentAction[]
 
   capa CAPA @relation(fields: [capaId], references: [id], onDelete: Cascade)
 
@@ -350,10 +392,69 @@ model HorizontalDeployment {
   assignedBy User @relation("HorizontalDeploymentAssignedBy", fields: [assignedById], references: [id])
 
   respondedBy User? @relation("HorizontalDeploymentRespondedBy", fields: [respondedById], references: [id])
+
+  approvedBy User? @relation("HorizontalDeploymentApprovedBy", fields: [approvedById], references: [id])
+}
+
+
+
+model HorizontalDeploymentAction {
+
+  id String @id @default(uuid())
+
+  deploymentId String
+
+  capaId String
+
+  parentNumber String
+
+  subPointNumber String @unique
+
+  departmentId String
+
+  sectionId String
+
+  assignedToId String?
+
+  title String
+
+  description String?
+
+  dueDate DateTime?
+
+  status String @default("OPEN")
+
+  responseRemark String?
+
+  actionTaken String?
+
+  completionDate DateTime?
+
+  completionPhotos Json?
+
+  approvalStatus String @default("PENDING")
+
+  adminRemark String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deployment HorizontalDeployment @relation(fields:[deploymentId],references:[id],onDelete:Cascade)
+
+  capa CAPA @relation(fields:[capaId],references:[id])
+
+  department Department @relation(fields:[departmentId],references:[id])
+
+  section Section @relation(fields:[sectionId],references:[id])
+
+  assignedTo User? @relation(fields:[assignedToId],references:[id])
 }
 
 model AuditInspection {
   id String @id @default(uuid())
+
+  auditNumber String? @unique   // <-- Add this
 
   date     DateTime
   division String?
@@ -369,38 +470,33 @@ model AuditInspection {
   observation      String
   correctiveAction String
 
-  // Assigned Employee
   responsiblePerson String
 
-  // Responsible Person Update
   remark               String?
   completionTargetDate DateTime?
-  completionStatus     String?   @default("Open")
+  completionStatus     String? @default("Open")
 
-  // Admin Approval
-  approvalStatus String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  approvalStatus String @default("PENDING")
   adminRemark    String?
   approvedBy     String?
   approvedAt     DateTime?
 
-  // Original Audit
   targetDate DateTime?
   priority   String
-  status     String    @default("Open")
+  status     String @default("Open")
 
   condition       String?
   immediateCauses String?
   source          String?
 
-  // Initial Audit Evidence
   photos AuditInspectionPhoto[] @relation("AuditInspectionPhotos")
 
-  // Completion Evidence uploaded by Responsible Person
   completionPhotos AuditInspectionCompletionPhoto[] @relation("AuditCompletionPhotos")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 
 model AuditInspectionPhoto {
   id String @id @default(uuid())
@@ -445,6 +541,7 @@ model CAPAAssignment {
 //
 
 model CAPAHistory {
+
   id String @id @default(uuid())
 
   capaId String
@@ -452,7 +549,8 @@ model CAPAHistory {
   action String
 
   fromStatus String?
-  toStatus   String?
+
+  toStatus String?
 
   comment String?
 
@@ -461,8 +559,9 @@ model CAPAHistory {
   createdAt DateTime @default(now())
 
   capa CAPA @relation(fields: [capaId], references: [id])
-}
 
+  changedBy User @relation(fields: [changedById], references: [id])
+}
 //
 // ===================== DEPARTMENT =====================
 //
@@ -485,6 +584,8 @@ model Department {
   // ✅ ADD THIS LINE (important)
   employees            Employee[]
   HorizontalDeployment HorizontalDeployment[]
+
+  horizontalDeploymentActions HorizontalDeploymentAction[]
 }
 
 model Section {
@@ -504,6 +605,8 @@ model Section {
 
   auditInspections     AuditInspection[]
   HorizontalDeployment HorizontalDeployment[]
+
+horizontalDeploymentActions HorizontalDeploymentAction[]
 
   @@unique([name, departmentId])
 }
@@ -661,17 +764,22 @@ model TrainingAttendance {
 model Notification {
   id String @id @default(uuid())
 
-  userName String
+  userId String?
+  user   User? @relation("UserNotifications", fields: [userId], references: [id])
+
+  userName String?
 
   title   String
   message String
 
   type String?
 
-  referenceId String?
-referenceType String?
+  referenceId   String?
+  referenceType String?
 
   isRead Boolean @default(false)
 
   createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
 }

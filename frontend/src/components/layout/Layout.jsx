@@ -24,6 +24,7 @@ import {
 
 import { useState, useEffect } from "react";
 import API from "../../api/api";
+import RespondModal from "../../pages/RespondModal";
 
 import "./Layout.css";
 import logo from "../../utils/SLR_Logo-removebg-preview.png";
@@ -43,31 +44,21 @@ const NAV_ITEMS = [
     label: "Near Miss",
     icon: <ShieldAlert size={16} />,
   },
-  // {
-  //   to: "/audit",
-  //   label: "Audit",
-  //   icon: <ClipboardList size={16} />,
-  // },
   {
     to: "/capa",
     label: "CAPA",
     icon: <AlertTriangle size={16} />,
   },
   {
-     to: "/Training",
-     label: "Trainings Details",
-     icon: <SearchCheck size={16} />,
-   },
-   {
-  to: "/audit-inspection",
-  label: "Audit & Inspection",
-  icon: <SearchCheck size={16} />,
-},
-  // {
-  //   to: "/findings",
-  //   label: "Findings",
-  //   icon: <SearchCheck size={16} />,
-  // },
+    to: "/Training",
+    label: "Trainings Details",
+    icon: <SearchCheck size={16} />,
+  },
+  {
+    to: "/audit-inspection",
+    label: "Audit & Inspection",
+    icon: <SearchCheck size={16} />,
+  },
   {
     to: "/reports",
     label: "Reports",
@@ -80,47 +71,23 @@ const NAV_ITEMS = [
 ========================================================= */
 
 function Breadcrumb() {
-
-
-
   const location = useLocation();
 
-  const parts =
-    location.pathname
-      .split("/")
-      .filter(Boolean);
+  const parts = location.pathname.split("/").filter(Boolean);
 
   return (
     <div className="breadcrumb">
-
-      <span className="bc-root">
-        Home
-      </span>
+      <span className="bc-root">Home</span>
 
       {parts.map((part, i) => (
-
-        <div
-          key={i}
-          className="bc-item"
-        >
-
+        <div key={i} className="bc-item">
           <ChevronRight size={14} />
 
-          <span
-            className={
-              i === parts.length - 1
-                ? "bc-current"
-                : "bc-link"
-            }
-          >
-            {part.charAt(0).toUpperCase() +
-              part.slice(1)}
+          <span className={i === parts.length - 1 ? "bc-current" : "bc-link"}>
+            {part.charAt(0).toUpperCase() + part.slice(1)}
           </span>
-
         </div>
-
       ))}
-
     </div>
   );
 }
@@ -130,123 +97,105 @@ function Breadcrumb() {
 ========================================================= */
 
 export default function Layout() {
-
   const navigate = useNavigate();
 
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
+  const [notifications, setNotifications] = useState([]);
+  const [showNotifications, setShowNotifications] = useState(false);
 
-      const [notifications, setNotifications] = useState([]);
-const [showNotifications, setShowNotifications] = useState(false);
+  const [showHDPopup, setShowHDPopup] = useState(false);
+  const [showNearMissPopup, setShowNearMissPopup] = useState(false);
 
-const [showHDPopup, setShowHDPopup] = useState(false);
+  const [selectedNotification, setSelectedNotification] = useState(null);
 
-const [selectedNotification, setSelectedNotification] = useState(null);
+  const [hdRemark, setHdRemark] = useState("");
+  const [hdStatus, setHdStatus] = useState("");
 
-const [hdRemark, setHdRemark] = useState("");
-
-const [hdStatus, setHdStatus] = useState("");
-
-useEffect(() => {
-  loadNotifications();
-
-  const interval = setInterval(() => {
+  useEffect(() => {
     loadNotifications();
-  }, 10000);
 
-  return () => clearInterval(interval);
-}, []);
+    const interval = setInterval(() => {
+      loadNotifications();
+    }, 10000);
 
-const loadNotifications = async () => {
-  try {
-    const res = await API.get("/notifications");
+    return () => clearInterval(interval);
+  }, []);
 
-    setNotifications(res.data.data || []);
-  } catch (err) {
-    console.log(err);
-  }
-};
+  const loadNotifications = async () => {
+    try {
+      const res = await API.get("/notifications");
+      setNotifications(res.data.data || []);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
+  const markAsRead = async (id) => {
+    try {
+      await API.patch(`/notifications/${id}/read`);
 
-const markAsRead = async (id) => {
-  try {
-    await API.patch(`/notifications/${id}/read`);
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+      );
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-    setNotifications((prev) =>
-      prev.map((n) =>
-        n.id === id
-          ? { ...n, isRead: true }
-          : n
-      )
-    );
-  } catch (err) {
-    console.error(err);
-  }
-};
+  const handleNotificationClick = async (notification) => {
+    await markAsRead(notification.id);
 
-const handleNotificationClick = async (notification) => {
-
-  await markAsRead(notification.id);
-
-  // Only Horizontal Deployment notifications
-  if (
-      notification.type === "HORIZONTAL_DEPLOYMENT"
-  ) {
-
-      const res = await API.get(`/horizontal-deployment/deployment/${notification.referenceId}`);
+    if (notification.type === "HORIZONTAL_DEPLOYMENT") {
+      const res = await API.get(
+        `/horizontal-deployment/deployment/${notification.referenceId}`
+      );
 
       setSelectedNotification(res.data.data);
-
       setShowHDPopup(true);
-
       return;
-  }
+    }
 
-};
+    if (notification.type === "NEAR_MISS") {
+      const res = await API.get(`/near-miss/${notification.referenceId}`);
 
+      setSelectedNotification(res.data.data);
+      setShowNearMissPopup(true);
+      return;
+    }
 
-const submitHDResponse = async () => {
-  console.log("Selected Notification:", selectedNotification);
-  console.log("Deployment ID:", selectedNotification?.id);
-  console.log("Status:", hdStatus);
-  console.log("Remark:", hdRemark);
+    // NEAR_MISS_RESPONDED and any other types: just mark as read, no popup
+  };
 
-  if (hdStatus === "REJECTED" && !hdRemark.trim()) {
-    alert("Remark is mandatory.");
-    return;
-  }
+  const submitHDResponse = async () => {
+    if (hdStatus === "REJECTED" && !hdRemark.trim()) {
+      alert("Remark is mandatory.");
+      return;
+    }
 
-  try {
-    const res = await API.patch(
-      `/horizontal-deployment/${selectedNotification.id}/respond`,
-      {
-        status: hdStatus,
-        remark: hdRemark,
-      }
-    );
+    try {
+      const res = await API.patch(
+        `/horizontal-deployment/${selectedNotification.id}/respond`,
+        {
+          status: hdStatus,
+          remark: hdRemark,
+        }
+      );
 
-    console.log("API Response:", res.data);
+      console.log("API Response:", res.data);
 
-    alert("Response Submitted");
+      alert("Response Submitted");
 
-    setShowHDPopup(false);
-    setHdStatus("");
-    setHdRemark("");
+      setShowHDPopup(false);
+      setHdStatus("");
+      setHdRemark("");
+    } catch (err) {
+      console.log("Error:", err.response?.data);
+      alert(err.response?.data?.message || "Failed");
+    }
+  };
 
-  } catch (err) {
-    console.log("Error:", err.response?.data);
-    console.log(err);
-
-    alert(err.response?.data?.message || "Failed");
-  }
-};
-
-
-
-  const user = JSON.parse(
-    localStorage.getItem("user") || "{}"
-  );
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const initials = user?.name
     ? user.name
@@ -258,7 +207,6 @@ const submitHDResponse = async () => {
     : "SA";
 
   const handleLogout = () => {
-
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
@@ -267,329 +215,201 @@ const submitHDResponse = async () => {
 
   return (
     <div className="layout-shell">
-
       {/* ================================================= */}
       {/* TOP NAVBAR */}
       {/* ================================================= */}
 
       <header className="topbar">
-
         {/* LEFT SECTION */}
 
         <div className="topbar-left">
-
           {/* BRAND */}
 
           <div className="brand-wrap">
-  <div className="brand-logo">
-    <img src={logo} alt="SLR Metaliks Logo" className="logo-img" />
-  </div>
+            <div className="brand-logo">
+              <img src={logo} alt="SLR Metaliks Logo" className="logo-img" />
+            </div>
 
-  <div className="brand-meta">
-    <span className="brand-name">
-      SLR METALIKS
-    </span>
+            <div className="brand-meta">
+              <span className="brand-name">SLR METALIKS</span>
 
-    <small>
-      Enterprise Safety System
-    </small>
-  </div>
-</div>
+              <small>Enterprise Safety System</small>
+            </div>
+          </div>
 
           {/* NAVIGATION */}
 
           <nav className="top-navigation">
-
             {NAV_ITEMS.map((item) => (
-
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) =>
-                  `nav-link ${
-                    isActive ? "active" : ""
-                  }`
-                }
+                className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
               >
-
                 {item.icon}
-
-                <span>
-                  {item.label}
-                </span>
-
+                <span>{item.label}</span>
               </NavLink>
-
             ))}
-
           </nav>
-
         </div>
 
         {/* RIGHT SECTION */}
 
         <div className="topbar-right">
-
           {/* SEARCH */}
 
           <div className="search-box">
-
-            <Search
-              size={15}
-              className="search-icon"
-            />
+            <Search size={15} className="search-icon" />
 
             <input
               type="text"
               placeholder="Search safety records..."
               value={search}
-              onChange={(e) =>
-                setSearch(
-                  e.target.value
-                )
-              }
+              onChange={(e) => setSearch(e.target.value)}
             />
-
           </div>
 
           {/* LIVE STATUS */}
 
           <div className="live-chip">
-
             <Activity size={14} />
-
-            <span>
-              Live Monitoring
-            </span>
-
+            <span>Live Monitoring</span>
           </div>
 
           {/* ACTION BUTTONS */}
 
           <div style={{ position: "relative" }}>
-  <button
-    className="icon-btn"
-    onClick={() =>
-      setShowNotifications(!showNotifications)
-    }
-  >
-    <Bell size={17} />
+            <button
+              className="icon-btn"
+              onClick={() => setShowNotifications(!showNotifications)}
+            >
+              <Bell size={17} />
 
-    {notifications.some((n) => !n.isRead) && (
-      <span className="notif-dot" />
-    )}
-  </button>
+              {notifications.some((n) => !n.isRead) && (
+                <span className="notif-dot" />
+              )}
+            </button>
 
-  {showNotifications && (
-    <div className="notification-dropdown">
+            {showNotifications && (
+              <div className="notification-dropdown">
+                {notifications.length === 0 ? (
+                  <div style={{ padding: 15 }}>No notifications</div>
+                ) : (
+                  notifications.map((n) => (
+                    <div
+                      key={n.id}
+                      className={`notification-item ${n.isRead ? "" : "unread"}`}
+                      onClick={() => handleNotificationClick(n)}
+                    >
+                      <strong>{n.title}</strong>
 
-      {notifications.length === 0 ? (
-        <div style={{ padding: 15 }}>
-          No notifications
-        </div>
-      ) : (
-        notifications.map((n) => (
-          <div
-  key={n.id}
-  className={`notification-item ${n.isRead ? "" : "unread"}`}
-  onClick={() => handleNotificationClick(n)}
->
-            <strong>{n.title}</strong>
+                      <div>{n.message}</div>
 
-            <div>{n.message}</div>
+                      <small>{new Date(n.createdAt).toLocaleString()}</small>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+            
 
-            <small>
-              {new Date(
-                n.createdAt
-              ).toLocaleString()}
-            </small>
+            
           </div>
-        ))
-      )}
-
-    </div>
-  )}
-
-  {
-showHDPopup && (
-
-<div className="modal-overlay">
-
-<div className="modal-card">
-
-<h2>Horizontal Deployment</h2>
-
-<p>
-
-<strong>CAPA :</strong>
-
-{selectedNotification?.capa?.capaNumber}
-
-</p>
-
-<p>
-
-<strong>Caution :</strong>
-
-{selectedNotification?.caution}
-
-</p>
-
-<div
-style={{
-display:"flex",
-gap:15,
-marginTop:20
-}}
->
-
-<button
-
-className={
-hdStatus==="ACCEPTED"
-?"active-btn":""
-}
-
-onClick={()=>setHdStatus("ACCEPTED")}
-
->
-
-Accept
-
-</button>
-
-<button
-
-className={
-hdStatus==="REJECTED"
-?"reject-btn":""
-}
-
-onClick={()=>setHdStatus("REJECTED")}
-
->
-
-Reject
-
-</button>
-
-</div>
-
-{
-
-hdStatus==="REJECTED" && (
-
-<textarea
-
-placeholder="Enter Remark"
-
-value={hdRemark}
-
-onChange={(e)=>setHdRemark(e.target.value)}
-
-/>
-
-)
-
-}
-
-<div
-style={{
-marginTop:20,
-display:"flex",
-justifyContent:"flex-end",
-gap:10
-}}
->
-
-<button
-onClick={()=>{
-setShowHDPopup(false);
-}}
->
-
-Cancel
-
-</button>
-
-<button
-onClick={submitHDResponse}
->
-
-Submit
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-)
-}
-</div>
 
           <button className="icon-btn">
-
             <HelpCircle size={17} />
-
           </button>
 
           {/* USER */}
 
           <div className="user-box">
-
-            <div className="avatar">
-              {initials}
-            </div>
+            <div className="avatar">{initials}</div>
 
             <div className="user-meta">
+              <span>{user?.name || "Admin"}</span>
 
-              <span>
-                {user?.name ||
-                  "Admin"}
-              </span>
-
-              <small>
-                Enterprise User
-              </small>
-
+              <small>Enterprise User</small>
             </div>
-
           </div>
 
           {/* LOGOUT */}
 
-          <button
-            className="logout-btn"
-            onClick={handleLogout}
-          >
-
+          <button className="logout-btn" onClick={handleLogout}>
             <LogOut size={16} />
-
           </button>
-
         </div>
-
       </header>
-
-      {/* ================================================= */}
-      {/* PAGE HEADER */}
-      {/* ================================================= */}
-
-      
 
       {/* ================================================= */}
       {/* PAGE CONTENT */}
       {/* ================================================= */}
 
       <main className="page-content">
-
         <Outlet />
-
       </main>
 
+      {showHDPopup && (
+              <div className="modal-overlay">
+                <div className="modal-card">
+                  <h2>Horizontal Deployment</h2>
+
+                  <p>
+                    <strong>CAPA :</strong>{" "}
+                    {selectedNotification?.capa?.capaNumber}
+                  </p>
+
+                  <p>
+                    <strong>Caution :</strong> {selectedNotification?.caution}
+                  </p>
+
+                  <div style={{ display: "flex", gap: 10, marginTop:20 }}>
+                    <button
+                      className={hdStatus === "ACCEPTED" ? "active-btn" : ""}
+                      onClick={() => setHdStatus("ACCEPTED")}
+                    >
+                      Accept
+                    </button>
+
+                    <button
+                      className={hdStatus === "REJECTED" ? "reject-btn" : ""}
+                      onClick={() => setHdStatus("REJECTED")}
+                    >
+                      Reject
+                    </button>
+                  </div>
+
+                  {hdStatus === "REJECTED" && (
+                    <textarea
+                      placeholder="Enter Remark"
+                      value={hdRemark}
+                      onChange={(e) => setHdRemark(e.target.value)}
+                    />
+                  )}
+
+                  <div
+                    style={{
+                      marginTop: 20,
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      gap: 10,
+                    }}
+                  >
+                    <button onClick={() => setShowHDPopup(false)}>Cancel</button>
+
+                    <button onClick={submitHDResponse}>Submit</button>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {showNearMissPopup && (
+              <RespondModal
+                nearMiss={selectedNotification}
+                onClose={() => setShowNearMissPopup(false)}
+                onSubmitted={loadNotifications}
+              />
+            )}
+            
     </div>
   );
 }
