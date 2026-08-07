@@ -168,32 +168,32 @@ export default function Layout() {
   };
 
   const submitHDResponse = async () => {
-    if (hdStatus === "REJECTED" && !hdRemark.trim()) {
-      alert("Remark is mandatory.");
-      return;
-    }
+  if (hdStatus === "REJECTED" && !hdRemark.trim()) {
+    alert("Remark is mandatory.");
+    return;
+  }
 
-    try {
-      const res = await API.patch(
-        `/horizontal-deployment/${selectedNotification.id}/respond`,
-        {
-          status: hdStatus,
-          remark: hdRemark,
-        }
-      );
+  try {
+    const res = await API.patch(
+      `/horizontal-deployment/${selectedNotification.id}/respond`,
+      {
+        responseStatus: hdStatus, // was: status
+        responseRemark: hdRemark, // was: remark
+      }
+    );
 
-      console.log("API Response:", res.data);
+    console.log("API Response:", res.data);
 
-      alert("Response Submitted");
+    alert("Response Submitted");
 
-      setShowHDPopup(false);
-      setHdStatus("");
-      setHdRemark("");
-    } catch (err) {
-      console.log("Error:", err.response?.data);
-      alert(err.response?.data?.message || "Failed");
-    }
-  };
+    setShowHDPopup(false);
+    setHdStatus("");
+    setHdRemark("");
+  } catch (err) {
+    console.log("Error:", err.response?.data);
+    alert(err.response?.data?.message || "Failed");
+  }
+};
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
@@ -256,7 +256,7 @@ export default function Layout() {
         {/* RIGHT SECTION */}
 
         <div className="topbar-right">
-          {/* SEARCH */}
+          {/* SEARCH */}  
 
           <div className="search-box">
             <Search size={15} className="search-icon" />

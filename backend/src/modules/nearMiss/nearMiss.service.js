@@ -23,41 +23,78 @@ const resolveEmployeeName = async (user) => {
   return employee?.name || user.name || null;
 };
 
+const DESIGNATIONS = [
+  "MANAGING DIRECTOR",
+  "VICE PRESIDENT",
+  "ASSISTANT VICE PRESIDENT",
+  "GENERAL MANAGER",
+  "SENIOR DEPUTY GENERAL MANAGER",
+  "SENIOR GENERAL MANAGER",
+  "SENIOR ASSISTANT GENERAL MANAGER",
+  "ASSISTANT GENERAL MANAGER",
+  "SENIOR MANAGER",
+  "DEPUTY MANAGER",
+  "MANAGER",
+  "CHIEF OPERATING OFFICER",
+  "DEPUTY GENERAL MANAGER",
+  "CHIEF FINANCE OFFICER",
+  "ASSISTANT MANAGER",
+  "DEPUTY CFO",
+];
 
+const notifyDepartment = async (
+  departmentId,
+  { title, message, referenceId, referenceType }
+) => {
 
-const notifyDepartment = async (departmentId, { title, message, referenceId, referenceType }) => {
-  const members = await prisma.user.findMany({
-    where: { departmentId, isActive: true },
-    select: { employeeId: true, name: true },
+  // Get employees having required designation
+  const employees = await prisma.employee.findMany({
+    where: {
+      departmentId,
+      designation: {
+        in: DESIGNATIONS,
+      },
+    },
+    select: {
+      employeeId: true,
+      name: true,
+    },
   });
 
-  if (!members.length) return;
+  if (!employees.length) return;
 
-  const employeeIds = members.map((m) => m.employeeId).filter(Boolean);
+  const employeeMap = new Map(
+    employees.map((e) => [e.employeeId, e.name])
+  );
 
-  const employees = employeeIds.length
-    ? await prisma.employee.findMany({
-        where: { employeeId: { in: employeeIds } },
-        select: { employeeId: true, name: true },
-      })
-    : [];
+  // Find active users mapped to those employees
+  const users = await prisma.user.findMany({
+    where: {
+      employeeId: {
+        in: employees.map((e) => e.employeeId),
+      },
+      isActive: true,
+    },
+    select: {
+      id: true,
+      employeeId: true,
+      name: true,
+    },
+  });
 
-  const nameByEmployeeId = new Map(employees.map((e) => [e.employeeId, e.name]));
+  if (!users.length) return;
 
-  const data = members
-    .map((m) => ({
-      userName: (m.employeeId && nameByEmployeeId.get(m.employeeId)) || m.name,
+  await prisma.notification.createMany({
+    data: users.map((user) => ({
+      userId: user.id,
+      userName: employeeMap.get(user.employeeId) || user.name,
       title,
       message,
       type: referenceType,
       referenceId,
       referenceType,
-    }))
-    .filter((n) => n.userName);
-
-  if (data.length) {
-    await prisma.notification.createMany({ data });
-  }
+    })),
+  });
 };
 
 /* ============================= */
@@ -89,10 +126,44 @@ const createNearMiss = async (data, userId) => {
   });
 
   // Assign the auto-CAPA to a member of the affected department, fall back to the reporter
-  const deptMember = await prisma.user.findFirst({
-    where: { departmentId: data.departmentId, isActive: true },
-    orderBy: { createdAt: 'asc' },
-  });
+  const DESIGNATIONS = [
+  "MANAGING DIRECTOR",
+  "VICE PRESIDENT",
+  "ASSISTANT VICE PRESIDENT",
+  "GENERAL MANAGER",
+  "SENIOR DEPUTY GENERAL MANAGER",
+  "SENIOR GENERAL MANAGER",
+  "SENIOR ASSISTANT GENERAL MANAGER",
+  "ASSISTANT GENERAL MANAGER",
+  "SENIOR MANAGER",
+  "DEPUTY MANAGER",
+  "MANAGER",
+  "CHIEF OPERATING OFFICER",
+  "DEPUTY GENERAL MANAGER",
+  "CHIEF FINANCE OFFICER",
+  "DEPUTY CFO",
+];
+
+const employees = await prisma.employee.findMany({
+  where: {
+    departmentId: data.departmentId,
+    designation: {
+      in: DESIGNATIONS,
+    },
+  },
+  orderBy: {
+    designation: "asc",
+  },
+});
+
+const deptMember = await prisma.user.findFirst({
+  where: {
+    employeeId: {
+      in: employees.map((e) => e.employeeId),
+    },
+    isActive: true,
+  },
+});
 
   const capa = await prisma.cAPA.create({
     data: {
@@ -157,12 +228,27 @@ const getNearMissById = async (id) => {
 /* GET ALL NEAR MISSES */
 /* ============================= */
 
-const getAllNearMisses = async (query) => {
+const getAllNearMisses = async (query, user) => {
   const { page = 1, limit = 10, status, department, severity, search } = query;
 
   const skip = (page - 1) * limit;
 
   const where = {};
+
+  console.log("===== USER =====");
+console.log(user);
+
+const isAdmin = ["ADMIN", "SAFETY_ADMIN", "SAFETY_AUDITOR"].includes(user.role);
+
+if (!isAdmin) {
+  where.departmentId = user.departmentId;
+}
+
+console.log("===== WHERE FILTER =====");
+console.log(where);
+
+// Admins can see everything
+
 
   if (status) {
     where.status = status;
@@ -405,6 +491,86 @@ const getNearMissLog = async (nearMissId) => {
   return { nearMiss, timeline };
 };
 
+const reviewNearMiss = async (nearMissId, userId, payload) => {
+
+  const nearMiss = await prisma.nearMiss.findUnique({
+    where: { id: nearMissId },
+    include: {
+      capas: true,
+    },
+  });
+
+  if (!nearMiss)
+    throw new Error("Near Miss not found");
+
+  const capa = nearMiss.capas[0];
+
+  if (!capa)
+    throw new Error("CAPA not found");
+
+  if (payload.approved) {
+
+    await prisma.cAPA.update({
+      where: { id: capa.id },
+      data: {
+        status: "CLOSED",
+        verifiedById: userId,
+        verifiedAt: new Date(),
+        verificationNote: payload.adminRemark,
+      },
+    });
+
+    await prisma.nearMiss.update({
+      where: { id: nearMissId },
+      data: {
+        status: "CLOSED",
+      },
+    });
+
+    await prisma.cAPAHistory.create({
+      data: {
+        capaId: capa.id,
+        action: "APPROVED",
+        fromStatus: capa.status,
+        toStatus: "CLOSED",
+        comment: payload.adminRemark,
+        changedById: userId,
+      },
+    });
+
+  } else {
+
+    await prisma.cAPA.update({
+      where: { id: capa.id },
+      data: {
+        status: "IN_PROGRESS",
+        verificationNote: payload.adminRemark,
+      },
+    });
+
+    await prisma.nearMiss.update({
+      where: { id: nearMissId },
+      data: {
+        status: "RESPONDED",
+      },
+    });
+
+    await prisma.cAPAHistory.create({
+      data: {
+        capaId: capa.id,
+        action: "REJECTED",
+        fromStatus: capa.status,
+        toStatus: "IN_PROGRESS",
+        comment: payload.adminRemark,
+        changedById: userId,
+      },
+    });
+
+  }
+
+  return { success: true };
+};
+
 module.exports = {
   createNearMiss,
   getAllNearMisses,
@@ -412,4 +578,5 @@ module.exports = {
   getNearMissById,
   respondToNearMiss,
   getNearMissLog,
+  reviewNearMiss,
 };

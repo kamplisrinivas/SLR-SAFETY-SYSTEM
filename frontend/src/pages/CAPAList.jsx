@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import API from "../api/api";
 
 import {
@@ -77,6 +77,7 @@ const EMPTY_FORM = {
   actionDescription: "",
   assignedToId: "",
   dueDate: "",
+  source: "",
   sourceType: "AUDIT_INSPECTION",
 };
 
@@ -302,7 +303,7 @@ export default function CAPAList() {
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [updatingId, setUpdatingId] = useState(null);
 
-  const TABLE_COLUMN_COUNT = 9;
+  const TABLE_COLUMN_COUNT = 8;
 
   // =========================
   // FETCH CAPAs
@@ -814,7 +815,6 @@ export default function CAPAList() {
                   <th>Assigned To</th>
                   <th>Status</th>
                   <th>Horizontal Deployment</th>
-                  <th>Department Response</th>
                 </tr>
               </thead>
 
@@ -832,55 +832,112 @@ export default function CAPAList() {
                     const sta = STATUS_CONFIG[capa.status] || STATUS_CONFIG.OPEN;
 
                     return (
-                      <tr key={capa.id}>
-                        <td><span className="capa-num">{capa.capaNumber}</span></td>
+                      <Fragment key={capa.id}>
+                        <tr>
+                          <td><span className="capa-num">{capa.capaNumber}</span></td>
 
-                        <td>
-                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
-                            <>
-                              <strong>{capa.subPointNumber}</strong>
-                              <br />
-                              <small>
-                                {capa.parentCapa?.horizontalDeployments?.find(
-                                  (hd) => hd.id === capa.horizontalDeploymentId
-                                )?.department?.name || "-"}
-                              </small>
-                            </>
-                          ) : capa.sourceType === "AUDIT_INSPECTION" ? (
-                            <>
-                              <strong>{capa.auditInspection?.auditNumber || "-"}</strong>
-                              <br />
-                              <small>{capa.auditInspection?.source || "-"}</small>
-                            </>
-                          ) : capa.sourceType === "NEAR_MISS" ? (
-                            <>
-                              <strong>{capa.nearMiss?.reportType}</strong>
-                              <br />
-                              <small>{capa.nearMiss?.caseNumber}</small>
-                            </>
-                          ) : (
-                            "-"
-                          )}
-                        </td>
+                          <td>
+                            {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
+                              <>
+                                <strong>{capa.subPointNumber}</strong>
+                                <br />
+                                <small>
+                                  {capa.parentCapa?.horizontalDeployments?.find(
+                                    (hd) => hd.id === capa.horizontalDeploymentId
+                                  )?.department?.name || "-"}
+                                </small>
+                              </>
+                            ) : capa.sourceType === "AUDIT_INSPECTION" ? (
+                              <>
+                                <strong>{capa.auditInspection?.auditNumber || "-"}</strong>
+                                <br />
+                                <small>{capa.auditInspection?.source || "-"}</small>
+                              </>
+                            ) : capa.sourceType === "NEAR_MISS" ? (
+                              <>
+                                <strong>{capa.nearMiss?.reportType}</strong>
+                                <br />
+                                <small>{capa.nearMiss?.caseNumber}</small>
+                              </>
+                            ) : (
+                              "-"
+                            )}
+                          </td>
 
-                        <td>
-                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
-                            ? (
-                                capa.parentCapa?.sourceType === "NEAR_MISS"
-                                  ? capa.parentCapa?.nearMiss?.hazardDetails
-                                  : capa.parentCapa?.auditInspection?.observation
-                              )
-                            : capa.sourceType === "AUDIT_INSPECTION"
-                            ? capa.auditInspection?.observation
-                            : capa.nearMiss?.hazardDetails}
-                        </td>
+                          <td>
+                            {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
+                              ? (
+                                  capa.parentCapa?.sourceType === "NEAR_MISS"
+                                    ? capa.parentCapa?.nearMiss?.hazardDetails
+                                    : capa.parentCapa?.auditInspection?.observation
+                                )
+                              : capa.sourceType === "AUDIT_INSPECTION"
+                              ? capa.auditInspection?.observation
+                              : capa.nearMiss?.hazardDetails}
+                          </td>
 
-                        <td>
-                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
-                            capa.parentCapa?.sourceType === "NEAR_MISS" ? (
-                              capa.parentCapa?.nearMiss?.incidentPhotos?.length ? (
+                          <td>
+                            {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
+                              capa.parentCapa?.sourceType === "NEAR_MISS" ? (
+                                capa.parentCapa?.nearMiss?.incidentPhotos?.length ? (
+                                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                    {capa.parentCapa.nearMiss.incidentPhotos.map((photo, index) => (
+                                      <img
+                                        key={index}
+                                        src={`http://192.168.11.38:5000/${photo}`}
+                                        alt="Incident"
+                                        onClick={() =>
+                                          window.open(
+                                            `http://192.168.11.38:5000/${photo}`,
+                                            "_blank"
+                                          )
+                                        }
+                                        style={{
+                                          width: 45,
+                                          height: 45,
+                                          objectFit: "cover",
+                                          borderRadius: 6,
+                                          cursor: "pointer",
+                                          border: "1px solid #ddd",
+                                        }}
+                                      />
+                                    ))}
+                                  </div>
+                                ) : (
+                                  "-"
+                                )
+                              ) : capa.parentCapa?.auditInspection?.photos?.length ? (
                                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                                  {capa.parentCapa.nearMiss.incidentPhotos.map((photo, index) => (
+                                  {capa.parentCapa.auditInspection.photos.map((photo, index) => {
+                                    const url = photo.url.startsWith("http")
+                                      ? photo.url
+                                      : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+
+                                    return (
+                                      <img
+                                        key={index}
+                                        src={url}
+                                        alt="Audit"
+                                        onClick={() => window.open(url, "_blank")}
+                                        style={{
+                                          width: 45,
+                                          height: 45,
+                                          objectFit: "cover",
+                                          borderRadius: 6,
+                                          cursor: "pointer",
+                                          border: "1px solid #ddd",
+                                        }}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              ) : (
+                                "-"
+                              )
+                            ) : capa.sourceType === "NEAR_MISS" ? (
+                              capa.nearMiss?.incidentPhotos?.length ? (
+                                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                  {capa.nearMiss.incidentPhotos.map((photo, index) => (
                                     <img
                                       key={index}
                                       src={`http://192.168.11.38:5000/${photo}`}
@@ -905,252 +962,182 @@ export default function CAPAList() {
                               ) : (
                                 "-"
                               )
-                            ) : capa.parentCapa?.auditInspection?.photos?.length ? (
-                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                                {capa.parentCapa.auditInspection.photos.map((photo, index) => {
-                                  const url = photo.url.startsWith("http")
-                                    ? photo.url
-                                    : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+                            ) : capa.sourceType === "AUDIT_INSPECTION" ? (
+                              capa.auditInspection?.photos?.length ? (
+                                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                  {capa.auditInspection.photos.map((photo, index) => {
+                                    const url = photo.url.startsWith("http")
+                                      ? photo.url
+                                      : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
 
-                                  return (
-                                    <img
-                                      key={index}
-                                      src={url}
-                                      alt="Audit"
-                                      onClick={() => window.open(url, "_blank")}
-                                      style={{
-                                        width: 45,
-                                        height: 45,
-                                        objectFit: "cover",
-                                        borderRadius: 6,
-                                        cursor: "pointer",
-                                        border: "1px solid #ddd",
-                                      }}
-                                    />
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              "-"
-                            )
-                          ) : capa.sourceType === "NEAR_MISS" ? (
-                            capa.nearMiss?.incidentPhotos?.length ? (
-                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                                {capa.nearMiss.incidentPhotos.map((photo, index) => (
-                                  <img
-                                    key={index}
-                                    src={`http://192.168.11.38:5000/${photo}`}
-                                    alt="Incident"
-                                    onClick={() =>
-                                      window.open(
-                                        `http://192.168.11.38:5000/${photo}`,
-                                        "_blank"
-                                      )
-                                    }
-                                    style={{
-                                      width: 45,
-                                      height: 45,
-                                      objectFit: "cover",
-                                      borderRadius: 6,
-                                      cursor: "pointer",
-                                      border: "1px solid #ddd",
-                                    }}
-                                  />
-                                ))}
-                              </div>
-                            ) : (
-                              "-"
-                            )
-                          ) : capa.sourceType === "AUDIT_INSPECTION" ? (
-                            capa.auditInspection?.photos?.length ? (
-                              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                                {capa.auditInspection.photos.map((photo, index) => {
-                                  const url = photo.url.startsWith("http")
-                                    ? photo.url
-                                    : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
-
-                                  return (
-                                    <img
-                                      key={index}
-                                      src={url}
-                                      alt="Audit"
-                                      onClick={() => window.open(url, "_blank")}
-                                      style={{
-                                        width: 45,
-                                        height: 45,
-                                        objectFit: "cover",
-                                        borderRadius: 6,
-                                        cursor: "pointer",
-                                        border: "1px solid #ddd",
-                                      }}
-                                    />
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              "-"
-                            )
-                          ) : (
-                            "-"
-                          )}
-                        </td>
-
-                        <td>
-                          {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
-                            ? (
-                                capa.parentCapa?.sourceType === "NEAR_MISS"
-                                  ? capa.parentCapa?.nearMiss?.preventionAction
-                                  : capa.parentCapa?.auditInspection?.correctiveAction
+                                    return (
+                                      <img
+                                        key={index}
+                                        src={url}
+                                        alt="Audit"
+                                        onClick={() => window.open(url, "_blank")}
+                                        style={{
+                                          width: 45,
+                                          height: 45,
+                                          objectFit: "cover",
+                                          borderRadius: 6,
+                                          cursor: "pointer",
+                                          border: "1px solid #ddd",
+                                        }}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              ) : (
+                                "-"
                               )
-                            : capa.sourceType === "AUDIT_INSPECTION"
-                            ? capa.auditInspection?.correctiveAction
-                            : capa.actionDescription}
-                        </td>
+                            ) : (
+                              "-"
+                            )}
+                          </td>
 
-                        <td>
-                          {capa.sourceType === "AUDIT_INSPECTION" ? (
-                            capa.auditInspection?.responsiblePerson ? (
+                          <td>
+                            {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
+                              ? (
+                                  capa.parentCapa?.sourceType === "NEAR_MISS"
+                                    ? capa.parentCapa?.nearMiss?.preventionAction
+                                    : capa.parentCapa?.auditInspection?.correctiveAction
+                                )
+                              : capa.sourceType === "AUDIT_INSPECTION"
+                              ? capa.auditInspection?.correctiveAction
+                              : capa.actionDescription}
+                          </td>
+
+                          <td>
+                            {capa.sourceType === "AUDIT_INSPECTION" ? (
+                              capa.auditInspection?.responsiblePerson ? (
+                                <div className="capa-user-chip">
+                                  <div className="capa-user-avatar">
+                                    {capa.auditInspection.responsiblePerson.charAt(0).toUpperCase()}
+                                  </div>
+                                  <span>{capa.auditInspection.responsiblePerson}</span>
+                                </div>
+                              ) : "-"
+                            ) : capa.assignedTo ? (
                               <div className="capa-user-chip">
                                 <div className="capa-user-avatar">
-                                  {capa.auditInspection.responsiblePerson.charAt(0).toUpperCase()}
+                                  {capa.assignedTo.name?.charAt(0).toUpperCase()}
                                 </div>
-                                <span>{capa.auditInspection.responsiblePerson}</span>
+                                <span>{capa.assignedTo.name}</span>
                               </div>
-                            ) : "-"
-                          ) : capa.assignedTo ? (
-                            <div className="capa-user-chip">
-                              <div className="capa-user-avatar">
-                                {capa.assignedTo.name?.charAt(0).toUpperCase()}
-                              </div>
-                              <span>{capa.assignedTo.name}</span>
+                            ) : "-"}
+                          </td>
+
+                          <td>
+                            <span className="capa-badge" style={{ background: sta.bg, color: sta.color }}>
+                              {sta.icon}
+                              {sta.label}
+                            </span>
+                          </td>
+
+                          {/* HORIZONTAL DEPLOYMENT — who it's assigned to + Assign button */}
+                          <td>
+                            <div className="hd-assigned-list">
+                              {capa.horizontalDeployments?.length > 0 &&
+                                capa.horizontalDeployments.map((hd) => (
+                                  <div key={hd.id} className="hd-card">
+                                    <strong>{hd.division?.name || "-"}</strong>
+                                    <div>{hd.department?.name || "-"}</div>
+                                    <small>{hd.section?.name || "-"}</small>
+                                    {hd.caution && (
+                                      <div style={{ marginTop: 4, fontSize: 11, color: "#9CA3AF" }}>
+                                        ⚠ {hd.caution}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+
+                              {loggedInUser.role === "ADMIN" &&
+                                capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
+                                  <button
+                                    className="capa-action-btn blue"
+                                    style={{ marginTop: capa.horizontalDeployments?.length > 0 ? 8 : 0 }}
+                                    onClick={() => {
+                                      setSelectedCAPA(capa);
+                                      setShowHDModal(true);
+                                    }}
+                                  >
+                                    {capa.horizontalDeployments?.length > 0 ? "+ Assign More" : "Assign"}
+                                  </button>
+                                )}
+
+                              {!capa.horizontalDeployments?.length &&
+                                (loggedInUser.role !== "ADMIN" ||
+                                  capa.sourceType === "HORIZONTAL_DEPLOYMENT") &&
+                                "-"}
                             </div>
-                          ) : "-"}
-                        </td>
-
-                        <td>
-                          <span className="capa-badge" style={{ background: sta.bg, color: sta.color }}>
-                            {sta.icon}
-                            {sta.label}
-                          </span>
-                        </td>
-
-                        {/* HORIZONTAL DEPLOYMENT — who it's assigned to + Assign button */}
-                        <td>
-                          <div className="hd-assigned-list">
-                            {capa.horizontalDeployments?.length > 0 &&
-                              capa.horizontalDeployments.map((hd) => (
-                                <div key={hd.id} className="hd-card">
-                                  <strong>{hd.division?.name || "-"}</strong>
-                                  <div>{hd.department?.name || "-"}</div>
-                                  <small>{hd.section?.name || "-"}</small>
-                                  {hd.caution && (
-                                    <div style={{ marginTop: 4, fontSize: 11, color: "#9CA3AF" }}>
-                                      ⚠ {hd.caution}
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
-
-                            {loggedInUser.role === "ADMIN" &&
-                            capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
-                              <button
-                                className="capa-action-btn blue"
-                                style={{ marginTop: capa.horizontalDeployments?.length > 0 ? 8 : 0 }}
-                                onClick={() => {
-                                  setSelectedCAPA(capa);
-                                  setShowHDModal(true);
-                                }}
-                              >
-                                {capa.horizontalDeployments?.length > 0 ? "+ Assign More" : "Assign"}
-                              </button>
-                            )}
-
-                          {!capa.horizontalDeployments?.length &&
-                            (loggedInUser.role !== "ADMIN" ||
-                              capa.sourceType === "HORIZONTAL_DEPLOYMENT") &&
-                            "-"}
-                          </div>
-                        </td>
+                          </td>
+                        </tr>
 
                         {/* DEPARTMENT RESPONSE — action taken, remark, approval + Respond/Approve buttons */}
-                        <td>
-                          {capa.horizontalDeployments?.length > 0 ? (
-                            <div className="dept-action-list">
-                              {capa.horizontalDeployments.map((hd) => {
-                                const respSta =
-                                  HD_RESPONSE_CONFIG[hd.responseStatus] || HD_RESPONSE_CONFIG.PENDING;
-                                const apprSta =
-                                  HD_APPROVAL_CONFIG[hd.approvalStatus] || HD_APPROVAL_CONFIG.PENDING;
+                        {capa.horizontalDeployments?.length > 0 && (
+                          <tr>
+                            <td colSpan={TABLE_COLUMN_COUNT}>
+                              <div className="hd-response-panel">
+                                <h4>Horizontal Deployment Responses</h4>
 
-                                return (
-                                  <div key={hd.id} className="dept-card">
-                                    <div><b>{hd.department?.name || "-"}</b></div>
+                                {capa.horizontalDeployments.map((hd) => {
+                                  const respSta =
+                                    HD_RESPONSE_CONFIG[hd.responseStatus] ||
+                                    HD_RESPONSE_CONFIG.PENDING;
 
-                                    <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "4px 0" }}>
-                                      <span
-                                        className="capa-badge"
-                                        style={{ background: respSta.bg, color: respSta.color, fontSize: 10 }}
-                                      >
-                                        {respSta.label}
-                                      </span>
+                                  const apprSta =
+                                    HD_APPROVAL_CONFIG[hd.approvalStatus] ||
+                                    HD_APPROVAL_CONFIG.PENDING;
 
-                                      {hd.respondedById && (
-                                        <span
-                                          className="capa-badge"
-                                          style={{ background: apprSta.bg, color: apprSta.color, fontSize: 10 }}
-                                        >
-                                          {apprSta.label}
-                                        </span>
-                                      )}
-                                    </div>
+                                  return (
+                                    <div
+                                      key={hd.id}
+                                      className="hd-response-card"
+                                      style={{
+                                        border:
+                                          hd.approvalStatus === "APPROVED"
+                                            ? "3px solid #16a34a"
+                                            : hd.approvalStatus === "REJECTED"
+                                            ? "3px solid #dc2626"
+                                            : "1px solid #d1d5db",
+                                        background:
+                                          hd.approvalStatus === "APPROVED"
+                                            ? "#f0fdf4"
+                                            : hd.approvalStatus === "REJECTED"
+                                            ? "#fef2f2"
+                                            : "#fff",
+                                        boxShadow:
+                                          hd.approvalStatus === "APPROVED"
+                                            ? "0 0 12px rgba(22,163,74,.25)"
+                                            : "none",
+                                        transition: "0.3s",
+                                      }}
+                                    >
+                                      <h5>{hd.department?.name}</h5>
 
-                                    {hd.actionTaken && (
-                                      <>
-                                        <div style={{ fontSize: 10, color: "#6B7280" }}>Action</div>
-                                        <div style={{ fontSize: 12 }}>{hd.actionTaken}</div>
-                                      </>
-                                    )}
+                                      <p><b>Section:</b> {hd.section?.name}</p>
+                                      <p><b>Status:</b> {respSta.label}</p>
+                                      <p><b>Approval:</b> {apprSta.label}</p>
+                                      <p><b>Action Taken:</b> {hd.actionTaken || "-"}</p>
+                                      <p><b>Remark:</b> {hd.responseRemark || "-"}</p>
+                                      <p><b>Admin Remark:</b> {hd.adminRemark || "-"}</p>
 
-                                    {hd.responseRemark && (
-                                      <>
-                                        <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>Remark</div>
-                                        <div style={{ fontSize: 12, fontStyle: "italic" }}>"{hd.responseRemark}"</div>
-                                      </>
-                                    )}
-
-                                    {hd.completionDate && (
-                                      <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>
-                                        Completed: {new Date(hd.completionDate).toLocaleDateString()}
-                                      </div>
-                                    )}
-
-                                    {hd.completionPhotos?.length > 0 && (
-                                      <div style={{ fontSize: 11, marginTop: 2 }}>
-                                        📷 {hd.completionPhotos.length}
-                                      </div>
-                                    )}
-
-                                    {hd.adminRemark && (
-                                      <>
-                                        <div style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}>Admin Remark</div>
-                                        <div style={{ fontSize: 12, fontStyle: "italic" }}>"{hd.adminRemark}"</div>
-                                      </>
-                                    )}
-
-                                    {hd.respondedBy?.name && (
-                                      <div style={{ marginTop: 4, fontSize: 10, color: "#9CA3AF" }}>
-                                        by {hd.respondedBy.name}
-                                        {hd.respondedAt && ` · ${new Date(hd.respondedAt).toLocaleDateString()}`}
-                                      </div>
-                                    )}
-
-                                    <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
                                       {canRespond(hd) && (
                                         <button
                                           className="capa-action-btn amber"
                                           onClick={() => openRespondModal(hd)}
+                                          disabled={hd.approvalStatus !== "PENDING"}
+                                          style={{
+                                            opacity: hd.approvalStatus !== "PENDING" ? 0.5 : 1,
+                                            cursor: hd.approvalStatus !== "PENDING" ? "not-allowed" : "pointer",
+                                          }}
                                         >
-                                          {hd.respondedById ? "Update Response" : "Respond"}
+                                          {hd.approvalStatus === "PENDING"
+                                            ? "Respond"
+                                            : hd.approvalStatus === "APPROVED"
+                                            ? "Approved"
+                                            : "Rejected"}
                                         </button>
                                       )}
 
@@ -1163,15 +1150,13 @@ export default function CAPAList() {
                                         </button>
                                       )}
                                     </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            "-"
-                          )}
-                        </td>
-                      </tr>
+                                  );
+                                })}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
                     );
                   })
                 )}

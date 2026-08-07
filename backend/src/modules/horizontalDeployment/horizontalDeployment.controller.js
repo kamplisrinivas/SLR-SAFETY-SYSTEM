@@ -11,9 +11,7 @@ const {
 // ========================================
 const assignHorizontalDeployment = async (req, res) => {
   try {
-    // Validation
-    const { error } =
-      assignHorizontalDeploymentSchema.validate(req.body);
+    const { error } = assignHorizontalDeploymentSchema.validate(req.body);
 
     if (error) {
       return res.status(400).json({
@@ -22,7 +20,6 @@ const assignHorizontalDeployment = async (req, res) => {
       });
     }
 
-    // Only ADMIN can assign
     if (req.user.role !== "ADMIN") {
       return res.status(403).json({
         success: false,
@@ -59,9 +56,7 @@ const getDeploymentsByCAPA = async (req, res) => {
     const { capaId } = req.params;
 
     const deployments =
-      await horizontalDeploymentService.getDeploymentsByCAPA(
-        capaId
-      );
+      await horizontalDeploymentService.getDeploymentsByCAPA(capaId);
 
     return res.status(200).json({
       success: true,
@@ -84,7 +79,6 @@ const deleteDeployment = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Only ADMIN can delete
     if (req.user.role !== "ADMIN") {
       return res.status(403).json({
         success: false,
@@ -108,45 +102,43 @@ const deleteDeployment = async (req, res) => {
   }
 };
 
+// ========================================
+// Respond to Deployment (Department side)
+// ========================================
+const respondDeployment = async (req, res) => {
+  try {
+    // NEW: was previously skipped entirely
+    const { error } = respondDeploymentSchema.validate(req.body);
 
-const respondDeployment = async(req,res)=>{
-
-   try{
-
-      const deployment =
-      await horizontalDeploymentService.respondDeployment(
-
-          req.params.id,
-          req.body,
-          req.user
-
-      );
-
-      res.json({
-
-         success:true,
-
-         data:deployment
-
+    if (error) {
+      return res.status(400).json({
+        success: false,
+        message: error.details[0].message,
       });
+    }
 
-   }catch(err){
+    const deployment = await horizontalDeploymentService.respondDeployment(
+      req.params.id,
+      req.body,
+      req.user
+    );
 
-      res.status(500).json({
+    return res.json({
+      success: true,
+      data: deployment,
+    });
+  } catch (err) {
+    console.error(err);
 
-          success:false,
-
-          message:err.message
-
-      });
-
-   }
-
-}
-
+    return res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
 
 // ========================================
-// Admin Approval (NEW)
+// Admin Approval
 // ========================================
 const approveDeployment = async (req, res) => {
   try {
@@ -166,12 +158,11 @@ const approveDeployment = async (req, res) => {
       });
     }
 
-    const deployment =
-      await horizontalDeploymentService.approveDeployment(
-        req.params.id,
-        req.body,
-        req.user
-      );
+    const deployment = await horizontalDeploymentService.approveDeployment(
+      req.params.id,
+      req.body,
+      req.user
+    );
 
     return res.json({
       success: true,
@@ -190,16 +181,41 @@ const approveDeployment = async (req, res) => {
 
 const getDeploymentById = async (req, res) => {
   try {
-    const deployment =
-      await horizontalDeploymentService.getDeploymentById(
-        req.params.id
-      );
+    const deployment = await horizontalDeploymentService.getDeploymentById(
+      req.params.id
+    );
 
     return res.json({
       success: true,
       data: deployment,
     });
   } catch (err) {
+    return res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
+const assignEmployee = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { employeeId } = req.body;
+
+    const result = await horizontalDeploymentService.assignEmployee(
+      id,
+      employeeId,
+      req.user.id
+    );
+
+    return res.json({
+      success: true,
+      message: "Employee assigned successfully",
+      data: result,
+    });
+  } catch (err) {
+    console.error(err);
+
     return res.status(500).json({
       success: false,
       message: err.message,
@@ -214,4 +230,5 @@ module.exports = {
   deleteDeployment,
   respondDeployment,
   getDeploymentById,
+  assignEmployee,
 };

@@ -94,8 +94,40 @@ const getAllEmployees = async (req, res) => {
   }
 };
 
+const getDepartmentEmployees = async (req, res) => {
+
+    const employees =
+        await prisma.user.findMany({
+
+            where: {
+
+                departmentId: req.user.departmentId,
+
+                role: "EMPLOYEE",
+
+            },
+
+            orderBy: {
+
+                name: "asc",
+
+            },
+
+        });
+
+    res.json({
+
+        success: true,
+
+        data: employees,
+
+    });
+
+};
+
 module.exports = {
     getEmployees,
     getAllEmployees,
-    createEmployee
+    createEmployee,
+    getDepartmentEmployees,
 };

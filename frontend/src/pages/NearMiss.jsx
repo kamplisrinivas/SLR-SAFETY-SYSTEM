@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Nmf from "./Nmf";
 import "./NearMiss.css";
+import RespondModal from "./RespondModal";
 
 /* ============================= */
 /* CONSTANTS */
@@ -37,15 +38,34 @@ const REPORT_TYPE_LABEL = {
   UNSAFE_CONDITION: "Unsafe Condition",
 };
 
+const today = new Date();
+
+const firstDayOfMonth = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  1
+);
+
+const formatDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+
+
 const EMPTY_FILTERS = {
   reportType: "",
   severity: "",
   status: "",
   departmentId: "",
-  dateFrom: "",
-  dateTo: "",
+  dateFrom: formatDate(firstDayOfMonth),
+  dateTo: formatDate(today),
   search: "",
 };
+
 
 /* ============================= */
 /* HELPERS */
@@ -164,6 +184,11 @@ export default function NearMiss() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [departments, setDepartments] = useState([]);
+
+  const [showRespondModal, setShowRespondModal] = useState(false);
+  const [selectedNearMiss, setSelectedNearMiss] = useState(null);
+
+  const loggedInUser = JSON.parse(localStorage.getItem("user"));
 
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [page, setPage] = useState(1);
@@ -330,6 +355,38 @@ export default function NearMiss() {
   };
 
   const handleFormCancel = () => setShowForm(false);
+
+  const approveNearMiss = async (id) => {
+  try {
+    await API.patch(`/near-miss/${id}/review`, {
+      approved: true,
+      adminRemark: "Approved",
+    });
+
+    loadRecords();
+    loadStats();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+const rejectNearMiss = async (id) => {
+  const remark = prompt("Enter rejection reason");
+
+  if (!remark) return;
+
+  try {
+    await API.patch(`/near-miss/${id}/review`, {
+      approved: false,
+      adminRemark: remark,
+    });
+
+    loadRecords();
+    loadStats();
+  } catch (err) {
+    console.error(err);
+  }
+};
 
   /* ============================= */
 
@@ -542,6 +599,7 @@ export default function NearMiss() {
               <th>Corrective Photo</th>
 
               <th>Status</th>
+              <th>Action</th>
             </tr>
             </thead>
             <tbody>
@@ -625,10 +683,75 @@ export default function NearMiss() {
                     </td>
 
                     <td>
-                      <span className={`status-pill ${STATUS_STYLE[r.status] || "status-review"}`}>
-                        {r.status || "PENDING"}
-                      </span>
-                    </td>
+  <span
+    className={`status-pill ${
+      STATUS_STYLE[r.status] || "status-review"
+    }`}
+  >
+    {r.status || "PENDING"}
+  </span>
+
+  {r.capas?.[0]?.verificationNote && (
+    <div
+      style={{
+        marginTop: "6px",
+        fontSize: "12px",
+        color: "#dc2626",
+        fontWeight: 500,
+      }}
+    >
+      <strong>Admin Review:</strong><br />
+      {r.capas[0].verificationNote}
+    </div>
+  )}
+</td>
+
+                    <td>
+  {/* ADMIN / SAFETY ADMIN */}
+  {(loggedInUser?.role === "ADMIN" ||
+    loggedInUser?.role === "SAFETY_ADMIN") &&
+    r.status === "UNDER_REVIEW" && (
+      <>
+        <button
+          className="approve-btn"
+          onClick={() => approveNearMiss(r.id)}
+        >
+          Approve
+        </button>
+
+        <button
+          className="reject-btn"
+          onClick={() => rejectNearMiss(r.id)}
+        >
+          Reject
+        </button>
+      </>
+    )}
+
+  {/* EMPLOYEE / REPORTER / MANAGEMENT */}
+  {["EMPLOYEE", "REPORTER", "MANAGEMENT"].includes(loggedInUser?.role) &&
+    r.status !== "CLOSED" &&
+    r.status !== "UNDER_REVIEW" && (
+      <button
+        className="nm-btn-primary"
+        onClick={() => {
+          setSelectedNearMiss(r);
+          setShowRespondModal(true);
+        }}
+      >
+        Respond
+      </button>
+    )}
+
+  {/* CLOSED */}
+  {r.status === "CLOSED" && (
+    <span style={{ color: "green", fontWeight: 600 }}>
+      Closed
+    </span>
+  )}
+</td>
+
+
                   </tr>
                 ))}
             </tbody>
@@ -664,6 +787,22 @@ export default function NearMiss() {
 
       {/* ADD NEAR MISS MODAL */}
       {showForm && <Nmf onSuccess={handleFormSuccess} onCancel={handleFormCancel} />}
+
+      {showRespondModal && (
+  <RespondModal
+    nearMiss={selectedNearMiss}
+    onClose={() => {
+      setShowRespondModal(false);
+      setSelectedNearMiss(null);
+    }}
+    onSuccess={() => {
+      setShowRespondModal(false);
+      setSelectedNearMiss(null);
+      loadRecords();
+      loadStats();
+    }}
+  />
+)}
     </div>
   );
 }

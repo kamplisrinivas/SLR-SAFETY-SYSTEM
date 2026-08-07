@@ -66,6 +66,8 @@ export default function Training() {
   const [employeeStats, setEmployeeStats] = useState([]);
   const [loadingStats, setLoadingStats] = useState(false);
 
+  
+
   // ADDED: current page for the attendance table (15 employees per page)
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -438,91 +440,181 @@ export default function Training() {
 
       {/* PROGRAM FORM */}
       {showProgramForm && (
-        <form className="program-form" onSubmit={createProgram}>
-          <h3>Create Training Program</h3>
+  <div
+    className="training-modal-overlay"
+    onClick={() => setShowProgramForm(false)}
+  >
+    <div
+      className="training-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="training-modal-header">
+        <h3>Create Training Program</h3>
 
-          <div className="program-grid">
-            <select
-              value={programForm.trainingMasterId}
-              onChange={(e) =>
-                setProgramForm({
-                  ...programForm,
-                  trainingMasterId: e.target.value,
-                })
-              }
-              required
-            >
-              <option value="">Select Training Type</option>
-              {trainingMasters.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.trainingTitle}
-                </option>
-              ))}
-            </select>
+        <button
+          type="button"
+          className="training-close-btn"
+          onClick={() => setShowProgramForm(false)}
+        >
+          ✕
+        </button>
+      </div>
 
-            <select
-              multiple
-              value={programForm.departmentIds}
-              onChange={(e) => {
-                const values = Array.from(e.target.selectedOptions, (opt) => opt.value);
-                setProgramForm({ ...programForm, departmentIds: values });
-              }}
-            >
-              {departments.map((dept) => (
-                <option key={dept.id} value={dept.id}>
-                  {dept.name}
-                </option>
-              ))}
-            </select>
+      <form className="program-form" onSubmit={createProgram}>
+        <div className="program-grid">
+          <select
+            value={programForm.trainingMasterId}
+            onChange={(e) =>
+              setProgramForm({
+                ...programForm,
+                trainingMasterId: e.target.value,
+              })
+            }
+            required
+          >
+            <option value="">Select Training Type</option>
+            {trainingMasters.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.trainingTitle}
+              </option>
+            ))}
+          </select>
 
-            <input
-              type="date"
-              value={programForm.trainingDate}
-              onChange={(e) =>
-                setProgramForm({ ...programForm, trainingDate: e.target.value })
-              }
-              required
-            />
+          <select
+            multiple
+            value={programForm.departmentIds}
+            onChange={(e) => {
+              const values = Array.from(
+                e.target.selectedOptions,
+                (opt) => opt.value
+              );
+              setProgramForm({
+                ...programForm,
+                departmentIds: values,
+              });
+            }}
+          >
+            {departments.map((dept) => (
+              <option key={dept.id} value={dept.id}>
+                {dept.name}
+              </option>
+            ))}
+          </select>
 
-            <input
-              type="text"
-              placeholder="Venue"
-              value={programForm.venue}
-              onChange={(e) =>
-                setProgramForm({ ...programForm, venue: e.target.value })
-              }
-            />
+          <input
+            type="date"
+            value={programForm.trainingDate}
+            onChange={(e) =>
+              setProgramForm({
+                ...programForm,
+                trainingDate: e.target.value,
+              })
+            }
+            required
+          />
 
-            <select
-              value={programForm.trainerName}
-              onChange={(e) =>
-                setProgramForm({ ...programForm, trainerName: e.target.value })
-              }
-            >
-              <option value="">Select Trainer</option>
-              {employees.map((emp) => (
-                <option key={emp.id} value={emp.name}>
-                  {emp.name} ({emp.employeeId})
-                </option>
-              ))}
-            </select>
+          <input
+            type="text"
+            placeholder="Venue"
+            value={programForm.venue}
+            onChange={(e) =>
+              setProgramForm({
+                ...programForm,
+                venue: e.target.value,
+              })
+            }
+          />
 
-            <input
-              type="text"
-              placeholder="Remarks (e.g. annual refresher)"
-              value={programForm.remarks}
-              onChange={(e) =>
-                setProgramForm({ ...programForm, remarks: e.target.value })
-              }
-            />
-          </div>
+          <select
+            value={programForm.trainerName}
+            onChange={(e) =>
+              setProgramForm({
+                ...programForm,
+                trainerName: e.target.value,
+              })
+            }
+          >
+            <option value="">Select Trainer</option>
+            {employees.map((emp) => (
+              <option key={emp.id} value={emp.name}>
+                {emp.name} ({emp.employeeId})
+              </option>
+            ))}
+          </select>
+
+          <input
+            type="text"
+            placeholder="Remarks"
+            value={programForm.remarks}
+            onChange={(e) =>
+              setProgramForm({
+                ...programForm,
+                remarks: e.target.value,
+              })
+            }
+          />
+        </div>
+
+        <div className="training-modal-footer">
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => setShowProgramForm(false)}
+          >
+            Cancel
+          </button>
 
           <button className="primary-btn" type="submit">
             <Save size={15} />
             Save Program
           </button>
-        </form>
-      )}
+        </div>
+      </form>
+    </div>
+  </div>
+)}
+
+{/* TOOLBAR */}
+      <div className="training-toolbar">
+        <div className="toolbar-left">
+          <select
+            value={selectedProgram}
+            onChange={(e) => setSelectedProgram(e.target.value)}
+          >
+            <option value="">Select Training Program</option>
+            {programs.map((program) => (
+              <option key={program.id} value={program.id}>
+                {program.title} - {program.department}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="toolbar-search">
+          <Search size={15} />
+          <input
+            type="text"
+            placeholder="Filter by name, ID, or department..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <div className="toolbar-right" style={{ width: 320 }}>
+          <Select
+            placeholder="Search Employee..."
+            isSearchable
+            isClearable
+            value={selectedEmployee}
+            options={employees.map((emp) => ({
+              value: emp.id,
+              label: `${emp.name} (${emp.employeeId})`,
+            }))}
+            onChange={(selected) => setSelectedEmployee(selected)}
+          />
+        </div>
+      </div>
+
 {/* CHARTS: department completion pie chart + training trend bar chart */}
       <div className="charts-grid">
         <div className="training-table-card chart-card">
@@ -577,46 +669,7 @@ export default function Training() {
           )}
         </div>
       </div>
-      {/* TOOLBAR */}
-      <div className="training-toolbar">
-        <div className="toolbar-left">
-          <select
-            value={selectedProgram}
-            onChange={(e) => setSelectedProgram(e.target.value)}
-          >
-            <option value="">Select Training Program</option>
-            {programs.map((program) => (
-              <option key={program.id} value={program.id}>
-                {program.title} - {program.department}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="toolbar-search">
-          <Search size={15} />
-          <input
-            type="text"
-            placeholder="Filter by name, ID, or department..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-
-        <div className="toolbar-right" style={{ width: 320 }}>
-          <Select
-            placeholder="Search Employee..."
-            isSearchable
-            isClearable
-            value={selectedEmployee}
-            options={employees.map((emp) => ({
-              value: emp.id,
-              label: `${emp.name} (${emp.employeeId})`,
-            }))}
-            onChange={(selected) => setSelectedEmployee(selected)}
-          />
-        </div>
-      </div>
+      
 
       {/* TABLE */}
       <div className="training-table-card">

@@ -50,6 +50,12 @@ router.patch(
   nearMissController.respondToNearMiss
 );
 
+router.patch(
+  "/:id/review",
+  authenticate,
+  authorize("ADMIN", "SAFETY_ADMIN"),
+  nearMissController.reviewNearMiss
+);
 // FULL AUDIT LOG / TIMELINE
 router.get('/:id/log', authenticate, nearMissController.getNearMissLog);
 

@@ -1,45 +1,19 @@
-// const express = require("express");
-// const router = express.Router();
-
-// const { getEmployees } = require("./employee.controller");
-
-// router.get("/", getEmployees);
-// // routes/employee.routes.js
-
-// router.get("/", async (req, res) => {
-//   try {
-//     const employees = await prisma.employee.findMany({
-//       include: {
-//         department: true, // important for UI
-//       },
-//       orderBy: { name: "asc" },
-//     });
-
-//     res.json({ data: employees });
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Failed to fetch employees" });
-//   }
-// });
-
-// module.exports = router;
-
 const express = require("express");
 const router = express.Router();
 const controller = require("./employee.controller");
-const { authenticate } = require("../auth/auth.middleware");
+const { authenticate, authorize } = require("../auth/auth.middleware"); // authorize was missing
 
-
-const {
-  getEmployees,
-  createEmployee
-} = require("./employee.controller");
-
-router.get("/", authenticate, controller.getAllEmployees);
 // GET all employees
-// router.get("/", getEmployees);
+router.get("/", authenticate, controller.getAllEmployees);
 
 // CREATE employee
-router.post("/", createEmployee);
+router.post("/", controller.createEmployee);
+
+router.get(
+  "/department",
+  authenticate,
+  authorize("HOD", "ADMIN", "MANAGEMENT"),
+  controller.getDepartmentEmployees // was: employeeController.getDepartmentEmployees (undefined var)
+);
 
 module.exports = router;

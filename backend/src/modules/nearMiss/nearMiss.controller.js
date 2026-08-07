@@ -46,7 +46,14 @@ const createNearMiss = async (req, res) => {
 
 const getAllNearMisses = async (req, res) => {
   try {
-    const data = await nearMissService.getAllNearMisses(req.query);
+
+    console.log("===== LOGGED IN USER =====");
+    console.log(req.user);
+    
+    const data = await nearMissService.getAllNearMisses(
+  req.query,
+  req.user
+);
 
     res.status(200).json({
       success: true,
@@ -155,6 +162,29 @@ const getNearMissLog = async (req, res) => {
   }
 };
 
+const reviewNearMiss = async (req, res) => {
+  try {
+    const result = await nearMissService.reviewNearMiss(
+      req.params.id,
+      req.user.id,
+      req.body
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Review completed successfully",
+      data: result,
+    });
+  } catch (err) {
+    console.error("REVIEW ERROR:", err);
+
+    return res.status(err.status || 500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
 module.exports = {
   createNearMiss,
   getAllNearMisses,
@@ -162,4 +192,5 @@ module.exports = {
   getNearMissById,
   respondToNearMiss,
   getNearMissLog,
+  reviewNearMiss,
 };

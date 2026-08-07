@@ -19,7 +19,6 @@ router.post(
   controller.assignHorizontalDeployment
 );
 
-
 router.get(
   "/deployment/:id",
   authenticate,
@@ -39,22 +38,23 @@ router.patch(
   controller.approveDeployment
 );
 
+router.patch(
+  "/:id/assign-employee",
+  authenticate,
+  authorize("HOD", "MANAGEMENT"),
+  controller.assignEmployee // was: horizontalDeploymentController.assignEmployee (undefined var)
+);
 
 router.patch(
-
-"/:id/respond",
-
-authenticate,
-
-authorize(
-"EMPLOYEE",
-"ADMIN",
-"SAFETY_ADMIN",
-"MANAGEMENT"
-),
-
-controller.respondDeployment
-
+  "/:id/respond",
+  authenticate,
+  authorize(
+    "EMPLOYEE",
+    "ADMIN",
+    "SAFETY_ADMIN",
+    "MANAGEMENT"
+  ),
+  controller.respondDeployment
 );
 
 // ======================================
@@ -83,9 +83,5 @@ router.delete(
   authorize("ADMIN"),
   controller.deleteDeployment
 );
-
-
-
-
 
 module.exports = router;

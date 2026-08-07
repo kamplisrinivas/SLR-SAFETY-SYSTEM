@@ -60,26 +60,32 @@ const loginUser = async (employeeId, password) => {
     }
 
     const token = jwt.sign(
-        {
-            id: user.id,
-            employeeId: user.employeeId,
-            role: user.role
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '1d' }
-    );
+    {
+        id: user.id,
+        employeeId: user.employeeId,
+        role: user.role,
+        departmentId: user.departmentId,
+        divisionId: user.divisionId,
+        sectionId: user.sectionId,
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" }
+);
 
     const { password: pwd, ...safeUser } = user;
 
     return {
         token,
         user: {
-            id: safeUser.id,
-            employeeId: safeUser.employeeId,
-            name: safeUser.name,
-            role: safeUser.role,
-            mustChangePassword: safeUser.mustChangePassword
-        }
+    id: safeUser.id,
+    employeeId: safeUser.employeeId,
+    name: safeUser.name,
+    role: safeUser.role,
+    departmentId: safeUser.departmentId,
+    divisionId: safeUser.divisionId,
+    sectionId: safeUser.sectionId,
+    mustChangePassword: safeUser.mustChangePassword,
+}
     };
 };
 

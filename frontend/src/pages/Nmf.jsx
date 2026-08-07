@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import API from "../api/api";
 import { CheckCircle2, X } from "lucide-react";
 import "./NearMiss.css";
@@ -66,6 +66,9 @@ export default function NearMissForm({ onSuccess, onCancel }) {
   const [sections, setSections] = useState([]);
   const [divisions, setDivisions] = useState([]);
   const [errors, setErrors] = useState({});
+
+  const incidentPhotoRef = useRef(null);
+const closurePhotoRef = useRef(null);
 
   /* ============================= */
   /* LOAD LOOKUP DATA */
@@ -135,6 +138,27 @@ export default function NearMissForm({ onSuccess, onCancel }) {
       setForm({ ...form, [name]: value });
     }
   };
+
+  const removeFile = (field, index) => {
+  setForm((prev) => {
+    const updated = prev[field].filter((_, i) => i !== index);
+
+    return {
+      ...prev,
+      [field]: updated,
+    };
+  });
+
+  if (field === "incidentPhotos" && incidentPhotoRef.current) {
+    incidentPhotoRef.current.value = "";
+  }
+
+  if (field === "closurePhotos" && closurePhotoRef.current) {
+    closurePhotoRef.current.value = "";
+  }
+};
+
+
 
   const validateStep = () => {
     let err = {};
@@ -233,6 +257,8 @@ export default function NearMissForm({ onSuccess, onCancel }) {
     }
   };
 
+  const today = new Date().toISOString().split("T")[0];
+
   /* ============================= */
 
   return (
@@ -318,7 +344,13 @@ export default function NearMissForm({ onSuccess, onCancel }) {
                   <div className="nm-grid-3">
                     <div className="nm-field nm-date-field">
                       <label>Date</label>
-                      <input type="date" name="eventDate" value={form.eventDate} onChange={handleChange} />
+                      <input
+  type="date"
+  name="eventDate"
+  value={form.eventDate}
+  onChange={handleChange}
+  min={today}
+/>
                     </div>
 
                     <div className="nm-field nm-date-field">
@@ -456,23 +488,65 @@ export default function NearMissForm({ onSuccess, onCancel }) {
                     <div className="nm-field">
                       <label>Incident Photos</label>
                       <input
-                        type="file"
-                        name="incidentPhotos"
-                        multiple
-                        accept="image/*"
-                        onChange={handleChange}
-                      />
+  ref={incidentPhotoRef}
+  type="file"
+  name="incidentPhotos"
+  multiple
+  accept="image/*"
+  onChange={handleChange}
+/>
+
+
+{form.incidentPhotos.length > 0 && (
+  <div className="nm-file-list">
+    {form.incidentPhotos.map((file, index) => (
+      <div key={index} className="nm-file-item">
+        <span>{file.name}</span>
+
+        <button
+          type="button"
+          className="nm-file-remove"
+          onClick={() => removeFile("incidentPhotos", index)}
+        >
+          Remove
+        </button>
+      </div>
+    ))}
+  </div>
+)}
+
                     </div>
 
                     <div className="nm-field">
                       <label>Corrective Photo</label>
                       <input
-                        type="file"
-                        name="closurePhotos"
-                        multiple
-                        accept="image/*"
-                        onChange={handleChange}
-                      />
+  ref={closurePhotoRef}
+  type="file"
+  name="closurePhotos"
+  multiple
+  accept="image/*"
+  onChange={handleChange}
+/>
+
+
+{form.closurePhotos.length > 0 && (
+  <div className="nm-file-list">
+    {form.closurePhotos.map((file, index) => (
+      <div key={index} className="nm-file-item">
+        <span>{file.name}</span>
+
+        <button
+          type="button"
+          className="nm-file-remove"
+          onClick={() => removeFile("closurePhotos", index)}
+        >
+          Remove
+        </button>
+      </div>
+    ))}
+  </div>
+)}
+
                     </div>
 
                     <div className="nm-field">

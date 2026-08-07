@@ -2,6 +2,9 @@
    SLR METALIKS EHS ENTERPRISE DESIGN SYSTEM
    Safety + Environment + Glass Glow UI
 ========================================================= */
+body {
+    background: red !important;
+}
 
 :root{
 
@@ -1510,4 +1513,337 @@ body::before{
     flex-direction:column;
     align-items:stretch;
   }
+}
+
+.nm-file-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nm-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.nm-file-item span {
+  font-size: 13px;
+  color: #333;
+  word-break: break-all;
+}
+
+.nm-file-remove {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.nm-file-remove:hover {
+  background: #b02a37;
+}
+
+
+/* =========================================
+   PREMIUM FILTER BAR
+========================================= */
+
+.nm-filter-card{
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 24px;
+
+  padding: 22px 26px;
+
+  box-shadow:
+      0 12px 35px rgba(15,23,42,.08);
+
+  margin-bottom:20px;
+}
+
+.nm-filter-card::before{
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-80px;
+
+  width:180px;
+  height:180px;
+  border-radius:50%;
+
+  background:
+      radial-gradient(
+        rgba(14,165,233,.12),
+        transparent 70%
+      );
+}
+
+.nm-filter-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  font-size:18px;
+  font-weight:700;
+
+  color:#0f172a;
+
+  margin-bottom:18px;
+}
+
+.nm-filter-title svg{
+  color:var(--primary);
+}
+
+/* =========================================
+   FILTER GRID
+========================================= */
+
+.nm-filter-bar{
+  display:grid;
+  grid-template-columns:
+      repeat(auto-fit,minmax(180px,1fr));
+
+  gap:18px;
+  align-items:end;
+}
+
+.nm-filter-bar .nm-field{
+  margin:0;
+}
+
+.nm-filter-bar label{
+  font-size:12px;
+  font-weight:700;
+  color:#64748b;
+  margin-bottom:6px;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.nm-search-field{
+  grid-column:span 2;
+}
+
+.nm-search-input{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  height:48px;
+
+  padding:0 16px;
+
+  border-radius:14px;
+
+  background:linear-gradient(#fff,#f8fafc);
+
+  border:1px solid #dbe3ef;
+
+  transition:.25s;
+}
+
+.nm-search-input:hover{
+  border-color:#94a3b8;
+}
+
+.nm-search-input:focus-within{
+  border-color:var(--primary);
+
+  box-shadow:
+      0 0 0 4px rgba(0,167,111,.12);
+}
+
+.nm-search-input svg{
+  color:#64748b;
+}
+
+.nm-search-input input{
+  border:none;
+  background:transparent;
+  outline:none;
+  width:100%;
+  font-size:14px;
+}
+
+/* =========================================
+   SELECTS
+========================================= */
+
+.nm-filter-bar select,
+.nm-filter-bar input{
+  height:48px;
+
+  border-radius:14px;
+
+  border:1px solid #dbe3ef;
+
+  background:linear-gradient(#fff,#f8fafc);
+
+  padding:0 14px;
+
+  transition:.25s;
+}
+
+.nm-filter-bar select:hover,
+.nm-filter-bar input:hover{
+  border-color:#94a3b8;
+}
+
+.nm-filter-bar select:focus,
+.nm-filter-bar input:focus{
+  outline:none;
+
+  border-color:var(--primary);
+
+  box-shadow:
+      0 0 0 4px rgba(0,167,111,.12);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.nm-filter-actions{
+  display:flex;
+  gap:12px;
+  align-items:end;
+}
+
+.nm-filter-btn{
+  height:48px;
+  padding:0 22px;
+
+  border:none;
+
+  border-radius:14px;
+
+  color:#fff;
+  font-weight:700;
+
+  cursor:pointer;
+
+  background:
+      linear-gradient(
+          135deg,
+          #00c97d,
+          #0ea5e9
+      );
+
+  box-shadow:
+      0 10px 20px rgba(14,165,233,.22);
+
+  transition:.25s;
+}
+
+.nm-filter-btn:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+      0 18px 30px rgba(14,165,233,.28);
+}
+
+.nm-reset-btn{
+  height:48px;
+  padding:0 20px;
+
+  border-radius:14px;
+
+  border:1px solid #dbe3ef;
+
+  background:#fff;
+
+  font-weight:600;
+
+  color:#475569;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.nm-reset-btn:hover{
+  background:#f1f5f9;
+  border-color:#94a3b8;
+}
+
+/* =========================================
+   FILTER CHIPS
+========================================= */
+
+.nm-filter-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  padding:7px 14px;
+
+  border-radius:999px;
+
+  background:#ecfdf5;
+
+  color:#047857;
+
+  font-size:12px;
+  font-weight:700;
+}
+
+.nm-filter-chip button{
+  border:none;
+  background:none;
+  cursor:pointer;
+  color:inherit;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:900px){
+
+  .nm-search-field{
+      grid-column:span 1;
+  }
+
+  .nm-filter-actions{
+      grid-column:span 2;
+      justify-content:flex-end;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .nm-filter-bar{
+      grid-template-columns:1fr;
+  }
+
+  .nm-filter-actions{
+      grid-column:span 1;
+      flex-direction:column;
+      width:100%;
+  }
+
+  .nm-filter-btn,
+  .nm-reset-btn{
+      width:100%;
+  }
+
 }
