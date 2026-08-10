@@ -2,7 +2,6 @@ const prisma = require("../../config/db");
 
 exports.getNotifications = async (req, res) => {
   try {
-
     const employee = await prisma.employee.findUnique({
       where: {
         employeeId: req.user.employeeId,
@@ -16,40 +15,38 @@ exports.getNotifications = async (req, res) => {
       });
     }
 
-    const notifications =
-      await prisma.notification.findMany({
-        where: {
-          userName: employee.name,
-        },
-        orderBy: {
-          createdAt: "desc",
-        },
-      });
+    const notifications = await prisma.notification.findMany({
+      where: {
+        userName: employee.name,
+        isRead: false, // IMPORTANT
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
 
     res.json({
       success: true,
       data: notifications,
     });
-
   } catch (err) {
-
     console.error(err);
 
     res.status(500).json({
       success: false,
       message: err.message,
     });
-
   }
 };
-
 
 exports.markNotificationAsRead = async (req, res) => {
   try {
     const { id } = req.params;
 
     const notification = await prisma.notification.update({
-      where: { id },
+      where: {
+        id,
+      },
       data: {
         isRead: true,
       },

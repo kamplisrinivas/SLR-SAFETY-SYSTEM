@@ -12,7 +12,7 @@ const { authenticate } = require('../auth/auth.middleware');
 router.post(
   '/',
   authenticate,
-  authorize('REPORTER', 'SAFETY_ADMIN', 'SAFETY_AUDITOR', 'ADMIN'),
+  authorize('REPORTER', 'SAFETY_ADMIN', 'SAFETY_AUDITOR',"EMPLOYEE", 'ADMIN'),
   upload.fields([
     { name: 'incidentPhotos', maxCount: 20 },
     { name: 'closurePhotos', maxCount: 20 },

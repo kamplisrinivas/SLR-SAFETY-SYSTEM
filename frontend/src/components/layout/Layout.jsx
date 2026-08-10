@@ -59,11 +59,11 @@ const NAV_ITEMS = [
     label: "Audit & Inspection",
     icon: <SearchCheck size={16} />,
   },
-  {
-    to: "/reports",
-    label: "Reports",
-    icon: <FileText size={16} />,
-  },
+  // {
+  //   to: "/reports",
+  //   label: "Reports",
+  //   icon: <FileText size={16} />,
+  // },
 ];
 
 /* =========================================================
@@ -292,22 +292,26 @@ export default function Layout() {
 
             {showNotifications && (
               <div className="notification-dropdown">
-                {notifications.length === 0 ? (
+                {notifications.filter((n) => !n.isRead).length === 0 ? (
                   <div style={{ padding: 15 }}>No notifications</div>
                 ) : (
-                  notifications.map((n) => (
-                    <div
-                      key={n.id}
-                      className={`notification-item ${n.isRead ? "" : "unread"}`}
-                      onClick={() => handleNotificationClick(n)}
-                    >
-                      <strong>{n.title}</strong>
+                  notifications
+                    .filter((n) => !n.isRead)
+                    .map((n) => (
+                      <div
+                        key={n.id}
+                        className="notification-item unread"
+                        onClick={() => handleNotificationClick(n)}
+                      >
+                        <strong>{n.title}</strong>
 
-                      <div>{n.message}</div>
+                        <div>{n.message}</div>
 
-                      <small>{new Date(n.createdAt).toLocaleString()}</small>
-                    </div>
-                  ))
+                        <small>
+                          {new Date(n.createdAt).toLocaleString()}
+                        </small>
+                      </div>
+                    ))
                 )}
               </div>
             )}

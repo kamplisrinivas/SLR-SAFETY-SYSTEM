@@ -303,6 +303,8 @@ export default function CAPAList() {
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [updatingId, setUpdatingId] = useState(null);
 
+  const [expandedCAPAId, setExpandedCAPAId] = useState(null);
+
   const TABLE_COLUMN_COUNT = 8;
 
   // =========================
@@ -834,7 +836,19 @@ export default function CAPAList() {
                     return (
                       <Fragment key={capa.id}>
                         <tr>
-                          <td><span className="capa-num">{capa.capaNumber}</span></td>
+                          <td>
+  <button
+    type="button"
+    className="capa-num capa-num-btn"
+    onClick={() =>
+      setExpandedCAPAId(
+        expandedCAPAId === capa.id ? null : capa.id
+      )
+    }
+  >
+    {capa.capaNumber}
+  </button>
+</td>
 
                           <td>
                             {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
@@ -1037,125 +1051,231 @@ export default function CAPAList() {
 
                           {/* HORIZONTAL DEPLOYMENT — who it's assigned to + Assign button */}
                           <td>
-                            <div className="hd-assigned-list">
-                              {capa.horizontalDeployments?.length > 0 &&
-                                capa.horizontalDeployments.map((hd) => (
-                                  <div key={hd.id} className="hd-card">
-                                    <strong>{hd.division?.name || "-"}</strong>
-                                    <div>{hd.department?.name || "-"}</div>
-                                    <small>{hd.section?.name || "-"}</small>
-                                    {hd.caution && (
-                                      <div style={{ marginTop: 4, fontSize: 11, color: "#9CA3AF" }}>
-                                        ⚠ {hd.caution}
-                                      </div>
-                                    )}
-                                  </div>
-                                ))}
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 8,
+      flexWrap: "wrap",
+    }}
+  >
+    {/* VIEW EXISTING DEPLOYMENTS */}
+    {capa.horizontalDeployments?.length > 0 && (
+      <button
+        type="button"
+        className="capa-action-btn blue"
+        onClick={() =>
+          setExpandedCAPAId(
+            expandedCAPAId === capa.id ? null : capa.id
+          )
+        }
+      >
+        {expandedCAPAId === capa.id
+          ? "Hide Deployment"
+          : "View Deployment"}
+      </button>
+    )}
 
-                              {loggedInUser.role === "ADMIN" &&
-                                capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
-                                  <button
-                                    className="capa-action-btn blue"
-                                    style={{ marginTop: capa.horizontalDeployments?.length > 0 ? 8 : 0 }}
-                                    onClick={() => {
-                                      setSelectedCAPA(capa);
-                                      setShowHDModal(true);
-                                    }}
-                                  >
-                                    {capa.horizontalDeployments?.length > 0 ? "+ Assign More" : "Assign"}
-                                  </button>
-                                )}
+    {/* ASSIGN NEW HORIZONTAL DEPLOYMENT */}
+    {loggedInUser.role === "ADMIN" &&
+      capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
+        <button
+          type="button"
+          className="capa-action-btn green"
+          onClick={() => {
+            setSelectedCAPA(capa);
 
-                              {!capa.horizontalDeployments?.length &&
-                                (loggedInUser.role !== "ADMIN" ||
-                                  capa.sourceType === "HORIZONTAL_DEPLOYMENT") &&
-                                "-"}
-                            </div>
-                          </td>
+            setHdForm({
+              divisionId: "",
+              departmentIds: [],
+              sectionIds: [],
+              caution: "",
+            });
+
+            setSections([]);
+            setShowHDModal(true);
+          }}
+        >
+          <Plus size={14} />
+          Assign Deployment
+        </button>
+      )}
+  </div>
+</td>
                         </tr>
 
                         {/* DEPARTMENT RESPONSE — action taken, remark, approval + Respond/Approve buttons */}
-                        {capa.horizontalDeployments?.length > 0 && (
-                          <tr>
-                            <td colSpan={TABLE_COLUMN_COUNT}>
-                              <div className="hd-response-panel">
-                                <h4>Horizontal Deployment Responses</h4>
+                        {expandedCAPAId === capa.id &&
+  capa.horizontalDeployments?.length > 0 && (
+    <tr className="hd-expanded-row">
+      <td colSpan={TABLE_COLUMN_COUNT}>
+        <div className="hd-expanded-container">
 
-                                {capa.horizontalDeployments.map((hd) => {
-                                  const respSta =
-                                    HD_RESPONSE_CONFIG[hd.responseStatus] ||
-                                    HD_RESPONSE_CONFIG.PENDING;
+          <div className="hd-expanded-header">
+            <div>
+              <h4>Horizontal Deployment</h4>
+              <p>
+                CAPA {capa.capaNumber}
+              </p>
+            </div>
 
-                                  const apprSta =
-                                    HD_APPROVAL_CONFIG[hd.approvalStatus] ||
-                                    HD_APPROVAL_CONFIG.PENDING;
+            <button
+              type="button"
+              className="hd-close-btn"
+              onClick={() => setExpandedCAPAId(null)}
+            >
+              <X size={16} />
+            </button>
+          </div>
 
-                                  return (
-                                    <div
-                                      key={hd.id}
-                                      className="hd-response-card"
-                                      style={{
-                                        border:
-                                          hd.approvalStatus === "APPROVED"
-                                            ? "3px solid #16a34a"
-                                            : hd.approvalStatus === "REJECTED"
-                                            ? "3px solid #dc2626"
-                                            : "1px solid #d1d5db",
-                                        background:
-                                          hd.approvalStatus === "APPROVED"
-                                            ? "#f0fdf4"
-                                            : hd.approvalStatus === "REJECTED"
-                                            ? "#fef2f2"
-                                            : "#fff",
-                                        boxShadow:
-                                          hd.approvalStatus === "APPROVED"
-                                            ? "0 0 12px rgba(22,163,74,.25)"
-                                            : "none",
-                                        transition: "0.3s",
-                                      }}
-                                    >
-                                      <h5>{hd.department?.name}</h5>
+          {/* ASSIGNED DEPLOYMENTS */}
+          <div className="hd-assigned-list">
+            {capa.horizontalDeployments.map((hd) => (
+              <div key={hd.id} className="hd-card">
+                <strong>
+                  {hd.division?.name || "-"}
+                </strong>
 
-                                      <p><b>Section:</b> {hd.section?.name}</p>
-                                      <p><b>Status:</b> {respSta.label}</p>
-                                      <p><b>Approval:</b> {apprSta.label}</p>
-                                      <p><b>Action Taken:</b> {hd.actionTaken || "-"}</p>
-                                      <p><b>Remark:</b> {hd.responseRemark || "-"}</p>
-                                      <p><b>Admin Remark:</b> {hd.adminRemark || "-"}</p>
+                <div>
+                  {hd.department?.name || "-"}
+                </div>
 
-                                      {canRespond(hd) && (
-                                        <button
-                                          className="capa-action-btn amber"
-                                          onClick={() => openRespondModal(hd)}
-                                          disabled={hd.approvalStatus !== "PENDING"}
-                                          style={{
-                                            opacity: hd.approvalStatus !== "PENDING" ? 0.5 : 1,
-                                            cursor: hd.approvalStatus !== "PENDING" ? "not-allowed" : "pointer",
-                                          }}
-                                        >
-                                          {hd.approvalStatus === "PENDING"
-                                            ? "Respond"
-                                            : hd.approvalStatus === "APPROVED"
-                                            ? "Approved"
-                                            : "Rejected"}
-                                        </button>
-                                      )}
+                <small>
+                  {hd.section?.name || "-"}
+                </small>
 
-                                      {canApprove(hd) && (
-                                        <button
-                                          className="capa-action-btn green"
-                                          onClick={() => openApproveModal(hd)}
-                                        >
-                                          Review
-                                        </button>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            </td>
-                          </tr>
-                        )}
+                {hd.caution && (
+                  <div
+                    style={{
+                      marginTop: 4,
+                      fontSize: 11,
+                      color: "#9CA3AF",
+                    }}
+                  >
+                    ⚠ {hd.caution}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* ADMIN ASSIGN MORE */}
+          {loggedInUser.role === "ADMIN" &&
+            capa.sourceType !== "HORIZONTAL_DEPLOYMENT" && (
+              <button
+                className="capa-action-btn blue"
+                style={{ marginTop: 12 }}
+                onClick={() => {
+                  setSelectedCAPA(capa);
+                  setShowHDModal(true);
+                }}
+              >
+                + Assign More
+              </button>
+            )}
+
+          {/* RESPONSE SECTION */}
+          <div className="hd-response-panel">
+            <h4>Horizontal Deployment Responses</h4>
+
+            {capa.horizontalDeployments.map((hd) => {
+              const respSta =
+                HD_RESPONSE_CONFIG[hd.responseStatus] ||
+                HD_RESPONSE_CONFIG.PENDING;
+
+              const apprSta =
+                HD_APPROVAL_CONFIG[hd.approvalStatus] ||
+                HD_APPROVAL_CONFIG.PENDING;
+
+              return (
+                <div
+                  key={hd.id}
+                  className="hd-response-card"
+                  style={{
+                    border:
+                      hd.approvalStatus === "APPROVED"
+                        ? "3px solid #16a34a"
+                        : hd.approvalStatus === "REJECTED"
+                        ? "3px solid #dc2626"
+                        : "1px solid #d1d5db",
+
+                    background:
+                      hd.approvalStatus === "APPROVED"
+                        ? "#f0fdf4"
+                        : hd.approvalStatus === "REJECTED"
+                        ? "#fef2f2"
+                        : "#fff",
+
+                    boxShadow:
+                      hd.approvalStatus === "APPROVED"
+                        ? "0 0 12px rgba(22,163,74,.25)"
+                        : "none",
+                  }}
+                >
+                  <h5>
+                    {hd.department?.name || "-"}
+                  </h5>
+
+                  <p>
+                    <b>Section:</b>{" "}
+                    {hd.section?.name || "-"}
+                  </p>
+
+                  <p>
+                    <b>Status:</b>{" "}
+                    {respSta.label}
+                  </p>
+
+                  <p>
+                    <b>Approval:</b>{" "}
+                    {apprSta.label}
+                  </p>
+
+                  <p>
+                    <b>Action Taken:</b>{" "}
+                    {hd.actionTaken || "-"}
+                  </p>
+
+                  <p>
+                    <b>Remark:</b>{" "}
+                    {hd.responseRemark || "-"}
+                  </p>
+
+                  <p>
+                    <b>Admin Remark:</b>{" "}
+                    {hd.adminRemark || "-"}
+                  </p>
+
+                  {canRespond(hd) && (
+                    <button
+                      className="capa-action-btn amber"
+                      onClick={() => openRespondModal(hd)}
+                      disabled={hd.approvalStatus !== "PENDING"}
+                    >
+                      {hd.approvalStatus === "PENDING"
+                        ? "Respond"
+                        : hd.approvalStatus === "APPROVED"
+                        ? "Approved"
+                        : "Rejected"}
+                    </button>
+                  )}
+
+                  {canApprove(hd) && (
+                    <button
+                      className="capa-action-btn green"
+                      onClick={() => openApproveModal(hd)}
+                    >
+                      Review
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </td>
+    </tr>
+  )}
                       </Fragment>
                     );
                   })

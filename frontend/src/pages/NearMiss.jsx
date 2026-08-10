@@ -40,6 +40,9 @@ const REPORT_TYPE_LABEL = {
 
 const today = new Date();
 
+const tomorrow = new Date(today);
+tomorrow.setDate(today.getDate() + 1);
+
 const firstDayOfMonth = new Date(
   today.getFullYear(),
   today.getMonth(),
@@ -54,15 +57,13 @@ const formatDate = (date) => {
   return `${year}-${month}-${day}`;
 };
 
-
-
 const EMPTY_FILTERS = {
   reportType: "",
   severity: "",
   status: "",
   departmentId: "",
   dateFrom: formatDate(firstDayOfMonth),
-  dateTo: formatDate(today),
+  dateTo: formatDate(tomorrow),
   search: "",
 };
 

@@ -45,6 +45,24 @@ const CAUSE_OPTIONS = [
   "Other",
 ];
 
+const REPORT_TYPE_INFO = {
+  NEAR_MISS: {
+    title: "Near Miss",
+    description:
+      "An unplanned event that could have caused injury, damage, or loss, but did not result in an actual incident."
+  },
+  UNSAFE_ACT: {
+    title: "Unsafe Act",
+    description:
+      "An unsafe action or behavior by a person that could potentially cause injury, damage, or an incident."
+  },
+  UNSAFE_CONDITION: {
+    title: "Unsafe Condition",
+    description:
+      "A hazardous physical or environmental condition that could potentially cause injury, damage, or an incident."
+  }
+};
+
 const STEPS = ["Classification", "Location", "Details"];
 
 /* =============================
@@ -300,71 +318,140 @@ const closurePhotoRef = useRef(null);
             </div>
 
             <form className="nm-card" onSubmit={submit}>
-              {/* STEP 1 */}
-              {step === 0 && (
-                <>
-                  <div className="nm-section-label">
-                    <span className="nm-section-icon">📋</span>
-                    Classification
-                  </div>
+             
+{/* STEP 1 */}
+{step === 0 && (
+  <>
+    <div className="nm-section-label">
+      <span className="nm-section-icon">📋</span>
+      Classification
+    </div>
 
-                  <div className="nm-grid-3">
-                    <div className="nm-field">
-                      <label>Report Type</label>
-                      <select name="reportType" value={form.reportType} onChange={handleChange}>
-                        <option value="">Select</option>
-                        <option value="NEAR_MISS">Near Miss</option>
-                        <option value="UNSAFE_ACT">Unsafe Act</option>
-                        <option value="UNSAFE_CONDITION">Unsafe Condition</option>
-                      </select>
-                      {errors.reportType && <small className="nm-error">{errors.reportType}</small>}
-                    </div>
+    <div className="nm-grid-3">
 
-                    <div className="nm-field">
-                      <label>Category</label>
-                      <select name="category" value={form.category} onChange={handleChange}>
-                        <option value="">Select</option>
-                        <option value="WORKPLACE">Workplace</option>
-                        <option value="PROCESS_NEAR">Process</option>
-                      </select>
-                      {errors.category && <small className="nm-error">{errors.category}</small>}
-                    </div>
+      {/* REPORT TYPE */}
+      <div className="nm-field report-type-field">
+        <label>Report Type</label>
 
-                    <div className="nm-field">
-                      <label>Severity</label>
-                      <select name="severity" value={form.severity} onChange={handleChange}>
-                        <option value="">Select</option>
-                        <option value="LOW">Low</option>
-                        <option value="HIGH">High</option>
-                      </select>
-                      {errors.severity && <small className="nm-error">{errors.severity}</small>}
-                    </div>
-                  </div>
+        <select
+          name="reportType"
+          value={form.reportType}
+          onChange={handleChange}
+        >
+          <option value="">Select</option>
+          <option value="NEAR_MISS">Near Miss</option>
+          <option value="UNSAFE_ACT">Unsafe Act</option>
+          <option value="UNSAFE_CONDITION">
+            Unsafe Condition
+          </option>
+        </select>
 
-                  <div className="nm-grid-3">
-                    <div className="nm-field nm-date-field">
-                      <label>Date</label>
-                      <input
-  type="date"
-  name="eventDate"
-  value={form.eventDate}
-  onChange={handleChange}
-  min={today}
-/>
-                    </div>
+        {errors.reportType && (
+          <small className="nm-error">
+            {errors.reportType}
+          </small>
+        )}
 
-                    <div className="nm-field nm-date-field">
-                      <label>Time</label>
-                      <input
-                        type="time"
-                        name="eventTime"
-                        value={form.eventTime || ""}
-                        onChange={handleChange}
-                      />
-                    </div>
-                  </div>
-                </>
-              )}
+        {/* MEANING */}
+        {form.reportType &&
+          REPORT_TYPE_INFO[form.reportType] && (
+            <div className="nm-report-info">
+              <div className="nm-report-info-icon">
+                ⓘ
+              </div>
+
+              <div className="nm-report-info-content">
+                <strong>
+                  {REPORT_TYPE_INFO[form.reportType].title}
+                </strong>
+
+                <p>
+                  {REPORT_TYPE_INFO[form.reportType].description}
+                </p>
+              </div>
+            </div>
+          )}
+      </div>
+
+      {/* CATEGORY */}
+      <div className="nm-field">
+        <label>Category</label>
+
+        <select
+          name="category"
+          value={form.category}
+          onChange={handleChange}
+        >
+          <option value="">Select</option>
+          <option value="WORKPLACE">
+            Workplace
+          </option>
+          <option value="PROCESS_NEAR">
+            Process
+          </option>
+        </select>
+
+        {errors.category && (
+          <small className="nm-error">
+            {errors.category}
+          </small>
+        )}
+      </div>
+
+      {/* SEVERITY */}
+      <div className="nm-field">
+        <label>Severity</label>
+
+        <select
+          name="severity"
+          value={form.severity}
+          onChange={handleChange}
+        >
+          <option value="">Select</option>
+          <option value="LOW">Low</option>
+          <option value="HIGH">High</option>
+        </select>
+
+        {errors.severity && (
+          <small className="nm-error">
+            {errors.severity}
+          </small>
+        )}
+      </div>
+
+    </div>
+
+    {/* DATE / TIME */}
+    <div className="nm-grid-3">
+
+      <div className="nm-field nm-date-field">
+        <label>Date</label>
+
+        <input
+          type="date"
+          name="eventDate"
+          value={form.eventDate}
+          onChange={handleChange}
+          min={today}
+        />
+      </div>
+
+      <div className="nm-field nm-date-field">
+        <label>Time</label>
+
+        <input
+          type="time"
+          name="eventTime"
+          value={form.eventTime || ""}
+          onChange={handleChange}
+        />
+      </div>
+
+    </div>
+  </>
+)}
+
+
 
               {/* STEP 2 */}
               {step === 1 && !isUnsafeCondition && (

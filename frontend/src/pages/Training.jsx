@@ -36,7 +36,7 @@ import "./Training.css";
 // How many employees to show per page in the attendance table
 const EMPLOYEES_PER_PAGE = 15;
 
-// Colors used for the department pie chart slices
+// Colors used for the department pie chart slices (kept for any future multi-slice charts)
 const PIE_COLORS = [
   "#2563eb",
   "#16a34a",
@@ -47,6 +47,10 @@ const PIE_COLORS = [
   "#ec4899",
   "#84cc16",
 ];
+
+// Fixed colors for Present / Absent so they read consistently across every chart
+const PRESENT_COLOR = "#16a34a";
+const ABSENT_COLOR = "#ef4444";
 
 export default function Training() {
   // =========================
@@ -233,25 +237,50 @@ export default function Training() {
   // (hides employees sitting at 0% / not yet trained)
   const visibleEmployeeStats = employeeStats.filter((s) => s.percentage > 1);
 
-  // ADDED: department-wise completion percentage, used by the pie chart
+  // ADDED: overall Present vs Absent totals across every employee/program,
+  // used by the "Attendance Overview" pie chart so present/absent is visible at a glance
+  const overallAttendanceData = useMemo(() => {
+    let present = 0;
+    let absent = 0;
+
+    employeeStats.forEach((s) => {
+      const applicable = s.applicableCount || 0;
+      const attended = s.attendedCount || 0;
+
+      present += attended;
+      absent += Math.max(applicable - attended, 0);
+    });
+
+    return [
+      { name: "Present", value: present },
+      { name: "Absent", value: absent },
+    ];
+  }, [employeeStats]);
+
+  const hasOverallAttendanceData =
+    overallAttendanceData[0].value > 0 || overallAttendanceData[1].value > 0;
+
+  // CHANGED: department-wise Present vs Absent counts (was completion % only),
+  // used by the grouped bar chart so both present and absent are visible per department
   const departmentChartData = useMemo(() => {
     const byDept = {};
 
     employeeStats.forEach((s) => {
       const key = s.department || "Unassigned";
       if (!byDept[key]) {
-        byDept[key] = { applicable: 0, attended: 0 };
+        byDept[key] = { present: 0, absent: 0 };
       }
-      byDept[key].applicable += s.applicableCount || 0;
-      byDept[key].attended += s.attendedCount || 0;
+
+      const applicable = s.applicableCount || 0;
+      const attended = s.attendedCount || 0;
+
+      byDept[key].present += attended;
+      byDept[key].absent += Math.max(applicable - attended, 0);
     });
 
     return Object.entries(byDept)
-      .map(([name, { applicable, attended }]) => ({
-        name,
-        value: applicable > 0 ? Math.round((attended / applicable) * 100) : 0,
-      }))
-      .filter((d) => d.value > 0);
+      .map(([name, { present, absent }]) => ({ name, present, absent }))
+      .filter((d) => d.present > 0 || d.absent > 0);
   }, [employeeStats]);
 
   // ADDED: training trend - number of training programs conducted per month
@@ -374,6 +403,11 @@ export default function Training() {
   const attendedCount = Object.values(attendance).filter((a) => a.attended).length;
   const absentCount = applicableCount - attendedCount;
 
+  const departmentOptions = departments.map((dept) => ({
+  value: dept.id,
+  label: dept.name,
+}));
+
   return (
     <div className="training-page">
       {/* HEADER */}
@@ -456,7 +490,7 @@ export default function Training() {
           className="training-close-btn"
           onClick={() => setShowProgramForm(false)}
         >
-          ✕
+          ?
         </button>
       </div>
 
@@ -480,26 +514,27 @@ export default function Training() {
             ))}
           </select>
 
-          <select
-            multiple
-            value={programForm.departmentIds}
-            onChange={(e) => {
-              const values = Array.from(
-                e.target.selectedOptions,
-                (opt) => opt.value
-              );
-              setProgramForm({
-                ...programForm,
-                departmentIds: values,
-              });
-            }}
-          >
-            {departments.map((dept) => (
-              <option key={dept.id} value={dept.id}>
-                {dept.name}
-              </option>
-            ))}
-          </select>
+          <Select
+    isMulti
+    isSearchable
+    closeMenuOnSelect={false}
+    hideSelectedOptions={false}
+    placeholder="?? Search departments..."
+    options={departmentOptions}
+    className="department-select"
+    classNamePrefix="react-select"
+    value={departmentOptions.filter(option =>
+        programForm.departmentIds.includes(option.value)
+    )}
+    onChange={(selected) =>
+        setProgramForm({
+            ...programForm,
+            departmentIds: selected
+                ? selected.map(item => item.value)
+                : [],
+        })
+    }
+/>
 
           <input
             type="date"
@@ -615,36 +650,106 @@ export default function Training() {
         </div>
       </div>
 
-{/* CHARTS: department completion pie chart + training trend bar chart */}
+{/* CHARTS: overall present/absent pie + present/absent by department bar + training trend bar */}
       <div className="charts-grid">
         <div className="training-table-card chart-card">
           <h3 className="stats-heading">
             <PieChartIcon size={18} />
-            Completion by Department
+            Attendance Overview
+          </h3>
+
+          {!hasOverallAttendanceData ? (
+            <div className="table-loading">No attendance data yet</div>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={260}>
+                <PieChart>
+                  <Pie
+                    data={overallAttendanceData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={55}
+                    outerRadius={95}
+                    paddingAngle={2}
+                    label={(entry) => `${entry.name}: ${entry.value}`}
+                  >
+                    <Cell fill={PRESENT_COLOR} />
+                    <Cell fill={ABSENT_COLOR} />
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+
+              <div className="chart-legend">
+                <span className="legend-chip">
+                  <span
+                    className="legend-swatch"
+                    style={{ background: PRESENT_COLOR }}
+                  />
+                  Present ({overallAttendanceData[0].value})
+                </span>
+                <span className="legend-chip">
+                  <span
+                    className="legend-swatch"
+                    style={{ background: ABSENT_COLOR }}
+                  />
+                  Absent ({overallAttendanceData[1].value})
+                </span>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="training-table-card chart-card">
+          <h3 className="stats-heading">
+            <BarChart3 size={18} />
+            Present vs Absent by Department
           </h3>
 
           {departmentChartData.length === 0 ? (
             <div className="table-loading">No department data yet</div>
           ) : (
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={departmentChartData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={100}
-                  label={(entry) => `${entry.name}: ${entry.value}%`}
-                >
-                  {departmentChartData.map((entry, index) => (
-                    <Cell key={entry.name} fill={PIE_COLORS[index % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(value) => `${value}%`} />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
+            <>
+              <ResponsiveContainer width="100%" height={260}>
+                <BarChart data={departmentChartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
+                  <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                  <Tooltip />
+                  <Bar
+                    dataKey="present"
+                    name="Present"
+                    fill={PRESENT_COLOR}
+                    radius={[6, 6, 0, 0]}
+                  />
+                  <Bar
+                    dataKey="absent"
+                    name="Absent"
+                    fill={ABSENT_COLOR}
+                    radius={[6, 6, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+
+              <div className="chart-legend">
+                <span className="legend-chip">
+                  <span
+                    className="legend-swatch"
+                    style={{ background: PRESENT_COLOR }}
+                  />
+                  Present
+                </span>
+                <span className="legend-chip">
+                  <span
+                    className="legend-swatch"
+                    style={{ background: ABSENT_COLOR }}
+                  />
+                  Absent
+                </span>
+              </div>
+            </>
           )}
         </div>
 
@@ -657,7 +762,7 @@ export default function Training() {
           {trainingTrendData.length === 0 ? (
             <div className="table-loading">No training programs yet</div>
           ) : (
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={260}>
               <BarChart data={trainingTrendData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
                 <XAxis dataKey="label" tick={{ fontSize: 12 }} />
