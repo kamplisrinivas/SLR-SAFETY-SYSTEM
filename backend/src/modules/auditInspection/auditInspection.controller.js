@@ -1,6 +1,11 @@
 const prisma = require("../../config/db");
 const XLSX = require("xlsx");
 
+const {
+  sendNotificationEmail,
+} = require("../services/email.service");
+
+
 async function generateAuditNumber() {
   const lastAudit = await prisma.auditInspection.findFirst({
     where: {
@@ -112,14 +117,100 @@ const audit = await prisma.auditInspection.create({
   },
 });
 
-    await prisma.notification.create({
-  data: {
-    userName: responsiblePerson,
-    title: "New Audit Assigned",
-    message: `Audit assigned to you for "${observation}"`,
-    type: "AUDIT",
-  },
-});
+  /* =========================================================
+   NOTIFY RESPONSIBLE EMPLOYEE
+   IN-APP + COMPANY EMAIL
+========================================================= */
+
+const responsibleEmployee =
+  await prisma.employee.findFirst({
+    where: {
+      name: responsiblePerson,
+    },
+
+    select: {
+      employeeId: true,
+      name: true,
+      companyEmail: true,
+    },
+  });
+
+
+if (responsibleEmployee) {
+
+  /* -------------------------------------------------------
+     IN-APP NOTIFICATION
+  ------------------------------------------------------- */
+
+  await prisma.notification.create({
+    data: {
+      userName: responsibleEmployee.name,
+
+      title: "New Audit Assigned",
+
+      message:
+        `Audit ${audit.auditNumber} assigned to you for "${observation}"`,
+
+      type: "AUDIT",
+
+      referenceId: audit.id,
+
+      referenceType: "AUDIT_INSPECTION",
+
+      isRead: false,
+    },
+  });
+
+
+  /* -------------------------------------------------------
+     EMAIL NOTIFICATION
+  ------------------------------------------------------- */
+
+  if (responsibleEmployee.companyEmail) {
+
+    try {
+
+      await sendNotificationEmail({
+        to: responsibleEmployee.companyEmail,
+
+        employeeName:
+          responsibleEmployee.name,
+
+        title:
+          "New Audit Assigned",
+
+        message:
+          `Audit ${audit.auditNumber} has been assigned to you for "${observation}". Please review the audit and complete the required corrective action.`,
+      });
+
+      console.log(
+        `📧 Audit email sent to ${responsibleEmployee.companyEmail}`
+      );
+
+    } catch (emailError) {
+
+      console.error(
+        `❌ Failed to send audit email to ${responsibleEmployee.companyEmail}:`,
+        emailError.message
+      );
+
+    }
+
+  } else {
+
+    console.warn(
+      `⚠️ Company email not found for ${responsibleEmployee.name}`
+    );
+
+  }
+
+} else {
+
+  console.warn(
+    `⚠️ Responsible employee not found: ${responsiblePerson}`
+  );
+
+}
 
     console.log("Created:", audit.id);
     
@@ -209,33 +300,136 @@ exports.updateAuditStatus = async (req, res) => {
       },
     });
 
-    const adminUsers = await prisma.user.findMany({
+    
+
+
+/* =========================================================
+   NOTIFY ADMINS
+   IN-APP + COMPANY EMAIL
+========================================================= */
+
+const adminUsers = await prisma.user.findMany({
   where: {
     role: "ADMIN",
+    isActive: true,
+  },
+
+  select: {
+    id: true,
+    name: true,
+    employeeId: true,
   },
 });
+
 
 for (const admin of adminUsers) {
 
+  let adminEmployee = null;
+
+
+  /* -------------------------------------------------------
+     FIND ADMIN EMPLOYEE RECORD
+  ------------------------------------------------------- */
+
+  if (admin.employeeId) {
+
+    adminEmployee =
+      await prisma.employee.findUnique({
+        where: {
+          employeeId: admin.employeeId,
+        },
+
+        select: {
+          name: true,
+          companyEmail: true,
+        },
+      });
+
+  }
+
+
+  /* -------------------------------------------------------
+     IN-APP NOTIFICATION
+  ------------------------------------------------------- */
+
   await prisma.notification.create({
     data: {
-      userName: admin.name,
-      title: "Audit Updated",
-      message: `${audit.responsiblePerson} submitted completion evidence.`,
-      type: "AUDIT",
+      userId: admin.id,
+
+      userName:
+        adminEmployee?.name ||
+        admin.name,
+
+      title:
+        "Audit Updated",
+
+      message:
+        `${audit.responsiblePerson} submitted completion evidence for Audit ${audit.auditNumber}.`,
+
+      type:
+        "AUDIT",
+
+      referenceId:
+        audit.id,
+
+      referenceType:
+        "AUDIT_INSPECTION",
+
+      isRead:
+        false,
     },
   });
 
+
+  /* -------------------------------------------------------
+     EMAIL
+  ------------------------------------------------------- */
+
+  if (adminEmployee?.companyEmail) {
+
+    try {
+
+      await sendNotificationEmail({
+        to:
+          adminEmployee.companyEmail,
+
+        employeeName:
+          adminEmployee.name ||
+          admin.name,
+
+        title:
+          "Audit Updated",
+
+        message:
+          `${audit.responsiblePerson} submitted completion evidence for Audit ${audit.auditNumber}. The audit is waiting for verification.`,
+      });
+
+
+      console.log(
+        `📧 Audit update email sent to ${adminEmployee.companyEmail}`
+      );
+
+    } catch (emailError) {
+
+      console.error(
+        `❌ Failed to send audit update email to ${adminEmployee.companyEmail}:`,
+        emailError.message
+      );
+
+    }
+
+  }
+
 }
 
-    await prisma.notification.create({
-  data: {
-    userName: "ADMIN",
-    title: "Audit Updated",
-    message: `${audit.responsiblePerson} updated audit and waiting for verification`,
-    type: "AUDIT_UPDATE",
-  },
-});
+//     await prisma.notification.create({
+//   data: {
+//     userName: "ADMIN",
+//     title: "Audit Updated",
+//     message: `${audit.responsiblePerson} updated audit and waiting for verification`,
+//     type: "AUDIT_UPDATE",
+//   },
+// });
 
     res.json({
       success: true,
@@ -483,14 +677,109 @@ exports.importAuditInspection = async (req, res) => {
         },
       });
 
-      await prisma.notification.create({
-        data: {
-          userName: row["Responsible Person"],
-          title: "New Audit Assigned",
-          message: `Audit assigned to you for "${row.Observation}"`,
-          type: "AUDIT",
-        },
+      /* =========================================================
+   NOTIFY RESPONSIBLE EMPLOYEE FOR IMPORTED AUDIT
+   IN-APP + COMPANY EMAIL
+========================================================= */
+
+const responsibleEmployee =
+  await prisma.employee.findFirst({
+    where: {
+      name:
+        row["Responsible Person"]?.trim(),
+    },
+
+    select: {
+      employeeId: true,
+      name: true,
+      companyEmail: true,
+    },
+  });
+
+
+if (responsibleEmployee) {
+
+  /* -------------------------------------------------------
+     IN-APP NOTIFICATION
+  ------------------------------------------------------- */
+
+  await prisma.notification.create({
+    data: {
+      userName:
+        responsibleEmployee.name,
+
+      title:
+        "New Audit Assigned",
+
+      message:
+        `Audit ${audit.auditNumber} assigned to you for "${row.Observation}"`,
+
+      type:
+        "AUDIT",
+
+      referenceId:
+        audit.id,
+
+      referenceType:
+        "AUDIT_INSPECTION",
+
+      isRead:
+        false,
+    },
+  });
+
+
+  /* -------------------------------------------------------
+     EMAIL
+  ------------------------------------------------------- */
+
+  if (responsibleEmployee.companyEmail) {
+
+    try {
+
+      await sendNotificationEmail({
+        to:
+          responsibleEmployee.companyEmail,
+
+        employeeName:
+          responsibleEmployee.name,
+
+        title:
+          "New Audit Assigned",
+
+        message:
+          `Audit ${audit.auditNumber} has been assigned to you for "${row.Observation}". Please review the audit and complete the required corrective action.`,
       });
+
+
+      console.log(
+        `📧 Imported audit email sent to ${responsibleEmployee.companyEmail}`
+      );
+
+    } catch (emailError) {
+
+      console.error(
+        `❌ Failed to send imported audit email to ${responsibleEmployee.companyEmail}:`,
+        emailError.message
+      );
+
+    }
+
+  } else {
+
+    console.warn(
+      `⚠️ Company email not found for ${responsibleEmployee.name}`
+    );
+
+  }
+
+} else {
+
+  console.warn(
+    `⚠️ Responsible employee not found: ${row["Responsible Person"]}`
+  );
+
+}
 
       imported++;
     }

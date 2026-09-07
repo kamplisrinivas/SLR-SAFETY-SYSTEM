@@ -2,9 +2,7 @@
    SLR METALIKS EHS ENTERPRISE DESIGN SYSTEM
    Safety + Environment + Glass Glow UI
 ========================================================= */
-body {
-    background: red !important;
-}
+
 
 :root{
 
@@ -384,35 +382,34 @@ body::before{
 
 
 
-.nm-btn-primary{
-  min-width:160px;
-  height:52px;
+.nm-btn-primary {
+  position: relative;
+  z-index: 10;
 
-  border:none;
+  min-width: 160px;
+  height: 52px;
+  border: none;
 
-  color:white;
-  font-weight:700;
+  color: white;
+  font-weight: 700;
 
-  background:
-    linear-gradient(
-      135deg,
-      #00c97d,
-      #0ea5e9
-    );
+  background: linear-gradient(
+    135deg,
+    #00c97d,
+    #0ea5e9
+  );
 
-  box-shadow:
-    0 10px 25px rgba(14,165,233,.20);
+  box-shadow: 0 10px 25px rgba(14, 165, 233, .20);
+  border-radius: 14px;
 
-  border-radius:14px;
+  cursor: pointer;
 }
 
-.nm-btn-primary:hover{
-  transform:
-    translateY(-3px);
-
-  box-shadow:
-    0 15px 35px rgba(14,165,233,.30);
+.nm-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(14, 165, 233, .30);
 }
+
 
 .nm-mini-status{
   background:white;

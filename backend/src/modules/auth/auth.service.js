@@ -143,9 +143,40 @@ const changePassword = async (
     return true;
 };
 
+const adminResetPassword = async (userId, newPassword) => {
+
+    const user = await prisma.user.findUnique({
+        where: {
+            id: userId
+        }
+    });
+
+    if (!user) {
+        throw new Error("User not found.");
+    }
+
+    const hashedPassword = await bcrypt.hash(
+        newPassword,
+        10
+    );
+
+    await prisma.user.update({
+        where: {
+            id: userId
+        },
+        data: {
+            password: hashedPassword,
+            mustChangePassword: true
+        }
+    });
+
+    return true;
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getUsers,
-    changePassword   
+    changePassword,
+    adminResetPassword
 };

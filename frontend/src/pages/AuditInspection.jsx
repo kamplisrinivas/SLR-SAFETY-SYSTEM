@@ -18,7 +18,7 @@ import {
 
 import { useEffect, useState, useRef } from "react";
 import API from "../api/api";
-import AIAssistant from "../components/AIAssistant";
+//import AIAssistant from "../components/AIAssistant";
 import Select from "react-select";
 
 import { AiOutlineFileAdd } from "react-icons/ai";
@@ -34,7 +34,7 @@ import "./Auditinspection.css";
 const COLORS = ["#7F1D1D", "#1D4ED8", "#166534", "#B45309"];
 
 const DIVISIONS = [
-  "CO","RMS","SMS","BF","BF02","SP","COKE","PP","MBF","PP02","SP02","MBF02",
+  "CPP","GENERAL SERVICES","IMD","RMS","SMS",
 ];
 
 const SOURCE_OPTIONS = [
@@ -101,8 +101,13 @@ console.log("Logged In User:", loggedInUser);
 function StatCard({ label, value, variant }) {
   return (
     <div className={`kpi-card kpi-${variant}`}>
-      <div className="kpi-label">{label}</div>
-      <div className="kpi-value">{value || 0}</div>
+      <span className="kpi-label">
+        {label}
+      </span>
+
+      <span className="kpi-value">
+        {value || 0}
+      </span>
     </div>
   );
 }
@@ -434,16 +439,58 @@ function AuditModal({
                 <FieldLabel>Photos</FieldLabel>
 
                 <div className="upload-box">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    onChange={onImageChange}
-                    className="upload-input"
-                  />
 
-                  <p className="upload-hint">Upload one or more images</p>
-                </div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={onImageChange}
+                  className="upload-input"
+                />
+
+                <p className="upload-hint">
+                  Click to select one or more images
+                </p>
+
+                {/* Selected Images */}
+                {form.photos?.length > 0 && (
+                  <div className="selected-images">
+
+                    {form.photos.map((file, index) => (
+                      <div className="selected-image" key={`${file.name}-${index}`}>
+
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={file.name}
+                        />
+
+                        <button
+                          type="button"
+                          className="remove-image-btn"
+                          onClick={() => {
+                            setForm((prev) => ({
+                              ...prev,
+                              photos: prev.photos.filter(
+                                (_, i) => i !== index
+                              ),
+                            }));
+                          }}
+                          title="Remove image"
+                        >
+                          <FiX size={14} />
+                        </button>
+
+                        <div className="image-name">
+                          {file.name}
+                        </div>
+
+                      </div>
+                    ))}
+
+                  </div>
+                )}
+
+              </div>
               </div>
 
               {/* Source */}
@@ -553,9 +600,28 @@ export default function AuditInspection() {
   const [statusFilter, setStatusFilter] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("");
   const [searchText, setSearchText] = useState("");
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
+  
+  const getToday = () => {
+  const today = new Date();
 
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+const getFirstDayOfMonth = () => {
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+
+  return `${year}-${month}-01`;
+};
+
+const [fromDate, setFromDate] = useState(getFirstDayOfMonth);
+const [toDate, setToDate] = useState(getToday);
   //console.log("FORM =", form);
   //console.log("DEPARTMENTS =", departments);
 
@@ -797,13 +863,18 @@ setMonthlyTrend(lastFiveMonths);
   };
 
   const handleImageChange = (e) => {
-    const files = Array.from(e.target.files || []);
+  const files = Array.from(e.target.files || []);
 
-    setForm((prev) => ({
-      ...prev,
-      photos: files,
-    }));
-  };
+  if (!files.length) return;
+
+  setForm((prev) => ({
+    ...prev,
+    photos: [...(prev.photos || []), ...files],
+  }));
+
+  // Allow selecting the same file again
+  e.target.value = "";
+};
 
   /* ---------- UI ---------- */
   console.log("DEPARTMENTS =", departments);
@@ -838,6 +909,31 @@ setMonthlyTrend(lastFiveMonths);
 
     const toDateMatch =
       !toDate || itemDate <= toDate;
+
+    const getCurrentMonthRange = () => {
+  const today = new Date();
+
+  const firstDay = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    1
+  );
+
+  const formatDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
+
+  return {
+    from: formatDate(firstDay),
+    to: formatDate(today),
+  };
+};
+
+const defaultDateRange = getCurrentMonthRange();
     
 
     return (
@@ -887,52 +983,157 @@ setMonthlyTrend(lastFiveMonths);
       </div>
 
       {/* CHARTS */}
-      <div className="charts-grid">
-        <div className="chart-card">
-          <h3 className="chart-title">Department Wise</h3>
-          
-          <ResponsiveContainer width="100%" height={250}>
-            <PieChart>
-              <Pie data={deptData} dataKey="value" label>
-                {deptData.map((_, i) => (
-                  <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip />
-              <Legend />
-            </PieChart>
-          </ResponsiveContainer>
-        </div><div className="chart-card">
-          <ResponsiveContainer width="100%" height={250}>
-  <LineChart data={monthlyTrend}>
-    <CartesianGrid strokeDasharray="3 3" />
-    <XAxis dataKey="month" />
-    <YAxis />
-    <Tooltip />
-    <Line
-      type="monotone"
-      dataKey="value"
-      stroke="#7F1D1D"
-      strokeWidth={3}
-      dot={{ r: 5 }}
-      activeDot={{ r: 8 }}
-    />
-  </LineChart>
-</ResponsiveContainer>
-        </div>
+      
+{/* =========================================================
+    CHARTS
+========================================================= */}
 
-        <div className="chart-card">
-          <h3 className="chart-title">Division Wise</h3>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={divData}>
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="value" fill="#7F1D1D" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+<div className="charts-grid">
+
+  {/* Department Wise */}
+  <div className="chart-card">
+    <h3 className="chart-title">
+      Department Wise
+    </h3>
+
+    <ResponsiveContainer width="100%" height={250}>
+      <PieChart>
+        <Pie
+          data={deptData}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="45%"
+          outerRadius={78}
+          innerRadius={38}
+          paddingAngle={3}
+          label
+        >
+          {deptData.map((_, i) => (
+            <Cell
+              key={i}
+              fill={COLORS[i % COLORS.length]}
+            />
+          ))}
+        </Pie>
+
+        <Tooltip />
+
+        <Legend
+          verticalAlign="bottom"
+          height={32}
+        />
+      </PieChart>
+    </ResponsiveContainer>
+  </div>
+
+
+  {/* Division Wise */}
+  <div className="chart-card">
+    <h3 className="chart-title">
+      Division Wise
+    </h3>
+
+    <ResponsiveContainer width="100%" height={250}>
+      <BarChart
+        data={divData}
+        margin={{
+          top: 10,
+          right: 10,
+          left: -15,
+          bottom: 5,
+        }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          vertical={false}
+          stroke="#eef0f2"
+        />
+
+        <XAxis
+          dataKey="name"
+          tickLine={false}
+          axisLine={false}
+        />
+
+        <YAxis
+          tickLine={false}
+          axisLine={false}
+          allowDecimals={false}
+        />
+
+        <Tooltip />
+
+        <Bar
+          dataKey="value"
+          fill="#7F1D1D"
+          radius={[7, 7, 0, 0]}
+          barSize={28}
+        />
+      </BarChart>
+    </ResponsiveContainer>
+  </div>
+
+
+  {/* Monthly Trend */}
+  <div className="chart-card">
+    <h3 className="chart-title">
+      Monthly Trend
+    </h3>
+
+    <ResponsiveContainer width="100%" height={250}>
+      <LineChart
+        data={monthlyTrend}
+        margin={{
+          top: 10,
+          right: 10,
+          left: -15,
+          bottom: 5,
+        }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          vertical={false}
+          stroke="#eef0f2"
+        />
+
+        <XAxis
+          dataKey="month"
+          tickLine={false}
+          axisLine={false}
+        />
+
+        <YAxis
+          tickLine={false}
+          axisLine={false}
+          allowDecimals={false}
+        />
+
+        <Tooltip />
+
+        <Line
+          type="monotone"
+          dataKey="value"
+          stroke="#7F1D1D"
+          strokeWidth={3}
+          dot={{
+            r: 4,
+            fill: "#7F1D1D",
+            stroke: "#fff",
+            strokeWidth: 2,
+          }}
+          activeDot={{
+            r: 6,
+            fill: "#953E2A",
+          }}
+        />
+      </LineChart>
+    </ResponsiveContainer>
+  </div>
+
+</div>
+
+
 
       {/* TABLE */}
       <div className="table-card">
@@ -1028,8 +1229,8 @@ setMonthlyTrend(lastFiveMonths);
               setStatusFilter("");
               //setPriorityFilter("");
               setSearchText("");
-              setFromDate("");
-              setToDate("");
+              setFromDate(defaultDateRange.from);
+              setToDate(defaultDateRange.to);
             }}
           >
             Clear
@@ -1082,7 +1283,7 @@ setMonthlyTrend(lastFiveMonths);
       title="View Evidence"
       onClick={() => {
         const img =
-          "http://192.168.11.38:5000" + r.photos[0].url;
+          "http://192.168.1.19:5000" + r.photos[0].url;
 
         window.open(img, "_blank", "noopener,noreferrer");
       }}
@@ -1121,7 +1322,7 @@ setMonthlyTrend(lastFiveMonths);
       title="View Completion Evidence"
       onClick={() => {
         const img =
-          "http://192.168.11.38:5000" +
+          "http://192.168.1.19:5000" +
           r.completionPhotos[0].url;
 
         window.open(img, "_blank", "noopener,noreferrer");
@@ -1208,7 +1409,7 @@ setMonthlyTrend(lastFiveMonths);
       </div>
 
       {/* AI */}
-      <AIAssistant />
+     {/* // <AIAssistant /> */}
 
       {showUpdateModal && (
         <div className="modal-overlay">

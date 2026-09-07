@@ -137,9 +137,53 @@ const changePassword = async (req, res) => {
     }
 };
 
+const adminResetPassword = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+        const { newPassword } = req.body;
+
+        if (!newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "New password is required."
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters."
+            });
+        }
+
+        await authService.adminResetPassword(
+            id,
+            newPassword
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Password reset successfully. User must change password on next login."
+        });
+
+    } catch (err) {
+
+        console.error("ADMIN RESET PASSWORD ERROR:", err);
+
+        res.status(400).json({
+            success: false,
+            message: err.message
+        });
+
+    }
+};
+
 module.exports = {
     register,
     login,
     getUsers,
-    changePassword
+    changePassword,
+    adminResetPassword
 };  

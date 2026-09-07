@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://192.168.11.38:5000/api",
+  baseURL: "http://192.168.1.19:5000/api",
 });
 
 // Attach JWT token automatically

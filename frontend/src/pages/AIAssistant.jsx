@@ -50,7 +50,7 @@ export default function AIAssistant() {
 
         <div className="ai-header-top">
           <Sparkles size={22} />
-          <h3 className="ai-title">
+          <h3 className="ai-titled">
             AI Safety Intelligence
           </h3>
         </div>

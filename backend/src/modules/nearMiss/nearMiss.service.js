@@ -1,4 +1,8 @@
-const prisma = require('../../config/db');
+const prisma = require("../../config/db");
+
+const {
+  sendNotificationEmail,
+} = require("../services/email.service");
 
 /* ============================= */
 /* HELPERS */
@@ -46,55 +50,177 @@ const notifyDepartment = async (
   departmentId,
   { title, message, referenceId, referenceType }
 ) => {
+  try {
+    /* =====================================================
+       1. FIND EMPLOYEES IN DEPARTMENT
+       WITH REQUIRED DESIGNATIONS
+    ===================================================== */
 
-  // Get employees having required designation
-  const employees = await prisma.employee.findMany({
-    where: {
-      departmentId,
-      designation: {
-        in: DESIGNATIONS,
+    const employees = await prisma.employee.findMany({
+      where: {
+        departmentId,
+
+        designation: {
+          in: DESIGNATIONS,
+        },
       },
-    },
-    select: {
-      employeeId: true,
-      name: true,
-    },
-  });
 
-  if (!employees.length) return;
-
-  const employeeMap = new Map(
-    employees.map((e) => [e.employeeId, e.name])
-  );
-
-  // Find active users mapped to those employees
-  const users = await prisma.user.findMany({
-    where: {
-      employeeId: {
-        in: employees.map((e) => e.employeeId),
+      select: {
+        employeeId: true,
+        name: true,
+        companyEmail: true,
       },
-      isActive: true,
-    },
-    select: {
-      id: true,
-      employeeId: true,
-      name: true,
-    },
-  });
+    });
 
-  if (!users.length) return;
+    if (!employees.length) {
+      console.log(
+        `⚠️ No eligible employees found for department: ${departmentId}`
+      );
 
-  await prisma.notification.createMany({
-    data: users.map((user) => ({
-      userId: user.id,
-      userName: employeeMap.get(user.employeeId) || user.name,
-      title,
-      message,
-      type: referenceType,
-      referenceId,
-      referenceType,
-    })),
-  });
+      return;
+    }
+
+
+    /* =====================================================
+       2. FIND ACTIVE USERS MAPPED TO EMPLOYEES
+    ===================================================== */
+
+    const users = await prisma.user.findMany({
+      where: {
+        employeeId: {
+          in: employees.map((e) => e.employeeId),
+        },
+
+        isActive: true,
+      },
+
+      select: {
+        id: true,
+        employeeId: true,
+        name: true,
+      },
+    });
+
+    if (!users.length) {
+      console.log(
+        `⚠️ No active users found for department: ${departmentId}`
+      );
+
+      return;
+    }
+
+
+    /* =====================================================
+       3. CREATE IN-APP NOTIFICATIONS
+    ===================================================== */
+
+    await prisma.notification.createMany({
+      data: users.map((user) => {
+        const employee = employees.find(
+          (e) => e.employeeId === user.employeeId
+        );
+
+        return {
+          userId: user.id,
+
+          userName:
+            employee?.name ||
+            user.name,
+
+          title,
+
+          message,
+
+          type: referenceType,
+
+          referenceId,
+
+          referenceType,
+
+          isRead: false,
+        };
+      }),
+    });
+
+
+    console.log(
+      `🔔 In-app notifications created for ${users.length} employee(s)`
+    );
+
+
+    /* =====================================================
+       4. SEND EMAIL TO COMPANY EMAIL
+    ===================================================== */
+
+    for (const user of users) {
+
+      const employee = employees.find(
+        (e) => e.employeeId === user.employeeId
+      );
+
+      if (!employee) {
+        console.warn(
+          `⚠️ Employee record not found for user: ${user.name}`
+        );
+
+        continue;
+      }
+
+
+      /* -------------------------------------------------
+         ONLY COMPANY EMAIL
+      ------------------------------------------------- */
+
+      if (!employee.companyEmail) {
+
+        console.warn(
+          `⚠️ Company email not available for ${employee.name}`
+        );
+
+        continue;
+      }
+
+
+      /* -------------------------------------------------
+         SEND EMAIL
+      ------------------------------------------------- */
+
+      try {
+
+        await sendNotificationEmail({
+          to: employee.companyEmail,
+
+          employeeName:
+            employee.name || user.name,
+
+          title,
+
+          message,
+        });
+
+        console.log(
+          `📧 Near Miss email sent successfully to ${employee.companyEmail}`
+        );
+
+      } catch (emailError) {
+
+        console.error(
+          `❌ Failed to send Near Miss email to ${employee.companyEmail}:`,
+          emailError.message
+        );
+
+      }
+    }
+
+  } catch (error) {
+
+    console.error(
+      "❌ notifyDepartment error:",
+      error
+    );
+
+    throw error;
+  }
 };
 
 /* ============================= */
@@ -105,25 +231,59 @@ const createNearMiss = async (data, userId) => {
   const caseNumber = await generateCaseNumber();
 
   const nearMiss = await prisma.nearMiss.create({
-    data: {
-      caseNumber,
-      reportType: data.reportType,
-      category: data.category,
-      investigationRequirement: data.investigationRequirement,
-      locationId: data.locationId,
-      eventDate: new Date(data.eventDate),
-      hazardDetails: data.hazardDetails,
-      causeDetails: data.causeDetails,
-      preventionAction: data.preventionAction,
-      departmentId: data.departmentId,
-      section: data.section,
-      division: data.division,
-      severity: data.severity,
-      incidentPhotos: data.incidentPhotos || [],
-      closurePhotos: data.closurePhotos || [],
-      reportedById: userId,
-    },
-  });
+  data: {
+    caseNumber,
+
+    reportType: data.reportType,
+    category: data.category || null,
+    investigationRequirement: data.investigationRequirement || null,
+
+    // Location
+    locationId:
+      data.locationId && data.locationId !== "OTHER"
+        ? data.locationId
+        : null,
+
+    locationOther:
+      data.locationId === "OTHER"
+        ? data.locationOther || null
+        : null,
+
+    eventDate: new Date(data.eventDate),
+
+    hazardDetails: data.hazardDetails,
+
+    causeDetails: data.causeDetails || null,
+
+    preventionAction: data.preventionAction || null,
+
+    departmentId: data.departmentId,
+
+    // Section
+    sectionId:
+      data.sectionId && data.sectionId !== "OTHER"
+        ? data.sectionId
+        : null,
+
+    sectionOther:
+      data.sectionId === "OTHER"
+        ? data.sectionOther || null
+        : null,
+
+    // Division
+    divisionId:
+      data.divisionId && data.divisionId !== "OTHER"
+        ? data.divisionId
+        : null,
+
+    severity: data.severity,
+
+    incidentPhotos: data.incidentPhotos || [],
+    closurePhotos: data.closurePhotos || [],
+
+    reportedById: userId,
+  },
+});
 
   // Assign the auto-CAPA to a member of the affected department, fall back to the reporter
   const DESIGNATIONS = [
@@ -229,33 +389,68 @@ const getNearMissById = async (id) => {
 /* ============================= */
 
 const getAllNearMisses = async (query, user) => {
-  const { page = 1, limit = 10, status, department, severity, search } = query;
+  const {
+    page = 1,
+    limit = 10,
+    status,
+    department,
+    severity,
+    search,
+  } = query;
 
-  const skip = (page - 1) * limit;
+  const skip = (Number(page) - 1) * Number(limit);
 
   const where = {};
 
   console.log("===== USER =====");
-console.log(user);
+  console.log(user);
 
-const isAdmin = ["ADMIN", "SAFETY_ADMIN", "SAFETY_AUDITOR"].includes(user.role);
+  const isAdmin = [
+    "ADMIN",
+    "SAFETY_ADMIN",
+    "SAFETY_AUDITOR",
+  ].includes(user.role);
 
-if (!isAdmin) {
-  where.departmentId = user.departmentId;
-}
+  if (!isAdmin) {
+    let departmentId = user.departmentId;
 
-console.log("===== WHERE FILTER =====");
-console.log(where);
+    // User may not have departmentId in JWT/database.
+    // Resolve it from Employee using employeeId.
+    if (!departmentId && user.employeeId) {
+      const employee = await prisma.employee.findUnique({
+        where: {
+          employeeId: user.employeeId,
+        },
+        select: {
+          departmentId: true,
+        },
+      });
 
-// Admins can see everything
+      departmentId = employee?.departmentId;
+    }
 
+    if (departmentId) {
+      where.departmentId = departmentId;
+    } else {
+      console.log(
+        `⚠️ No department found for employee ${user.employeeId}`
+      );
+
+      // Don't query with departmentId: null.
+      // Employee has no department assigned.
+      where.reportedById = user.id;
+    }
+  }
+
+  console.log("===== WHERE FILTER =====");
+  console.log(where);
 
   if (status) {
     where.status = status;
   }
 
   if (department) {
-    where.departmentId = department; // keep as string UUID
+    where.departmentId = department;
   }
 
   if (severity) {
@@ -264,62 +459,88 @@ console.log(where);
 
   if (search) {
     where.OR = [
-      { caseNumber: { contains: search, mode: 'insensitive' } },
-      { location: { name: { contains: search, mode: 'insensitive' } } },
-      { hazardDetails: { contains: search, mode: 'insensitive' } },
+      {
+        caseNumber: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+      {
+        location: {
+          name: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+      },
+      {
+        hazardDetails: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
     ];
   }
 
-  const total = await prisma.nearMiss.count({ where });
+  const total = await prisma.nearMiss.count({
+    where,
+  });
 
   const data = await prisma.nearMiss.findMany({
     where,
     include: {
-  department: {
-    select: {
-      id: true,
-      name: true,
-    },
-  },
-
-  location: {
-    select: {
-      id: true,
-      name: true,
-    },
-  },
-
-  reportedBy: {
-    select: {
-      id: true,
-      name: true,
-      email: true,
-    },
-  },
-
-  capas: {
-    select: {
-      id: true,
-      actionDescription: true,
-      verificationNote: true,
-      status: true,
-      completionDate: true,
-      assignedTo: {
+      department: {
         select: {
+          id: true,
           name: true,
         },
       },
+
+      location: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+
+      reportedBy: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      },
+
+      capas: {
+        select: {
+          id: true,
+          actionDescription: true,
+          verificationNote: true,
+          status: true,
+          completionDate: true,
+          assignedTo: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
     },
-  },
-},
+
     skip: Number(skip),
     take: Number(limit),
-    orderBy: { createdAt: 'desc' },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
 
-  return { total, page: Number(page), limit: Number(limit), data };
+  return {
+    total,
+    page: Number(page),
+    limit: Number(limit),
+    data,
+  };
 };
-
 /* ============================= */
 /* STATS */
 /* ============================= */
@@ -364,16 +585,67 @@ console.log("Photos:", payload.closurePhotos);
     throw err;
   }
 
-  const responder = await prisma.user.findUnique({ where: { id: userId } });
+  const responder = await prisma.user.findUnique({
+  where: { id: userId },
+  select: {
+    id: true,
+    name: true,
+    employeeId: true,
+    departmentId: true,
+    role: true,
+  },
+});
 
-  const isDeptMember = responder?.departmentId === nearMiss.departmentId;
-  const isPrivileged = ['ADMIN', 'SAFETY_ADMIN'].includes(responder?.role);
+if (!responder) {
+  const err = new Error("User not found");
+  err.status = 404;
+  throw err;
+}
 
-  if (!isDeptMember && !isPrivileged) {
-    const err = new Error('You are not authorized to respond to this near miss');
-    err.status = 403;
-    throw err;
-  }
+// Get department from User first
+let responderDepartmentId = responder.departmentId;
+
+// If User doesn't have departmentId,
+// resolve it from Employee using employeeId
+if (!responderDepartmentId && responder.employeeId) {
+  const employee = await prisma.employee.findUnique({
+    where: {
+      employeeId: responder.employeeId,
+    },
+    select: {
+      departmentId: true,
+    },
+  });
+
+  responderDepartmentId = employee?.departmentId;
+}
+
+const isDeptMember =
+  responderDepartmentId === nearMiss.departmentId;
+
+const isPrivileged = [
+  "ADMIN",
+  "SAFETY_ADMIN",
+  "SAFETY_AUDITOR",
+].includes(responder.role);
+
+console.log("===== RESPONSE AUTHORIZATION =====");
+console.log("User ID:", responder.id);
+console.log("Employee ID:", responder.employeeId);
+console.log("User Department:", responder.departmentId);
+console.log("Resolved Department:", responderDepartmentId);
+console.log("Near Miss Department:", nearMiss.departmentId);
+console.log("User Role:", responder.role);
+console.log("Is Department Member:", isDeptMember);
+console.log("Is Privileged:", isPrivileged);
+
+if (!isDeptMember && !isPrivileged) {
+  const err = new Error(
+    "You are not authorized to respond to this near miss"
+  );
+  err.status = 403;
+  throw err;
+}
 
   const capa = nearMiss.capas[0];
   if (!capa) {

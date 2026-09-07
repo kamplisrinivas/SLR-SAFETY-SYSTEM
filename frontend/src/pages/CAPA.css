@@ -882,10 +882,39 @@
 ========================================================= */
 
 .capa-table-wrap {
+  max-height: 600px; /* adjust as needed */
+  overflow-y: auto;
   overflow-x: auto;
 }
 
-.capa-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.capa-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Sticky table header */
+.capa-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  background: #f8fafc;
+  color: #475569;
+
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  padding: 13px 14px;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  /* prevents rows from showing through */
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+}
+
 
 .capa-table thead tr{
   background:
@@ -2086,3 +2115,167 @@ body{
   font-size: 14px;
   font-weight: 800;
 }
+
+/* =========================================
+   SOURCE / REFERENCE
+   ========================================= */
+
+.source-reference-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 150px;
+}
+
+.source-id-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Normal reference ID */
+.source-reference-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+
+  line-height: 1.2;
+}
+
+/* Premium deployment-linked ID */
+.deployment-highlight {
+  position: relative;
+
+  padding: 6px 10px;
+
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #eff6ff 0%,
+    #dbeafe 100%
+  );
+
+  color: #1d4ed8;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.deployment-highlight:hover {
+  transform: translateY(-1px);
+
+  border-color: #60a5fa;
+
+  background: linear-gradient(
+    135deg,
+    #dbeafe 0%,
+    #bfdbfe 100%
+  );
+
+  box-shadow:
+    0 4px 12px rgba(37, 99, 235, 0.18),
+    0 0 0 3px rgba(59, 130, 246, 0.08);
+}
+
+.source-id-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 17px;
+  height: 17px;
+
+  border-radius: 5px;
+
+  background: #2563eb;
+  color: white;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* Small indicator showing deployment exists */
+.deployment-linked-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12),
+    0 0 8px rgba(37, 99, 235, 0.35);
+
+  animation: deploymentPulse 2s infinite;
+}
+
+@keyframes deploymentPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(37, 99, 235, 0.10),
+      0 0 6px rgba(37, 99, 235, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(37, 99, 235, 0.05),
+      0 0 12px rgba(37, 99, 235, 0.40);
+  }
+}
+
+/* Source name below ID */
+.source-reference-subtext {
+  color: #64748b;
+  font-size: 11px;
+  padding-left: 2px;
+}
+
+/* Source + deployment count */
+.source-reference-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.source-reference-meta small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Deployment count badge */
+.deployment-count {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 2px 7px;
+
+  border-radius: 999px;
+
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+
+  color: #4338ca;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+

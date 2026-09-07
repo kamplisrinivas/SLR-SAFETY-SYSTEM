@@ -2,11 +2,14 @@ import { useState } from "react";
 import axios from "axios";
 import "./Login.css"; // 👈 add this
 import safetyImg from "../utils/aus.jpg";
+import logo from "../utils/new_one.png";
 
 export default function Login() {
   //const [email, setEmail] = useState("");
   const [employeeId, setEmployeeId] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -22,7 +25,7 @@ export default function Login() {
 }
 
     try {
-      const res = await axios.post("http://192.168.11.38:5000/api/auth/login", {
+      const res = await axios.post("http://192.168.1.19:5000/api/auth/login", {
   employeeId,
   password,
 });
@@ -51,48 +54,51 @@ if (res.data.user.mustChangePassword) {
       <div className="login-left">
         <div className="login-box">
         
-        <h2>
-            <span class="app-icon">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                    
-                    <path
-                        d="M32 6
-                          L51 13
-                          V29
-                          C51 42 43 51 32 57
-                          C21 51 13 42 13 29
-                          V13
-                          Z"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="4"
-                        stroke-linejoin="round"
-                    />
+        <div className="login-logo">
+  <img src={logo} alt="Digi-Raksha Logo" />
+</div>
 
-                    
-                    <path
-                        d="M10 39
-                          C14 35 18 34 22 37
-                          L29 42
-                          C31 44 34 44 36 42
-                          L43 36
-                          C46 34 50 36 52 39
-                          C53 41 52 44 50 46
-                          L40 54
-                          C35 58 29 58 24 55
-                          L12 47
-                          C8 45 7 42 10 39Z"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-            </span>
+<h2>
+  <span className="app-icon">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path
+        d="M32 6
+          L51 13
+          V29
+          C51 42 43 51 32 57
+          C21 51 13 42 13 29
+          V13
+          Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
 
-            Digi-Raksha
-        </h2>
+      <path
+        d="M10 39
+          C14 35 18 34 22 37
+          L29 42
+          C31 44 34 44 36 42
+          L43 36
+          C46 34 50 36 52 39
+          C53 41 52 44 50 46
+          L40 54
+          C35 58 29 58 24 55
+          L12 47
+          C8 45 7 42 10 39Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </span>
+
+  Digi-Raksha
+</h2>
+
 
 
           <p>Please login to your account</p>
@@ -112,12 +118,24 @@ if (res.data.user.mustChangePassword) {
               onChange={(e) => setEmployeeId(e.target.value)}
             />
 
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="password-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? "🙈" : "👁️"}
+              </button>
+            </div>
+
 
             <div className="login-options">
               <label>

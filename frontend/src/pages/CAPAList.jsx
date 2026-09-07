@@ -235,7 +235,7 @@ function AuditInspectionDetailsModal({ capa, onClose }) {
                 if (!raw) return null;
                 const imgUrl = raw.startsWith("http")
                   ? raw
-                  : `http://192.168.11.38:5000${raw.replace(/\\/g, "/")}`;
+                  : `http://192.168.1.19:5000${raw.replace(/\\/g, "/")}`;
                 return (
                   <img
                     key={i}
@@ -301,6 +301,8 @@ export default function CAPAList() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("ALL");
+  const [filterSource, setFilterSource] = useState("ALL");
+
   const [updatingId, setUpdatingId] = useState(null);
 
   const [expandedCAPAId, setExpandedCAPAId] = useState(null);
@@ -542,24 +544,31 @@ export default function CAPAList() {
   // =========================
   // FILTER
   // =========================
-  const filtered = capas.filter((c) => {
-    const q = search.toLowerCase();
+const filtered = capas.filter((c) => {
+  const q = search.toLowerCase();
 
-    const matchSearch =
-      c.capaNumber?.toLowerCase().includes(q) ||
-      c.actionTitle?.toLowerCase().includes(q) ||
-      c.auditInspection?.source?.toLowerCase().includes(q) ||
-      c.auditInspection?.observation?.toLowerCase().includes(q) ||
-      c.auditInspection?.correctiveAction?.toLowerCase().includes(q) ||
-      c.nearMiss?.reportType?.toLowerCase().includes(q) ||
-      c.nearMiss?.caseNumber?.toLowerCase().includes(q) ||
-      c.nearMiss?.hazardDetails?.toLowerCase().includes(q) ||
-      c.nearMiss?.preventionAction?.toLowerCase().includes(q);
+  const matchSearch =
+    c.capaNumber?.toLowerCase().includes(q) ||
+    c.actionTitle?.toLowerCase().includes(q) ||
+    c.auditInspection?.source?.toLowerCase().includes(q) ||
+    c.auditInspection?.auditNumber?.toLowerCase().includes(q) ||
+    c.auditInspection?.observation?.toLowerCase().includes(q) ||
+    c.auditInspection?.correctiveAction?.toLowerCase().includes(q) ||
+    c.nearMiss?.reportType?.toLowerCase().includes(q) ||
+    c.nearMiss?.caseNumber?.toLowerCase().includes(q) ||
+    c.nearMiss?.hazardDetails?.toLowerCase().includes(q) ||
+    c.nearMiss?.preventionAction?.toLowerCase().includes(q);
 
-    const matchStatus = filterStatus === "ALL" || c.status === filterStatus;
+  const matchStatus =
+    filterStatus === "ALL" || c.status === filterStatus;
 
-    return matchSearch && matchStatus;
-  });
+  const matchSource =
+    filterSource === "ALL" ||
+    c.sourceType === filterSource;
+
+  return matchSearch && matchStatus && matchSource;
+});
+
 
   // =========================
   // COUNTS
@@ -809,7 +818,7 @@ export default function CAPAList() {
             <table className="capa-table">
               <thead>
                 <tr>
-                  <th>CAPA No.</th>
+                  {/* <th>CAPA No.</th> */}
                   <th>Source / Reference</th>
                   <th>Observation</th>
                   <th>Evidence</th>
@@ -836,7 +845,7 @@ export default function CAPAList() {
                     return (
                       <Fragment key={capa.id}>
                         <tr>
-                          <td>
+                          {/* <td>
   <button
     type="button"
     className="capa-num capa-num-btn"
@@ -848,35 +857,133 @@ export default function CAPAList() {
   >
     {capa.capaNumber}
   </button>
-</td>
+</td> */}
 
                           <td>
-                            {capa.sourceType === "HORIZONTAL_DEPLOYMENT" ? (
-                              <>
-                                <strong>{capa.subPointNumber}</strong>
-                                <br />
-                                <small>
-                                  {capa.parentCapa?.horizontalDeployments?.find(
-                                    (hd) => hd.id === capa.horizontalDeploymentId
-                                  )?.department?.name || "-"}
-                                </small>
-                              </>
-                            ) : capa.sourceType === "AUDIT_INSPECTION" ? (
-                              <>
-                                <strong>{capa.auditInspection?.auditNumber || "-"}</strong>
-                                <br />
-                                <small>{capa.auditInspection?.source || "-"}</small>
-                              </>
-                            ) : capa.sourceType === "NEAR_MISS" ? (
-                              <>
-                                <strong>{capa.nearMiss?.reportType}</strong>
-                                <br />
-                                <small>{capa.nearMiss?.caseNumber}</small>
-                              </>
-                            ) : (
-                              "-"
-                            )}
-                          </td>
+  {(() => {
+    const hasDeployments =
+      capa.horizontalDeployments?.length > 0;
+
+    const deploymentCount =
+      capa.horizontalDeployments?.length || 0;
+
+    if (capa.sourceType === "HORIZONTAL_DEPLOYMENT") {
+      return (
+        <div className="source-reference-cell">
+          <div className="source-id-row">
+            <strong className="source-reference-id deployment-id">
+              {capa.subPointNumber || "-"}
+            </strong>
+
+            <span className="deployment-linked-dot" />
+          </div>
+
+          <small className="source-reference-subtext">
+            {capa.parentCapa?.horizontalDeployments?.find(
+              (hd) => hd.id === capa.horizontalDeploymentId
+            )?.department?.name || "-"}
+          </small>
+        </div>
+      );
+    }
+
+    if (capa.sourceType === "AUDIT_INSPECTION") {
+      return (
+        <div className="source-reference-cell">
+          <div className="source-id-row">
+            {hasDeployments ? (
+              <button
+                type="button"
+                className="source-reference-id deployment-highlight"
+                onClick={() =>
+                  setExpandedCAPAId(
+                    expandedCAPAId === capa.id ? null : capa.id
+                  )
+                }
+                title="This CAPA has horizontal deployments"
+              >
+                <span className="source-id-icon">↗</span>
+                {capa.auditInspection?.auditNumber || "-"}
+              </button>
+            ) : (
+              <strong className="source-reference-id">
+                {capa.auditInspection?.auditNumber || "-"}
+              </strong>
+            )}
+
+            {hasDeployments && (
+              <span className="deployment-linked-dot" />
+            )}
+          </div>
+
+          <div className="source-reference-meta">
+            <small>
+              {capa.auditInspection?.source || "-"}
+            </small>
+
+            {hasDeployments && (
+              <span className="deployment-count">
+                {deploymentCount}{" "}
+                {deploymentCount === 1 ? "Deployment" : "Deployments"}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    if (capa.sourceType === "NEAR_MISS") {
+  return (
+    <div className="source-reference-cell">
+      <div className="source-id-row">
+        {hasDeployments ? (
+          <button
+            type="button"
+            className="source-reference-id deployment-highlight"
+            onClick={() =>
+              setExpandedCAPAId(
+                expandedCAPAId === capa.id ? null : capa.id
+              )
+            }
+            title="This Near Miss has horizontal deployments"
+          >
+            <span className="source-id-icon">↗</span>
+            {capa.nearMiss?.caseNumber || "-"}
+          </button>
+        ) : (
+          <strong className="source-reference-id">
+            {capa.nearMiss?.caseNumber || "-"}
+          </strong>
+        )}
+
+        {hasDeployments && (
+          <span className="deployment-linked-dot" />
+        )}
+      </div>
+
+      <div className="source-reference-meta">
+        <small>
+          {capa.nearMiss?.reportType || "Near Miss"}
+        </small>
+
+        {hasDeployments && (
+          <span className="deployment-count">
+            {deploymentCount}{" "}
+            {deploymentCount === 1
+              ? "Deployment"
+              : "Deployments"}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+    return "-";
+  })()}
+</td>
+
 
                           <td>
                             {capa.sourceType === "HORIZONTAL_DEPLOYMENT"
@@ -898,11 +1005,11 @@ export default function CAPAList() {
                                     {capa.parentCapa.nearMiss.incidentPhotos.map((photo, index) => (
                                       <img
                                         key={index}
-                                        src={`http://192.168.11.38:5000/${photo}`}
+                                        src={`http://192.168.1.19:5000/${photo}`}
                                         alt="Incident"
                                         onClick={() =>
                                           window.open(
-                                            `http://192.168.11.38:5000/${photo}`,
+                                            `http://192.168.1.19:5000/${photo}`,
                                             "_blank"
                                           )
                                         }
@@ -925,7 +1032,7 @@ export default function CAPAList() {
                                   {capa.parentCapa.auditInspection.photos.map((photo, index) => {
                                     const url = photo.url.startsWith("http")
                                       ? photo.url
-                                      : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+                                      : `http://192.168.1.19:5000${photo.url.replace(/\\/g, "/")}`;
 
                                     return (
                                       <img
@@ -954,11 +1061,11 @@ export default function CAPAList() {
                                   {capa.nearMiss.incidentPhotos.map((photo, index) => (
                                     <img
                                       key={index}
-                                      src={`http://192.168.11.38:5000/${photo}`}
+                                      src={`http://192.168.1.19:5000/${photo}`}
                                       alt="Incident"
                                       onClick={() =>
                                         window.open(
-                                          `http://192.168.11.38:5000/${photo}`,
+                                          `http://192.168.1.19:5000/${photo}`,
                                           "_blank"
                                         )
                                       }
@@ -982,7 +1089,7 @@ export default function CAPAList() {
                                   {capa.auditInspection.photos.map((photo, index) => {
                                     const url = photo.url.startsWith("http")
                                       ? photo.url
-                                      : `http://192.168.11.38:5000${photo.url.replace(/\\/g, "/")}`;
+                                      : `http://192.168.1.19:5000${photo.url.replace(/\\/g, "/")}`;
 
                                     return (
                                       <img

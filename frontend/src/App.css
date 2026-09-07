@@ -15,26 +15,24 @@ body,
   min-height:100vh;
 }
 
-body{
-  font-family:
-    Inter,
-    "Segoe UI",
-    sans-serif;
+body {
+  font-family: "Satoshi", sans-serif;
 
-  background:#f4f7fb;
+  background: #ffffff;
 
-  color:#0f172a;
+  color: #0f172a;
 
-  overflow-x:hidden;
+  overflow-x: hidden;
 }
 
-a{
-  text-decoration:none;
+a {
+  text-decoration: none;
 }
 
-button{
-  font-family:inherit;
+button {
+  font-family: inherit;
 }
+
 
 /* ==================================
    LAYOUT

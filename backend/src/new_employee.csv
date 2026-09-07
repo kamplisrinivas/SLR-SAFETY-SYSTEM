@@ -1,0 +1,1586 @@
+EmployeeID,EmployeeName,Department,Designation,PersonalEmail,CompanyEmail
+'1,RAJKUMAR    GOEL,MANAGEMENT,MANAGING DIRECTOR,NA,NA
+'4,RAJASHEKARAPPA   M,LEGAL AND LIASIONING ,ASSISTANT GENERAL MANAGER, rajashekar77777@gmail.com,rajashekar@slrm.co.in
+'8,MEHABOOB    PASHA,UTILITY,SENIOR FOREMAN,mehaboobpasha55@gmail.com,mehaboobpasha55@gmail.com
+'13,CHANDAPASHA   .  ,UTILITY,GENERAL MANAGER,chand_soha@rediffmail.com,chand@slrm.co.in
+'14,KRISHNARAO  V GODUGU ,MECHANICAL - SMS,SENIOR DEPUTY GENERAL MANAGER,krishnarao2729@gmail.com,krishnarao@slrm.co.in
+'16,KOTRESH U    .,E AND A - MBF,FOREMAN,ukotresh7@gmail.com,ukotresh7@gmail.com
+'17,IMTIAZ ALI R  HIREHAL,POWER PLANT - OPERATION AND MAINTENANCE,GENERAL MANAGER,ir_hirehal@rediffmail.com,ir_hirehal@slrm.co.in
+'26,SHIVA KUMAR  KATIGI BYADAR,STORES,SENIOR TECHNICIAN GRADE - II,shivakumar52v@gmail.com,shivakumar52v@gmail.com
+'33,VINOD B  S ,MD - OFFICE,DEPUTY GENERAL MANAGER,vinod.shettybdvt@gmail.com,vinodbs@slrm.in
+'34,SHAIK AKRAM  PASHA ,MBF - OPERATION,SENIOR ASSISTANT GENERAL MANAGER,akramnmf@yahoo.com ,akram@slrm.co.in
+'37,LAMBANI THEJYA  NAIK ,UTILITY,ENGINEER,Lambanitejyanaik 1981@gmail.com,Lambanitejyanaik 1981@gmail.com
+'38,DHANYA KUMARA  P ,COMMERCIAL,SENIOR MANAGER,dhanyakumar.patil@gmail.com,dkpatil@slrm.co.in
+'39,VITTAL  JANAI,OCCUPATIONAL HEALTH CENTER,ASSISTANT GENERAL MANAGER,vittaljanai@gmail.com,vittal@slrm.co.in
+'40,B NAGENDRA  SAI VARA,UTILITY,DEPUTY GENERAL MANAGER,nagendrasai80@rediffmail.com,nagendra@slrm.co.in
+'41,HANUMANTHAPPA   A   .,E AND A - POWER PLANT,SENIOR TECHNICIAN GRADE - II,hanumanthb7@gmail.com,hanumanthb7@gmail.com
+'43,SATHYA  NARAYAN G ,MECHANICAL - MBF,MANAGER,gjsatya@gmail.com,gjsatya@gmail.com
+'45,MAHENDRA KUMAR    ,CIVIL,SENIOR SUPERVISOR,mahendra.kumar4084@gmail.com,mahendra.kumar4084@gmail.com
+'49,ASIF   MASOOD,E AND A - POWER PLANT,DEPUTY GENERAL MANAGER,asif@slrm.co.in,asif@slrm.co.in
+'54,ROHIT  H S ,MBF - OPERATION,ASSISTANT GENERAL MANAGER,rohi08@gmail.com ,rohi08@gmail.com 
+'69,SHASHIKUMAR  KALI ,UTILITY,SENIOR TECHNICIAN GRADE I,shashikumarkali69@gmail.com,shashikumarkali69@gmail.com
+'71,SANJAYKUMAR  YADAV ,E AND A - SMS,SENIOR ASSISTANT GENERAL MANAGER,skyadavhsl@gmail.com,sky@slrm.in
+'72,PRABHAT N  PATIL ,MECHANICAL - MBF,MANAGER,prabhat.643@rediffmail.com,prabhat.643@rediffmail.com
+'76,Siddharam Subhas Masali,MARKETING,MANAGER,siddharammasali072@gmail.com,sm@slrm.in
+'78,RAJASHANKAR K  J ,E AND A - POWER PLANT,MANAGER,kjraju019@gmail.com,kjraju019@gmail.com
+'82,RAVI POOJARA    ,E AND A - POWER PLANT,SENIOR TECHNICIAN GRADE I,ravi.poojar.rp@gmail.com,ravi.poojar.rp@gmail.com
+'84,IQBAL AHAMED  K ,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,iqbalk1974@gmail.com,iqbalk1974@gmail.com
+'85,GANESH A  .  ,E AND A - 220 KV MRSS,SENIOR MANAGER,gsjj2010@gmail.com,ganesh@slrm.in
+'86,BASAVARAJA P    .,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR FOREMAN,peddibasavaraj@gmail.com,peddibasavaraj@gmail.com
+'87,K MOUNESH  .  ,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR FOREMAN,mounesh.k1968@gmail.com,mounesh.k1968@gmail.com
+'88,EKBAL     ,MECHANICAL - MBF,SENIOR FOREMAN,ekbaljabeer@gmail.com,ekbaljabeer@gmail.com
+'91,N GOVINDARAJA    .,E AND A - MBF,ENGINEER,govindaraj64641@gmail.com,govindaraj64641@gmail.com
+'92,VIJAY  MAHANTHESH,HORTICULTURE,JUNIOR OFFICER,vijayamantesh8528@gmail.com,vijayamantesh8528@gmail.com
+'93,SINDOGI   HULGAPPA,CIVIL,ASSISTANT,hulugappasindogi@gmail.com,hulugappasindogi@gmail.com
+'95,MANJUNATH     EDIGAR,CIVIL,ASSISTANT,manjunath815209@gmail.com,manjunath815209@gmail.com
+'96,SHESHAPPA   EDIGAR,E AND A - 220 KV MRSS,JUNIOR ASSISTANT,seshappae@gmail.com,seshappae@gmail.com
+'98,L DHANYA NAIK ,FINANCE AND ACCOUNTS,JUNIOR OFFICER,ldnaik11@gmail.com,ldnaik11@gmail.com
+'100,RAGHU SOGI    .,E AND A - MBF,SENIOR TECHNICIAN GRADE - II,raghusogi443@gmail.com,raghusogi443@gmail.com
+'101,BASAVARAJA   K B ,MECHANICAL - MBF,SENIOR TECHNICIAN,basavakb7373@gmail.com,basavakb7373@gmail.com
+'108,RAGHAVENDRA  P RAO,POWER PLANT - OPERATION AND MAINTENANCE,FOREMAN,raghu151280@gmail.com,raghu151280@gmail.com
+'109,GANGADHARAIAH D  H M,POWER PLANT - OPERATION AND MAINTENANCE,FOREMAN,gangadharahm10@gmail.com,gangadharahm10@gmail.com
+'111,ANJANESH   ELIGER,MECHANICAL - MBF,FOREMAN,anjineshe@gmail.com,anjineshe@gmail.com
+'113,DWARAKA  B   .,MBF - OPERATION,DEPUTY MANAGER,dwarakab1979@gmail.com,dwarakab1979@gmail.com
+'115,KURBARA KALINGAPPA    .,E AND A - MBF,SENIOR FOREMAN,kalingappasgp@gmail.com,kalingappasgp@gmail.com
+'119,GIREESHA BABU  B ,MBF - OPERATION,DEPUTY MANAGER,bgirishbabu66@gmail.com,bgirishbabu66@gmail.com
+'120,CHINNAPPA   .  ,MBF - OPERATION,SENIOR FOREMAN GRADE  I,chinnappakaradi@gmail.com,chinnappakaradi@gmail.com
+'121,MANJUNATHA K  .  ,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,manjunathk091@gmail.com ,manjunathk091@gmail.com 
+'122,MAHAMED     .,MECHANICAL - SINTER PLANT,DEPUTY MANAGER,mohammed07030@gmail.com,mohammed07030@gmail.com
+'123,SATHEESHA S  P ,MBF - OPERATION,MANAGER,spsathish79@gmail.com,sampath.kumar@slrm.in
+'125,BANKA VENKATA  NAGARJUNA ,E AND A - POWER PLANT,ASSISTANT MANAGER,nagarjuna.bvn@gmail.com,nagarjuna.bvn@gmail.com
+'127,EDWARD NITIN  S ,MBF - OPERATION,MANAGER,edward.nitin@gmail.com,edward.nitin@gmail.com
+'128,ASHOK KUMAR  RAUTO ,MBF - OPERATION,SENIOR FOREMAN GRADE  I,ashoknikhil1980@gmail.com,ashoknikhil1980@gmail.com
+'133,BASAVARAJA  C   ,MECHANICAL - MBF,SENIOR TECHNICIAN GRADE - II,basavarajrajc@gmail.com,basavarajrajc@gmail.com
+'135,PRABHU  G   ,E AND A - 66 KV MRSS,ASSISTANT MANAGER,prabhugmh@gmail.com,prabhugmh@gmail.com
+'137,MALLIKARJUNA   C S,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,csmallu@gmail.com,csmallu@gmail.com
+'142,BASAVARAJA R    .,MBF - OPERATION,FOREMAN,basavaraj440@gmail.com,basavaraj440@gmail.com
+'144,ANILKUMAR     PATIL,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR TECHNICIAN GRADE - I,anilpatil.slrm@gmail.com,anilpatil.slrm@gmail.com
+'146,BABU K  S ,QA AND QC,MANAGER,babusavant1972@gmail.com,babusavant1972@gmail.com
+'147,RAMESH B    ,E AND A - POWER PLANT,ASSISTANT MANAGER,rameshbhovi86@gmail.com,rameshbhovi86@gmail.com
+'148,EMMAL MADHU  KUMAR ,MBF - OPERATION,SENIOR OPERATOR GRADE - II,emmalmadhukumar@gmail.com,emmalmadhukumar@gmail.com
+'151,SURESH P    .,POWER PLANT - OPERATION AND MAINTENANCE,ASSISTANT GENERAL MANAGER,suresh.p7227@gmail.com,sureshp@slrm.in
+'152,B MANJUNATH    ,MBF - OPERATION,ASSISTANT MANAGER,manju5257@rediff.com,manju5257@rediff.com
+'158,FAYAZ AHAMMED    ,UTILITY,SENIOR ENGINEER,fayaz.shahapur@gmail.com,fayaz.shahapur@gmail.com
+'163,MALLESHA L  .  ,UTILITY,SENIOR ENGINEER,malleshnayak.l1234@gmail.com,malleshnayak.l1234@gmail.com
+'173,LAKSHMAN M  .  ,MBF - OPERATION,SENIOR TECHNICIAN GRADE I,Mlaxmana173@gmail.com,Mlaxmana173@gmail.com
+'176,AKSHAY     BISWAL,MBF - OPERATION,SENIOR OPERATOR,akshaybiswal.176@gmail.com,akshaybiswal.176@gmail.com
+'177,SREENIVAS PRASANNA  K S,COMMERCIAL,SENIOR OFFICER,Kssosgp@gmail.com,kssp@slrm.in
+'181,SHEKHARAPPA   VADAGERI,E AND A - POWER PLANT,SENIOR MANAGER,shekarappacv@gmail.com,shekarappacv@gmail.com
+'186,RAGHAVENDRA   PRASAD R ,E AND A - MBF,FOREMAN,rrp1862012@gmail.com,rrp1862012@gmail.com
+'189,RAGHAVENDRA   K,E AND A - SINTER PLANT,SENIOR ASSISTANT GENERAL MANAGER,raghu.uhr@gmail.com,raghu@slrm.in
+'190,RAMAPPA S  S,MECHANICAL - MBF,SENIOR TECHNICIAN,ramappas20@gmail.com,ramappas20@gmail.com
+'191,VIJAYKUMAR  A PATIL ,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR ASSISTANT GENERAL MANAGER,vijaykp76@gmail.com,vijayp@slrm.co.in
+'192,SHANTHAKUMAR    ,QA AND QC,ASSISTANT,shanthkumarslrm@gmail.com,shanthkumarslrm@gmail.com
+'194,SHAKILULLA  RAHIMAN H ,BULK RAW MATERIAL,ASSISTANT GENERAL MANAGER,hs_rehman24@yahoo.in,raheman@slrm.in
+'196,GUDDU KUMAR    ,MBF - OPERATION,SENIOR TECHNICIAN GRADE - I,guddukumargupta55@gmail.com,guddukumargupta55@gmail.com
+'197,BABAJI   NAYAK,MBF - OPERATION,SENIOR OPERATOR,babajinayak197@gmail.com,babajinayak197@gmail.com
+'199,RABINDRA   PADIARY,MBF - OPERATION,SENIOR OPERATOR,ravindrapadiary@gmail.com,ravindrapadiary@gmail.com
+'200,RASHMIRAJAN   MALLIC,MBF - OPERATION,SENIOR TECHNICIAN GRADE - I,rashmi ranjan mallik 34@gmail.com,rashmi ranjan mallik 34@gmail.com
+'205,PRAKASH   NAIK,OCCUPATIONAL HEALTH CENTER,SENIOR OFFICER,Prakashnaiksh@gmail.com,Prakashnaiksh@gmail.com
+'209,ASIF   H,UTILITY,DEPUTY MANAGER,asif.mnh@gmail.com,asif.mnh@gmail.com
+'212,CHATTU PADU  YADAV ,MBF - OPERATION,SENIOR OPERATOR,chattuyadav66@yahoo.com,chattuyadav66@yahoo.com
+'214,SRINIVASALU  KOLLURU,MBF - OPERATION,SENIOR TECHNICIAN GRADE - II,kollurusrinivasulu1975@gmail.com,kollurusrinivasulu1975@gmail.com
+'219,VIJAYAKUMAR G  S ,E AND A - MBF,SENIOR DEPUTY GENERAL MANAGER,viju1974.vk@gmail.com,gsv@slrm.co.in
+'221,ARASIKERE   UMESHA,QA AND QC,DEPUTY MANAGER,ummiumesh27@gmail.com,ummiumesh27@gmail.com
+'223,NIDUGURTHI     RAMAPPA,STORES,TECHNICIAN,NADUGURTI@GMAIL.COM,NADUGURTI@GMAIL.COM
+'225,SANDUR   PARASAPPA,STORES,SENIOR OPERATOR,SANDURPARASAPPA@GMAIL.COM,SANDURPARASAPPA@GMAIL.COM
+'227,T  MANJUNATH,MARKETING,SENIOR ASSISTANT,manjunathatmanju699@gmail.com,manjunathatmanju699@gmail.com
+'228,VASTRAD  KOTRESH,QA AND QC,MULTIPLE ASSISTANT,,
+'229,TALAWAR   PARUSHURAMA,MBF - OPERATION,SENIOR SUPERVISOR GRADE - II,parashuram.mmh86@gmail.com,parashuram.mmh86@gmail.com
+'230,BASAVARAJA   PATRADA,STORES,WEIGH BRIDGE - OPERATOR,brajapatrda@gmail.com,brajapatrda@gmail.com
+'236,UDAY KUMAR  AKKASALIGAR J,SINTER PLANT - OPERATION,SENIOR ENGINEER,udaykumarja2009@gmail.com,udaykumarja2009@gmail.com
+'237,PRABHAYYA     .,E AND A - SINTER PLANT,FOREMAN,prabhuem237kpl@gmail.com,prabhuem237kpl@gmail.com
+'242,THIMMAPPPA K    .,SINTER PLANT - OPERATION,ASSISTANT MANAGER,thimmappa42k@gmail.com,Sinter@slr.in
+'243,VASANTH RAJ  Y ,MECHANICAL - MBF,FOREMAN,Vasanthr1211@gmail.com ,Vasanthr1211@gmail.com
+'244,PRATAP     REDDY,MARKETING,ASSISTANT MANAGER,jpratapsuma@gmail.com,pratap@slrm.in
+'245,AJJAPPA CHARY  K ,E AND A - MBF,SENIOR FOREMAN,anjappa_achari@rediffmail.com,slrmajjappaachari@gmail.com
+'247,VAMMARI   KARIYAPPA,QA AND QC,SENIOR ASSISTANT,vammarikariyappa247@gmail.com,vammarikariyappa247@gmail.com
+'248,ANANDA N    ,UTILITY,ASSISTANT GENERAL MANAGER,niralli1842@gmail.com,anand@slrm.in
+'254,RAJEE     V,FINANCE AND ACCOUNTS,DEPUTY MANAGER,rajeehbh@gmail.com,rajee@slrm.in
+'257,HANAMESHI DEEPALI    .,QA AND QC,ASSISTANT,hgdeepali@gmail.com,hgdeepali@gmail.com
+'258,BASAVARAJ KUDRI    .,E AND A - MBF,SENIOR TECHNICIAN GRADE - II,kuduribasuva1991@gmail.com,kuduribasuva1991@gmail.com
+'259,CHANNABASAPPA N    .,E AND A - CMD,SENIOR TECHNICIAN GRADE - II,channak8393@gmail.com,channak8393@gmail.com
+'260,SOMAPPA D    .,MECHANICAL - MBF,SENIOR ASSISTANT GENERAL MANAGER,dsomappa1974@gmail.com,somappad@slrm.in
+'263,PANDURANGA   GOWLERA,MIS AND IT,SENIOR TECHNICIAN GRADE - II,Panduranga351@gmail.com,Panduranga351@gmail.com
+'264,MOHIT KUMAR    .,POWER PLANT - OPERATION AND MAINTENANCE,FOREMAN,mohit.198662@gmail.com,mohit.198662@gmail.com
+'268,MANJUNATHA  CHOUTAGI,E AND A - CMD,SENIOR TECHNICIAN GRADE I,manjumanjuc268@gmail.com,manjumanjuc268@gmail.com
+'269,SRIKANTH  GOPALE,E AND A - CMD,SENIOR TECHNICIAN,gopalesrikanth@gmail.com,gopalesrikanth@gmail.com
+'270,GANESHA  PATRADA,E AND A - CMD,SENIOR TECHNICIAN GRADE - II,ganesh95911@gmail.com,ganesh95911@gmail.com
+'271,MANJUNATHA   SOGI,UTILITY,SENIOR TECHNICIAN GRADE I,manjusogi271@gmail.com,manjusogi271@gmail.com
+'273,HANUMANTHAPPA    V,UTILITY,SENIOR TECHNICIAN,hanumantha273@gmail.com,hanumantha273@gmail.com
+'274,SHANKARA   L,PRODUCTION PLANNING AND CONTROL,OFFICER,s.shankara274@gmail.com,s.shankara274@gmail.com
+'277,MALLIKARJUN   DASAPUR,SINTER PLANT - OPERATION,ASSISTANT MANAGER,mallikarjund834@gmail.com,mallikarjund834@gmail.com
+'278,HARIYAMMANAVARA  RAMESHA,QA AND QC,ASSISTANT,rameshdruva75@gmail.com,rameshdruva75@gmail.com
+'279,T BASAVARAJ    .,QA AND QC,JUNIOR ASSISTANT,talvarabasavaraj1983@gmail.com,talvarabasavaraj1983@gmail.com
+'280,BARAMAPPA D    ,MECHANICAL - MBF,SENIOR TECHNICIAN,barmappaslr@gmail.com,barmappaslr@gmail.com
+'281,GURUBASAVARAJAIAH  A M ,SINTER PLANT - OPERATION,ASSISTANT MANAGER,rajusanpoli@gmail.com,rajusanpoli@gmail.com
+'286,NAVEEN K    K,MBF - OPERATION,DEPUTY GENERAL MANAGER,naveen.g.krishna@gmail.com,naveenk@slrm.in
+'287,CHANDANKUMAR  SINHA ,MBF - OPERATION,SENIOR TECHNICIAN GRADE - II,csinha561@gmail.com,csinha561@gmail.com
+'288,KUMAR  SAURABH SRIVASTAV ,MBF - OPERATION,SENIOR TECHNICIAN GRADE - II,kssrivastava1989@gmail.com,kssrivastava1989@gmail.com
+'289,THIRTHO   DURGA,MBF - OPERATION,SENIOR OPERATOR GRADE - I,durgathirtha@gmail.com,durgathirtha@gmail.com
+'293,GOPAL  T   ,QA AND QC,MANAGER,gopaltukka@gmail.com,gopaltukka@slrm.in
+'294,VIKRAMPERKA    .,SINTER PLANT - OPERATION,DEPUTY MANAGER,vikram.p112233@gmail.com,vikram.p112233@gmail.com
+'297,BASAVARAJA  BANNIKALLU,E AND A - CMD,SENIOR TECHNICIAN,basavarajbannikal1992@gmail.com,basavarajbannikal1992@gmail.com
+'302,VENKOBA     ,INDIRECT TAXES,MANAGER,Venkoba@slrm.in,venkoba@slrm.in
+'306,PRABHAKAR   DIXIT,FINANCE AND ACCOUNTS,MANAGER,dixithpt@gmail.com,dixit@slrm.in
+'311,ASHWATHANARAYANA   SHETTY,SECURITY,SENIOR SUPERVISOR,shalini7673@gmail.com,shalini7673@gmail.com
+'312,J MANJUNATHA   .,SECURITY,SUPERVISOR,manjukalyani312@gmail.com,manjukalyani312@gmail.com
+'313,BASAVARAJA   AMBIGARA,SECURITY,SUPERVISOR,,
+'323,SIDDESH   BASAPURADA,MECHANICAL - MBF,SENIOR ENGINEER,siddeshb193@gmail.com,siddeshb193@gmail.com
+'330,SRIDHAR   P,E AND A - SINTER PLANT,SENIOR TECHNICIAN GRADE I,Sridhard330@gmail.com,Sridhard330@gmail.com
+'334,KRIPA  SHANKER PRASAD ,MBF - OPERATION,SENIOR FOREMAN GRADE  I,kripashankar.20@rediffmail.com,kripashankar.20@rediffmail.com
+'335,HANUMANTHARAO   C,PRODUCTION PLANNING AND CONTROL,SENIOR OFFICER,hanumantharaosan@gmail.com,hanumantharaosan@gmail.com
+'336,RAMESHA   A,STORES,JUNIOR OFFICER,ramesh.sdr0875@gmail.com,ramesh.sdr0875@gmail.com
+'337,SALEEM     .,MARKETING,OFFICER,Saleem0983899@gmail ,saleem09483899@gmail.com 
+'340,MUGAIAH Y  M ,E AND A - SINTER PLANT,SENIOR TECHNICIAN GRADE - I,Mugaiahym@gmail.com,Mugaiahym@gmail.com
+'343,ANEMAVUTARA  MEHABOOB BASHA ,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN GRADE - II,Mehaboobslr343@gmail.com,Mehaboobslr343@ Gmail.com
+'345,MADIVALARA    SHRIDHARA,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR TECHNICIAN,shridharamadival345@gmail.com,shridharamadival345@gmail.com
+'351,PAPA RAO  T ,MBF - OPERATION,SENIOR OPERATOR,paparaot351@gmail.com,paparaot576@gmail.com
+'356,PRAWIN KUMAR    ,SECURITY,ASSISTANT SUPERVISOR,Prawinkumar1978@gmail.com,Prawinkumar1978@gmail.com
+'366,MARULESHAPPA  K S ,POWER PLANT - OPERATION AND MAINTENANCE,MANAGER,maruleshks73@gmail.com ,slrmpp@slrm.in
+'369,KADTH RAMJANI  MAHAMAD SHAFIK,SECURITY,SENIOR ENGINEER,kadth.shafik@gmail.com,kadth.shafik@gmail.com
+'377,ABHIJIT ROY    ,E AND A - 66 KV MRSS,ENGINEER,abhijitroy095@gmail.com,abhijitroy095@gmail.com
+'381,MADHUSUDHANA E    ,OCCUPATIONAL HEALTH CENTER,SENIOR OFFICER,madhusudhaneranna@gmail.com,madhusudhaneranna@gmail.com
+'382,BALAPURA   MARUTHI,STORES,JUNIOR OFFICER,maruthibalapur@gmail.com,maruthibalapur@gmail.com
+'384,VINAYAKA K    .,SAFETY AND ENVIRONMENT,OFFICE ASSISTANT,Vinaykiccha753,Vinaykiccha753
+'386,MANJUNATHA K    .,MBF - OPERATION,SENIOR TECHNICIAN,manjuramhs386@gmail.com,manjuramhs386@gmail.com
+'389,AMBARESH K    ,HORTICULTURE,JUNIOR ASSISTANT,,
+'400,KUMBARGERI PAKRUDDIN    ,PRODUCTION PLANNING AND CONTROL,TECHNICIAN,pakuruhaseena@gmail.com,pakuruhaseena@gmail.com
+'410,NAGARAJA  C   ,UTILITY,SENIOR TECHNICIAN,nagarajc410@gmail.com,nagarajc410@gmail.com
+'411,SHIVAKUMAR    HIREMATHADA,E AND A - POWER PLANT,ASSISTANT MANAGER,shivakumarhm1988@gmail.com,shivakumarhm1988@gmail.com
+'412,MALLESHAPPA K   .,STORES,JUNIOR ASSISTANT,kmalleshappa8@gmail.com,kmalleshappa8@gmail.com
+'413,MALLIKARJUNA   V,HR AND ADMIN,DEPUTY MANAGER,mallik010680@gmail.com,hr_mallikarjuna@slrm.in
+'417,AMBRESHA   CHATHRADHALLI,MECHANICAL - MBF,TECHNICIAN,Ambreshslr417@gmail.com,Ambreshslr417@gmail.com
+'421,TALAWARA   VASANTHA,BULK RAW MATERIAL,ASSISTANT MANAGER,tvasanth99@gmail.com,tvasanth99@gmail.com
+'423,LINGARAJ N  KEMPANNAVAR ,MECHANICAL - MBF,DEPUTY MANAGER,lingaraj149@gmail.com,lingaraj149@gmail.com
+'424,NAGARAJA    J,MECHANICAL - MBF,DEPUTY MANAGER,Nagarajjelly@gmail.com,Mech@slrm.co.in
+'437,MALLIKARJUNA A    .,MARKETING,DEPUTY MANAGER,mallikarjuna.ambali@gmail.com,mallikarjuna.ambali@gmail.com
+'438,DILEEP PRABHAKAR  SAGAR ,FINANCE AND ACCOUNTS,SENIOR MANAGER,dileepsagar07@yahoo.co.in,slrmincometax@slrm.in
+'444,S HULUGAPPA    ,SMS - OPERATION,ASSISTANT,,
+'449,MUJAHID MUSTAFA    ,BULK RAW MATERIAL,ASSISTANT MANAGER,mujahidkb@gmail.com,mujahidkb@gmail.com
+'452,RAMALI C    .,STORES,SENIOR OPERATOR,prajju131@gmail.com,prajju131@gmail.com
+'454,NIRANJANA   O,COMMERCIAL,ENGINEER,niru024@gmail.com,niranjan@slrm.in
+'455,RANJEET KUMAR  YADAV ,MECHANICAL - SMS,ASSISTANT MANAGER,ranjeety31@gmail.com,ranjeety31@gmail.com
+'457,DURAGAPPA M    ,QA AND QC,JUNIOR ASSISTANT,matidurgappa29@gmail.com,matidurgappa29@gmail.com
+'458,NAGARAJA EDIGARA    .,STORES,ASSISTANT,enagaraja258@gmail.com,enagaraja258@gmail.com
+'460,BABUSAHEB B    .,STORES,SENIOR ASSISTANT,ansarbabu71@gmail.com,ansarbabu71@gmail.com
+'462,RAGHAVENDRACHAR B    .,SECURITY,SENIOR OFFICER,raghukb.hpt@gmail.com,raghukb.hpt@gmail.com
+'469,VENKATESHA M    ,MECHANICAL - SINTER PLANT,ASSISTANT MANAGER,venkatesh.madivala@gmail.com,venkatesh.madivala@gmail.com
+'470,KADEMANI PRASHANTHA  P  ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE I,kphugalur88@gmail.com,kphugalur88@gmail.com
+'471,ASIF B  M ,UTILITY,DEPUTY MANAGER,asif.bm40@gmail.com,asif.bm40@gmail.com
+'478,GONISWAMY   KITNUR,E AND A - MBF,SENIOR TECHNICIAN GRADE - I,Slrgoniswamy@gmail.com,Slrgoniswamy@gmail.com
+'479,VASANTARAO     .,E AND A - SINTER PLANT,SENIOR TECHNICIAN GRADE - II,Vasantarao8845@gmail.com,vasantarao8845@gmail.com
+'484,SANTOSH KUMAR  REDDY G,MBF - OPERATION,ASSISTANT MANAGER,santu3137@gmail.com,santu3137@gmail.com
+'496,ANIL KUMAR  AMAR ,MBF - OPERATION,SENIOR OPERATOR GRADE - II,anilkumar.bksc4@gmail.com,anilkumar.bksc4@gmail.com
+'498,SIKANDAR B    .,STORES,JUNIOR ASSISTANT,sikkogf@gmail.com,sikkogf@gmail.com
+'500,RAGHAVENDRA M    ,COMMERCIAL,DEPUTY MANAGER,r.manthan@yahoo.co.on,raghavendra@slrm.in
+'501,RATHOD     JAYSUKHBHAI,SINTER PLANT - OPERATION,ASSISTANT MANAGER,rathodjaysukh421@gmail.com,rathodjaysukh421@gmail.com
+'502,SUDHINDRA     B,FINANCE AND ACCOUNTS,ASSISTANT MANAGER,sudhi583121@gmail.com,sudhi@slrm.in
+'504,MOHAMMED HUSSAIN  S ,E AND A - 66 KV MRSS,SENIOR ENGINEER,mdhussain0042@gmail.com,mdhussain0042@gmail.com
+'506,GABU ARVINDBHAI  FULAJIBHAI ,SINTER PLANT - OPERATION,DEPUTY MANAGER,arvind.gabu@gmail.com,arvind.gabu@gmail.com
+'508,MALLIKARJUN S  KOUJALGI ,SMS - OPERATION,SENIOR MANAGER,Koujalgi1@gmail.com ,mskoujalgi@slrm.in
+'512,KRISHNA CHANDRA  GOUDA ,SECURITY,OFFICER,Krishnachandragouda@gmail.com,Krishnachandragouda@gmail.com
+'521,HANUMANTH  APPA ,MBF - OPERATION,SENIOR TECHNICIAN,hanumanth.c521@gmail.com,hanumanth.c521@gmail.com
+'522,SAGIPOGU NAGARAJU    .,POWER PLANT - OPERATION AND MAINTENANCE,ASSISTANT FOREMAN,spgnagaraju03@gmail.com,spgnagaraju03@gmail.com
+'524,DATTATHREYA   .  ,MIS AND IT,SENIOR TECHNICIAN,duttathreya@gmail.com,duttathreya@gmail.com
+'534,JAGANATHA C    .,QA AND QC,CHEMIST,jaganathc56@yahoo.com,jaganathc56@yahoo.com
+'539,SIDDANA GOWDA    ,MBF - OPERATION,SENIOR OPERATOR,siddannagouda.539@gmail.com,siddannagouda.539@gmail.com
+'540,NAGAPPA M    ,E AND A - SINTER PLANT,SENIOR FOREMAN,Nagappa76.matagatti@gamil.com ,Nagappa76.matagatti@gamil.com 
+'542,SANDEEP S  G ,MBF - OPERATION,DEPUTY MANAGER,sandeepsg12345@gmail.com,sandeepsg12345@gmail.com
+'544,MANJUNATH     GOULERU,MARKETING,SENIOR ASSISTANT,Manjunathgouler@1991gmali.com,Manjunathgouler@1991gmail.com
+'546,GANGAMMA A  P ,STORES,ASSISTANT,gangammaap89@gmail.com,gangammaap89@gmail.com
+'550,SHAIK AZHARUDDIN    .,PRODUCTION PLANNING AND CONTROL,ASSISTANT MANAGER,azharuddin301@rediffmail.com,azharuddin301@rediffmail.com
+'558,KRISHNAKUMAR     G,E AND A - SMS,MANAGER,er.krishnakumarg@gmail.com,krishnakumar.g@slrm.in
+'561,YAMANURAPPA   HAMPINAKATTE,E AND A - CMD,SENIOR TECHNICIAN,yamnurahk2578@gmail.com,yamanurahk2578@gmail.com
+'564,JEELAN BASHA  S ,FINANCE AND ACCOUNTS,DEPUTY MANAGER,bashas419@gmail.com,jeelan@slrm.in
+'565,HULMANI SHIVARAJA    ,E AND A - POWER PLANT,ASSISTANT MANAGER,shivuhulman@gmail.com,shivuhulman@gmail.com
+'566,RAVINDRA C  JOSHI ,MD - OFFICE,ASSISTANT MANAGER,Joshi.ravi1990@gmail.com,ravi.joshi@slrm.in
+'567,GANESHAPPA H  PATIL ,MECHANICAL - MBF,SENIOR DEPUTY GENERAL MANAGER,ganeshpatil@slrm.in,ganeshpatil@slrm.in
+'569,VIVEK KUMAR    ,SECURITY,SENIOR SUPERVISOR,vivekanju11@gmail.com,vivekanju11@gmail.com
+'575,ARJUN YADAV    ,MECHANICAL - SINTER PLANT,ASSISTANT FOREMAN,arjunslr575@gmail.com,arjunslr575@gmail.com
+'578,SATISH     ,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN GRADE - II,satishmmudhol578@gmail.com,satishmmudhol578@gmail.com
+'579,SHIVAGENI     ,MECHANICAL - SINTER PLANT,FOREMAN,putta3535@gmail.com,putta3535@gmail.com
+'587,RAJAT  GOEL,MANAGEMENT,DIRECTOR,mailtorajatgoel@yahoo.co.in,rajatgoel@slrm.in
+'591,ASHIT KUMAR  BOSE ,FINANCE AND ACCOUNTS,SENIOR MANAGER,ashitkumarbose@yahoo.com,ashitbose@slrm.in
+'592,SHEKHARA GOWDA    ,MBF - OPERATION,SENIOR OPERATOR,shekargouda-69@yahoo.com,shekargouda-69@yahoo.com
+'604,HANUMANTHAPPA H    .,STORES,JUNIOR TECHNICIAN,hanuraj125@gmail.com,hanuraj125@gmail.com
+'605,CHHUTANI SHYAM  KIMAT ,E AND A - INSTRUMATION LAB,SENIOR MANAGER,shyamchhutani@gmail.com,shyamkc@slrm.in
+'609,SURAJ JADHAV    ,SECURITY,JUNIOR OFFICER,Suraj.j1506@gmail.com,Suraj.j1506@gmail.com
+'612,PRAVEEN KUMAR  .  ,MIS AND IT,DEPUTY MANAGER,Praveenspatil14@gmail.com ,pspatil@slrm.in
+'614,ARAVINDA T  K ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE I,arvindtk614@gmail.com,arvindtk614@gmail.com
+'630,GUTHURU   PAMPAPATHI,MECHANICAL - CRANE,DEPUTY MANAGER,guthuru12@gmail.com,guthuru12@gmail.com
+'634,CHITRAGARA     PRASAD,UTILITY,SENIOR ENGINEER,prasadchitragar@gmail.com,prasadchitragar@gmail.com
+'642,THULACHYA  NAIK L M,E AND A - CMD,SENIOR TECHNICIAN GRADE - II,lmt naik@gmail.com,lmt naik@gmail.com
+'646,GURUBASAVARAJ   N ,E AND A - MBF,SENIOR TECHNICIAN GRADE - I,Gurubasavaraj2525@Gmail.com mom,Gurubasavaraj2525@Gmail.com mom
+'648,VEERAIAH   SWAMY,E AND A - MBF,ASSISTANT FOREMAN,88veeru@gmail.com,88veeru@gmail.com
+'650,AMARESHA K   K,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,amareshakuntoji@gmail.com,amareshakuntoji@gmail.com
+'653,VENKATESH TALAVARA    ,RMS - OPERATION,SENIOR TECHNICIAN,venkatesha2719@gmail.com,venkatesha2719@gmail.com
+'654,RAMESH   .  ,SMS - OPERATION,ASSISTANT GENERAL MANAGER,rameshtk1110@gmail.com ,rameshkoppal@slrm.in
+'656,RAGHU A    ,E AND A - 220 KV MRSS,DEPUTY MANAGER,raghuraj2009@gmail.com,raghuraj2009@gmail.com
+'663,GURURAJ G  B ,STORES,SENIOR ENGINEER,gururajagudekoti77@gmail.com,gururajagudekoti77@gmail.com
+'669,MANILAL SHARMA    ,SECURITY,OFFICER,manilalsharma5@gmail.com,manilalsharma5@gmail.com
+'671,MADIVALA RAMESHA    .,PRODUCTION PLANNING AND CONTROL,OFFICER,rameshmktg671@gmail.com,rameshmktg671@gmail.com
+'673,RAVI KUMAR  K ,E AND A - SMS,SENIOR ASSISTANT GENERAL MANAGER,Kavuri.ravi@rediffmail.com,ravikumar.k@slrm.in
+'677,SHAIK MOHAMED  SADIQ ,E AND A - MBF,ASSISTANT MANAGER,smdsadiq.bitm@gmail.com,smdsadiq.bitm@gmail.com
+'678,MANJUNATH BALE    .,E AND A - MBF,SENIOR FOREMAN,manjunathbale6@gmail.com,manjunathbale6@gmail.com
+'679,ASHOK B  BASHETTY ,COMMERCIAL,SENIOR DEPUTY GENERAL MANAGER,ashokbashetty@gmail.com,ashokb@slrm.in
+'680,KURAUBAR DODDA  BASAVARAJ ,HORTICULTURE,JUNIOR ASSISTANT,basavaraja8152@gmail.com,basavaraja8152@gmail.com
+'690,HULUGAPPA D    ,UTILITY,SENIOR TECHNICIAN GRADE - II,hulugappad1@gmail.com,hulugappad1@gmail.com
+'691,NAGABUSHNA     ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE - II,nagabushanhiremat@gmail.com,nagabushan2931984@gimel.com
+'692,MANJUNATH     .,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE - II,Manjunathmudagal@gmail.com,Manjunathmudagal@gmail.com
+'698,B V  VEERABHADHRA GOUDA,SMS - OPERATION,SENIOR OPERATOR,bv.gouda698@gmail.com,bv.gouda698@gmail.com
+'699,MEGHARAJ S    .,MECHANICAL - SMS,SENIOR TECHNICIAN,megharajas1985@gmail.com,megharajas1985@gmail.com
+'702,PHAKEERAPPA     ,MECHANICAL - SMS,SENIOR TECHNICIAN,phakeerappag76@gmail.com,phakeerappag76@gmail.com
+'704,SHARANAMURTI     ,MECHANICAL - CRANE,ASSISTANT FOREMAN,sharanamuruthi704@gmail.com,sharanamuruthi704@gmail.com
+'705,RAVI D  R ,MECHANICAL - MBF,SENIOR MANAGER,ravidr2003@gmail.com,ravidr2003@gmail.com
+'707,SATHISHA BABU  M R,E AND A - SMS,ASSISTANT GENERAL MANAGER,sathish.kogunde@gmail.com,sathisha.babu@slrm.in
+'710,NAGESHA BANGARI    ,E AND A - CMD,TECHNICIAN,bnagesh213@gmail.com,bnagesh213@gmail.com
+'711,SHARANAPPA AMBIGER    ,MECHANICAL - SMS,SENIOR TECHNICIAN,ambiger1990@gmail.com,ambiger1990@gmail.com
+'712,KALYANI     .,SECURITY,SUPERVISOR,jyothikakalyani28@gmail.com,jyothikakalyani28@gmail.com
+'713,BASAVARAJ N    .,MIS AND IT,SENIOR ENGINEER,basu486@gmail.com,basu486@gmail.com
+'714,HANUMANAGOUDA   .  ,SMS - OPERATION,SENIOR TECHNICIAN GRADE I,hanumanagouda9876@gmail.com,hanumanagouda9876@gmail.com
+'717,RAVIKUMAR JADHAV    .,E AND A - SMS,SENIOR DEPUTY GENERAL MANAGER,jadhavrss@yahoo.co.in,ravijadhav@slrm.in
+'728,SREENIVASA     U,MARKETING,SENIOR ASSISTANT,deepakseenu79@gmail.com,deepakseenu79@gmail.com
+'731,HANUMANTAPPA KATIGI    .,SMS - OPERATION,FOREMAN,hanumanthak71@gmail.com,hanumanthak71@gmail.com
+'732,Sandeep  Kumar,FINANCE AND ACCOUNTS,SENIOR ASSISTANT,sandeepraja193@gmail.com,sandeepraja193@gmail.com
+'737,BHEEMAPPA     ,SMS - OPERATION,SENIOR TECHNICIAN GRADE I,bheemappapujar737@gmail.com,bheemappapujar737@gmail.com
+'738,MAHESH GOVINDAPPA  MUDLAPUR ,SMS - OPERATION,SENIOR TECHNICIAN,maheshgovindappa738@gmail.com,maheshgovindappa738@gmail.com
+'740,MARUTI   .,E AND A - SMS,SENIOR TECHNICIAN,marutiby15@gmail.com,marutiby15@gmail.com
+'742,VEERESH K    .,SMS - OPERATION,MANAGER,veereshakammar@gmail.com,veereshakammar@gmail.com
+'744,CHANNABASAVA     .,RMS - OPERATION,DEPUTY MANAGER,indian.chinnu@gmail.com,indian.chinnu@gmail.com
+'745,SHANMUKHAPPA BAVI    .,MECHANICAL - SINTER PLANT,SENIOR ENGINEER,Shanmukha.bavi@gmail.com,Shanmukha.bavi@gmail.com
+'746,Basawaraj    M Chakure,MECHANICAL - SMS,SENIOR ASSISTANT GENERAL MANAGER,bmchaks@yahoo.co.in,bmc@slrm.in
+'748,PRASANNA KUMAR  T M,SMS - OPERATION,SENIOR MANAGER,prasanna3117@gmail.com,prasanna3117@gmail.com
+'752,BANGLI   PRAVEENKUMARA,E AND A - SMS,SENIOR TECHNICIAN,praveekumar.b94@gmail.com,praveekumar.b94@gmail.com
+'756,ARUNA   MARATI,E AND A - SMS,SENIOR TECHNICIAN,rarunkumar756@gmail.com,rarunkumar756@gmail.com
+'757,KALAKERI   MALLAPPA,E AND A - SMS,SENIOR TECHNICIAN GRADE - II,mallappak8@gmail.com,mallappak8@gmail.com
+'758,PRAVEEN KUMAR  HOSPET ,E AND A - SMS,FOREMAN,praveenkumarhospet@gmail.com,praveenkumarhospet@gmail.com
+'761,KUMAR S    ,QA AND QC,SENIOR CHEMIST,wesley2mk@gmail.com,wesley2mk@gmail.com
+'769,ISSAC PRABHUDAS  EDA ,SMS - OPERATION,SENIOR TECHNICIAN,isaaceda769@gmail.com,isaaceda769@gmail.com
+'773,PRASAD UDAY  HALGEKAR ,E AND A - RMS,ASSISTANT GENERAL MANAGER,prasad1685@gmail.com,prasadhalgekar@slrm.in
+'778,GANGADHARAPPA B    .,MECHANICAL - SMS,SENIOR FITTER,gangadharab482@gmail.com,gangadharab482@gmail.com
+'779,RUDRAPPA     ,MECHANICAL - SMS,TECHNICIAN,rudrappag1988@gmail.com,rudrappag1988@gmail.com
+'780,RUDRAGOUDA     ,MECHANICAL - CRANE,SENIOR FITTER,rudragoudapatil780@gmail.com,rudragoudapatil780@gmail.com
+'784,SHARANABASAPPA     ,MECHANICAL - SMS,SENIOR TECHNICIAN,sharanabasappa784@gmail.com,sharanabasappa784@gmail.com
+'786,SANTHOSH KUMAR    ,MECHANICAL - SMS,SENIOR FITTER GRADE - II,santoshkumarseeba@gmail.com,santoshkumarseeba@gmail.com
+'788,MALLIKARJUNA  PATRADA,MECHANICAL - SMS,SENIOR ENGINEER,Mallip39@gmail.com,Mallip39@gmail.com
+'791,NAVEEN KUMAR  H K,SMS - OPERATION,ASSISTANT MANAGER,naveenkumar66995@gmil.com,naveenkumar66995@gmil.com
+'793,MANJUNATH     ,QA AND QC,SENIOR MANAGER,deshpandemanjunath@yahoo.com,manjunathdeshpande@slrm.in
+'799,KUNTHAM PRAKASH    ,SMS - OPERATION,SENIOR TECHNICIAN,prakashkuntham@gmail.com,prakashkuntham@gmail.com
+'803,RAJU SUVARNAKAR    ,SMS - OPERATION,SENIOR MANAGER,rajusuvarnakar@yahoo.com,rajusuvarnakar@slrm.in
+'804,DEVAPPA     ,SMS - OPERATION,SENIOR OPERATOR,devappachallolli@gmail.com,devappachallolli@gmail.com
+'806,BALISTER KUMAR  YADAV ,SMS - OPERATION,SENIOR TECHNICIAN GRADE - II,balisterkumaryadavslrm@gmail.com,balisterkumaryadavslrm@gmail.com
+'812,CHANNA BASAVANA  GOWDA G,UTILITY,SENIOR TECHNICIAN,gcgouda143@gmail.com,gcgouda143@gmail.com
+'815,SUNIL KUMAR    ,SMS - OPERATION,SENIOR TECHNICIAN,sunilkumarsv85@gmail.com,sunilkumarsv85@gmail.com
+'816,MANJUL KUMAR    ,SMS - OPERATION,SENIOR TECHNICIAN,manjuly85@gmail.com,manjuly85@gmail.com
+'819,JAGADEESH B    .,SMS - OPERATION,MANAGER,jagadeeship408@gmail.com ,jagadeeship408@gmail.com 
+'824,NAZEER BHASHA  N ,UTILITY,ASSISTANT FOREMAN,nbashajsw8800@gmail.com,nbashajsw8800@gmail.com
+'825,SANJAYA K  SATHENAHALLI ,E AND A - SINTER PLANT,MANAGER,srbidarahalli@gmail.com,srbidarahalli@gmail.com
+'829,VIRUPANNA     ,SMS - OPERATION,SENIOR OPERATOR - CRANE,virupannabenakal@gmail.com,virupannabenakal@gmail.com
+'830,VAJEER AHAMMED  K ,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR TECHNICIAN,vajeerahmed88@gmail.com,vajeerahmed88@gmail.com
+'838,UMESH KUMAR  YADAV ,SMS - OPERATION,SENIOR OPERATOR,umeshkumaryadavgood@gmail.com,slrmetaliks 1@gmail.com
+'839,PINJAR MAHAMMAD  RAFI ,SMS - OPERATION,SENIOR TECHNICIAN,mahamadrafi636@gmail.com,mahamadrafi636@gmail.com
+'843,DIL CHAND  RAJBHAR ,SMS - OPERATION,SENIOR OPERATOR,dilchandrajbar@gmail.com,dilchandrajbar@gmail.com
+'846,RAGHAVENDRA KUMAR  JHA ,SMS - OPERATION,SENIOR OPERATOR,raghvendrajha784@gmail.com,raghvendrajha784@gmail.com
+'847,PUJARI GONIBASAPPA    .,SMS - OPERATION,SENIOR OPERATOR,gonibasappa.pujari@gmail.com,gonibasappa.pujari@gmail.com
+'850,DEVAPPA LAKKUNDI    ,SMS - OPERATION,SENIOR OPERATOR,devappalakkundi7@gmail.com,devappalakkundi7@gmail.com
+'852,MANJUNATH HOSAPETI    ,SMS - OPERATION,SENIOR FITTER GRADE - II,Manjuhospethhhhh@gmail.com,Manjuhospethhhhh@gmail.com
+'853,CHANDRASEKHARAM   REDDI,SMS - OPERATION,SENIOR OPERATOR GRADE - II,chanduneerugiri@gmail.com,chanduneerugiri@gmail.com
+'854,YAMANAPPA KORTI    .,SMS - OPERATION,SENIOR TECHNICIAN,yamunappalrf@gmail.com,yamunappalrf@gmail.com
+'855,YUVARAJA D  S ,SMS - OPERATION,SENIOR OPERATOR GRADE - II,yuvarajds9@gmail.com,yuvarajds9@gmail.com
+'856,KHADAK CHAND  .  ,PRODUCTION PLANNING AND CONTROL,SENIOR TECHNICIAN GRADE I,khadakchand856@gmail.com,khadakchand856@gmail.com
+'858,MAHAMAD RAFI  N ,E AND A - POWER PLANT,SENIOR TECHNICIAN GRADE - II,Rafiq28.786@gmail.com ,Rafiq28.786@gmail.com
+'860,PRADEEP M  T ,SMS - OPERATION,SENIOR MANAGER,pradeepgnhally@gmail.com,pradeepgnhally@gmail.com
+'861,BASAYYA     ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR GRADE - II,basayya861@gmail.com,basayya861@gmail.com
+'863,SANGANAKALLUTHIMMA  REDDY ,SMS - OPERATION,SENIOR OPERATOR,thimmareddy538@gmail.com,thimmreddy538@gmail.com
+'864,MARULASIDDAYYA M  M ,MECHANICAL - SMS,SENIOR TECHNICIAN,mmmarulasiddesh@gmail.com,mmmarulasiddesh@gmail.com
+'865,VARIGANGI LAKSHMANA  RAO ,SMS - OPERATION,SENIOR OPERATOR,lakshmanarao865@gmail.com,lakshmanarao865@gmail.com
+'866,NISHIKANTA OJHA    ,SMS - OPERATION,SENIOR OPERATOR GRADE - II,nishikantaojha866@gmail.com,nishikantaojha866@gmail.com
+'867,CHIDAMBAR WALVEKAR    ,QA AND QC,ASSISTANT GENERAL MANAGER,cmwalvekar@gmail.com,cmwalvekar@slrm.in
+'870,ANIL KUMAR  PAL ,SMS - OPERATION,SENIOR OPERATOR,anilkumarpal870870@gmail.com,anilkumarpal870870@gmail.com
+'872,MABUSHAB K  NADAF ,SMS - OPERATION,SENIOR TECHNICIAN,mhabusha786@gmail.com,mhabusha786@gmail.com
+'873,RAM SEVAK  YADAV ,SMS - OPERATION,SENIOR TECHNICIAN GRADE I,ramsevak.eaf@gmail.com,ramsevak.eaf@gmail.com
+'882,VEERESH     ,E AND A - MBF,SENIOR TECHNICIAN,veeresh1983@gmail.com,veeresh1983@gmail.com
+'883,VIKRAM S    ,MECHANICAL - SMS,TECHNICIAN,vikramslr883@gmail.com,vikramslr883@gmail.com
+'885,ERANNA     H,E AND A - SMS,FOREMAN,eranna.kishan@gmail.com,eranna.kishan@gmail.com
+'886,DODDABASAPPA   KURUBARA,MECHANICAL - CRANE,SENIOR ENGINEER,k.basava1992@gmail.com,k.basava1992@gmail.com
+'887,NAGAPPA   PARAMATTI,E AND A - SMS,FOREMAN,nagappaparamatti@gmail.com,nagappaparamatti@gmail.com
+'892,VENKATESH     VENKATESH ,SMS - OPERATION,SENIOR OPERATOR - CRANE,Venkateshkuri892@gmail.com,Venkateshkuri892@gmail.com
+'895,VALMIKI RAVI    .,QA AND QC,ASSISTANT GENERAL MANAGER,valmiki4u@gmail.com,ravivalmiki@slrm.in
+'900,PRASHANT     ,E AND A - CMD,SENIOR TECHNICIAN GRADE I,Prashantvd143@gmail.com ,Prashantvd143@gmail.com
+'901,MANJUNATH SHARANAPPA  JANGAR ,E AND A - 220 KV MRSS,JUNIOR ENGINEER,manjujangar01@gmail.com,manjujangar01@gmail.com
+'902,RAJA BAKSHI  K ,UTILITY,SENIOR ENGINEER,rajabakshi19@gmail.com,rajabakshi19@gmail.com
+'904,SHIVASHANKARA S  B ,PRODUCTION PLANNING AND CONTROL,SENIOR ASSISTANT GENERAL MANAGER,shivu_sb14@rediffmail.com,shivu@slrm.in
+'908,KRISHNA S    ,SMS - OPERATION,SENIOR OPERATOR - CRANE,Krishnasratodslr@gmail.com,Krishnasratodslr@gmail.com
+'911,BASAVARAJ    D,COMMERCIAL,SENIOR ASSISTANT,basavaraja.d1994@gmail.com,basavaraja.d1994@gmail.com
+'912,FAYAZ     ,E AND A - CMD,SENIOR TECHNICIAN,mfayyu22@gmail.com,mfayyu22@gmail.com
+'914,ANE MAVUTARA  DAULASAB ,MBF - OPERATION,ASSISTANT,daulasad750@gmail.com,daulasad750@gmail.com
+'915,SHIVAYYA   .  ,SMS - OPERATION,SENIOR TECHNICIAN GRADE I,Shivayya915@gmail.com,Shivayya915@gmail.com
+'916,MANGALESH     ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR,Mangalesh kukanur@gmail.com,mangalesh916@gmail.com
+'917,BHOGESHA R  T ,E AND A - 220 KV MRSS,TECHNICIAN,bhogesh1985@gmail.com,bhogesh1985@gmail.com
+'920,SHIVAMURTHEPPA     ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR,shivumurtyg@gmail.com,shivumurtyg@gmail.com
+'921,SHIVAMURTHY S    ,MECHANICAL - RMS,DEPUTY MANAGER,Shiva.gagandeep@gmail.com,Shiva.gagandeep@gmail.com
+'922,IMAMSAB A    ,SMS - OPERATION,JUNIOR ASSISTANT,Imamsab450@gmail.com,Imamsab450@gmail.com
+'923,SHABBER HUSSAIN    ,SMS - OPERATION,SENIOR TECHNICIAN GRADE - II,Shabbirzaiba@gmai.com,Shabbirzaiba@gmail.com
+'924,RAGHAVENDRA K    .,SMS - OPERATION,SENIOR TECHNICIAN,raghuvendrar1988@gmail.com ,raghuvendrar1988@gmail.com
+'925,ASHOKA KENCHANALLI    ,SMS - OPERATION,TECHNICIAN,ashokeof925@gmail.com,ashokeof925@gmail.com
+'929,MAHESH HOKRANI    ,SMS - OPERATION,SENIOR TECHNICIAN,maheshvakrani@gmail.com,maheshvakrani@gmail.com
+'932,BASAVAKUMAR M    ,QA AND QC,MANAGER,BASAVA.KUMAR809@GMAIL.COM,basavakumar.m@slrm.in
+'938,MAULADDIN     ,RMS - OPERATION,SENIOR OPERATOR GRADE - II,mauladdin86@gmail.com,mauladdin86@gmail.com
+'939,SALIM BASHA  ADIMANI ,SMS - OPERATION,OPERATOR,saleem6083@gmail.com,saleem6083@gmail.com
+'941,UMESH  KURI,RMS - OPERATION,TECHNICIAN,umeshdk4@gmail.com,umeshdk4@gmail.com
+'942,TALWAR SHIVAKUMAR    ,LEGAL AND LIASIONING ,SENIOR ASSISTANT,shivat9741@gmail.com,shivat9741@gmail.com
+'943,GIRIYAPPA   KALASAPPANAVAR,SMS - OPERATION,SENIOR TECHNICIAN GRADE - II,giriyappaslrm@gmail.com,giriyappaslrm@gmail.com
+'945,SREENIVASULU   ANANTHARAJU,COMMERCIAL,DEPUTY MANAGER,sreenivas.anantharaju@gmail.com,sreenu@slrm.in
+'946,KURI   SUNILKUMAR,E AND A - SMS,SENIOR TECHNICIAN,kurisunil1993@gmail.com,kurisunil1993@gmail.com
+'954,ANEMATHRA   GAIBALI,MECHANICAL - RMS,SENIOR ENGINEER,gaibali9591@gmail.com,gaibali9591@gmail.com
+'958,NINGAPPA KONAPPA   CHALAWADI,BULK RAW MATERIAL,SENIOR MANAGER,ninga_chalawadi@yahoo.co.in,Ningappa@slrm.in
+'959,Prasanna Kumar HC,MARKETING,VICE PRESIDENT,hcpkumar20@gmail.com,prasannakumar@slrm.in
+'970,NAVEENKUMAR     GOUDRA,PRODUCTION PLANNING AND CONTROL,DEPUTY MANAGER,naveenkumarg129@gmail.com,naveenkumarg129@gmail.com
+'971,RAMESH GOUDA  PATIL ,BULK RAW MATERIAL,OFFICER,s.p.ramesh113@gmail.com,rspatil@slrm.in
+'972,DADU SAB  NOORBASHA ,SMS - OPERATION,TECHNICIAN,dadusabnoorbasha1984@gmail.com,dadusabnoorbasha1984@gmail.com
+'973,BASAVARAJ CHALAVALLI    .,SMS - OPERATION,SENIOR OPERATOR,basavachallolli@gmail.com,basavachallolli@gmail.com
+'975,SATISHA   SOKKE,E AND A - SMS,SENIOR FOREMAN,satishsokke78@gmail.com,satishsokke78@gmail.com
+'981,RAMESHAGOUDA PATIL    ,SMS - OPERATION,SENIOR OPERATOR,rameshgowda0981@gmail.com,rameshgowda0981@gmail.com
+'986,SHARANABASAVAN     GOUDA,PRODUCTION PLANNING AND CONTROL,MANAGER,sbgouda194@gmail.com,sharanu@slrm.in
+'989,A PRAKASH    ,RMS - OPERATION,SENIOR OPERATOR GRADE - II,prakash989slr@gmail.com,prakash989slr@gmail.com
+'990,RAGHAVENDRA  T ,MBF - OPERATION,SENIOR OPERATOR GRADE - II,raghavendra.t990slr@gmail.com,raghavendra.t990slr@gmail.com
+'994,MADHU T    ,UTILITY,SENIOR TECHNICIAN GRADE - II,madhutipigundi@gmail.com,madhutipigundi@gmail.com
+'996,GURUSHIDDAPPA     ,SMS - OPERATION,SENIOR OPERATOR GRADE - II,gurusiddappa78@gmail.com,gurusiddappa78@gmail.com
+'997,CHANNABASAPPA B    ,UTILITY,ASSISTANT FOREMAN,channabasappa.b80@gmail.com,channabasappa.b80@gmail.com
+'1000,THAHEERMALIK K    ,RMS - OPERATION,SENIOR OPERATOR,tahirmallik.786@gmaik.com,tahirmallik.786@gmaik.com
+'1005,SHIVAPURADA PRAVEEN  KUMAR ,E AND A - 66 KV MRSS,TECHNICIAN,skpraveen12@gmail.com,skpraveen12@gmail.com
+'1007,RAGHAVENDRA V  G ,MARKETING,ASSISTANT MANAGER,raghunayak1007@gmail.com,raghunayak1007@gmail.com
+'1011,BALAJI   R,E AND A - SMS,SENIOR FOREMAN GRADE  I,balajikamalapur@gmail.com,balajikamalapur@gmail.com
+'1012,DUPADALLI YAMANOOR    .,HORTICULTURE,ASSISTANT,satyrajsatyraj227@gmail.coms,satyrajsatyraj227@gmail.coms
+'1013,SHEKSHAVALI J    .,QA AND QC,ASSISTANT,shekshavalisheksha786@gmail.com,shekshavalisheksha786@gmail.com
+'1014,AMBARESHA   TAMBRALLI,HR AND ADMIN,SENIOR OFFICER,ambiars222@gmail.com ,clmhr@slrm.in
+'1015,VENKATESHA G    .,BULK RAW MATERIAL,ASSISTANT,venkigg4@gmail.com,venkigg4@gmail.com
+'1017,EDIGARA GOVINDA    ,SINTER PLANT - OPERATION,SENIOR ASSISTANT,egovinda33@gmail.com,egovinda33@gmail.com
+'1018,YOGENDRA RAY  .  ,SMS - OPERATION,SENIOR TECHNICIAN,,
+'1019,E VENKATESHA    .,SAFETY AND ENVIRONMENT,JUNIOR ASSISTANT,venkateshe1982@gmail.com,venkateshe1982@gmail.com
+'1020,SANGAPPA INDRIGI    ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR,Sangappaindrigi@gmail.com,Sangappaindrigi@gmail.com
+'1021,ANANTHU R    ,MECHANICAL - RMS,ASSISTANT MANAGER,ananth306@gmail.com,ananth306@gmail.com
+'1026,NAGARAJ P    ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR,pknagarajg@gmail.com,pknagarajg@gmail.com
+'1029,MANOJ HALLI    ,MECHANICAL - RMS,ASSISTANT MANAGER,Manojgouda27@gmail.com,Manojgouda27@gmail.com
+'1031,RAMACHANDRAN   P,E AND A - SMS,FOREMAN,ramachandran141078@gmail.com,ramachandran141078@gmail.com
+'1036,THIPPESWAMY   U,E AND A - SMS,SENIOR TECHNICIAN GRADE - II,uthippeswamy1986@gmail.com,uthippeswamy1986@gmail.com
+'1037,KARIYAPPA E    .,SAFETY AND ENVIRONMENT,JUNIOR ASSISTANT,kariyappaedig1984@gmail.com,kariyappaedig1984@gmail.com
+'1039,DASARA YAMANURA    ,UTILITY,ASSISTANT,yyamanura5060@gmail.com,yyamanura5060@gmail.com
+'1044,SANTHOSH PATIL    ,PRODUCTION PLANNING AND CONTROL,SENIOR ASSISTANT,santoshpatil.santu007@gmail.com,santoshpatil.santu007@gmail.com
+'1045,MOHAMMED SALEEM    .,MIS AND IT,SENIOR ENGINEER,mdsaleem016@gmail.com,mdsaleem016@gmail.com
+'1048,AMARESH S    ,MECHANICAL - SMS,ASSISTANT GENERAL MANAGER,amaresh.6871@gmail.com,amaresh@slrm.in
+'1049,KOTRESHA B  N ,RMS - OPERATION,SENIOR OPERATOR GRADE - II,kotreshabn88@gmail.com,kotreshabn88@gmail.com
+'1054,NARASIMHULU     ,RMS - OPERATION,SENIOR TECHNICIAN GRADE - I,,
+'1055,PUNDALEEKA A    ,MECHANICAL - RMS,SENIOR ENGINEER,pundaleekap98@gmail.com,pundaleekap98@gmail.com
+'1058,CHANDRASHEKHAR   SAJJAN,RMS - OPERATION,ASSISTANT FOREMAN,chandrashekharsajjan1990@gmail.com,chandrashekharsajjan1990@gmail.com
+'1059,MURALIDHARAN   .  ,MARKETING,MANAGER,muralipoyyath1968@gmail.com,rmsdispatch@slrm.in
+'1060,MANJUNATH   PADASALAGI,RMS - OPERATION,SENIOR ASSISTANT GENERAL MANAGER,mspadasalagi@yahoo.co.in,manjunatha.padasalagi@slrm.in
+'1065,MANJUNATH     ,MECHANICAL - RMS,SENIOR TECHNICIAN,manjunathkoppad6@gmail.com,manjunathkoppad6@gmail.com
+'1066,MALLIKARJUNA   SHANMUKHI,RMS - OPERATION,SENIOR OPERATOR GRADE - II,mallikarjuna.shanmukhi@gmail.com,mallikarjuna.shanmukhi@gmail.com
+'1068,AJAY GANESHRAM  THAWAKAR ,RMS - OPERATION,SENIOR OPERATOR GRADE - II,ajay2014thawakar@gmail.com,ajay2014thawakar@gmail.com
+'1070,RAMESH K    ,E AND A - RMS,SENIOR TECHNICIAN GRADE - I,rameshmmh1981@gamail.com,rameshmmh1981@gamail.com
+'1071,RAVI INALLI    .,E AND A - RMS,SENIOR ENGINEER,raviinalli1993@gmail.com,raviinalli1993@gmail.com
+'1075,NANNAYYA   .  ,RMS - OPERATION,SENIOR OPERATOR - CNC,nannayyab@gmail.com,nannayyab@gmail.com
+'1076,YOGESH KUMAR  H ,RMS - OPERATION,SENIOR TECHNICIAN,yogeshyogesh7758@gmail.com,yogeshyogesh7758@gmail.com
+'1078,N MOHAMAD  MUSTAK ,E AND A - 220 KV MRSS,ASSISTANT MANAGER,mustak.sin@gmail.com,mustak.sin@gmail.com
+'1079,M ANJINAPPA    .,CIVIL,JUNIOR ASSISTANT,anjinappam977@gmail.com,anjinappam977@gmail.com
+'1080,A MAHAMAD  RAFI ,RMS - OPERATION,TECHNICIAN,amahammadrafi123@gmail.com,amahammadrafi123@gmail.com
+'1081,M PRADEEPA    ,RMS - OPERATION,TECHNICIAN,pradeepmangala728@gmail.com,pradeepmangala728@gmail.com
+'1083,MAHAMD RAFI  R ,RMS - OPERATION,SENIOR TECHNICIAN,mdrafirafi569@gmail.com,mdrafirafi569@gmail.com
+'1084,M KARIBASAPPA    ,RMS - OPERATION,SENIOR TECHNICIAN,karibasappam23@gmail.com,karibasappam23@gmail.com
+'1085,SHANMUKHAPPA     ,UTILITY,SENIOR TECHNICIAN,shanmukhappamadaralli@gmail.com,shanmukhappamadaralli@gmail.com
+'1086,H D  BASAVARAJA ,UTILITY,SENIOR TECHNICIAN,hdbasvaraj61@gmail.com,hdbasvaraj61@gmail.com
+'1087,M ANJINAPPA    ,HR AND ADMIN,JUNIOR ASSISTANT,anjinappam226@gmail.com,anjinappam226@gmail.com
+'1088,HANUMANTHAPPA     ,MBF - OPERATION,MULTIPLE ASSISTANT,,
+'1090,PAKKEERAPPA  B,RMS - OPERATION,SENIOR TECHNICIAN GRADE - II,bhp9592@gmail.com,bhp9592@gmail.com
+'1091,ARJUNA  SHINGANALLI,RMS - OPERATION,TECHNICIAN,,
+'1092,A MARUTHI    .,RMS - OPERATION,SENIOR TECHNICIAN,maruthiall3322@gmail.com,maruthiall3322@gmail.com
+'1097,M MANJUNATHA    .,STORES,JUNIOR ASSISTANT,manegara1986@gmail.com,manegara1986@gmail.com
+'1098,D YAMANURA    ,SINTER PLANT - OPERATION,SENIOR ASSISTANT,,
+'1100,PATHGULI VISHWANATHA    ,CIVIL,JUNIOR ASSISTANT,vk1100civil@gmail.com,vk1100civil@gmail.com
+'1103,G MANJUNATHA   .,STORES,JUNIOR TECHNICIAN,manjunatha.gachinamane@gmail.com,manjunatha.gachinamane@gmail.com
+'1104,H SANNA  HULUGAPPA ,MD - OFFICE,SENIOR ASSISTANT,sannahulugappa7@gmail.com,sannahulugappa7@gmail.com
+'1110,MEGHARAJ C  M ,SMS - OPERATION,SENIOR MANAGER,MEGHRAJ.HPT@GMAIL.COM,MEGHRAJ.HPT@GMAIL.COM
+'1113,BASAVARAJ S  BARAKER ,RMS - OPERATION,SENIOR OPERATOR - CRANE,basavaraj.b1113@gmail.com,basavaraj.b1113@gmail.com
+'1114,GANESH     ,SMS - OPERATION,SENIOR OPERATOR - CRANE,ganesh.ryavanaki@gmail.com,ganesh.ryavanaki@gmail.com
+'1115,MARUTHI GOUDA    ,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR - CRANE,maruthigoudahk@gmail.com,maruthigoudahk@gmail.com
+'1116,PRAKASH     ,RMS - OPERATION,SENIOR OPERATOR,pnaik3067@gmail.com,pnaik3067@gmail.com
+'1118,SHANMUKHAPPA   NAGALIKAR,SMS - OPERATION,SENIOR OPERATOR - CRANE,shanmukhappanagalikar1118@gmail.com,shanmukhappanagalikar1118@gmail.com
+'1120,IMAMASAB     ,CIVIL,JUNIOR ASSISTANT,,
+'1121,SADANAND     .,SMS - OPERATION,FOREMAN,ssadanadahalikeri@gmail.com,ssadanadahalikeri@gmail.com
+'1122,GAVISIDDAYYA     ,SMS - OPERATION,SENIOR TECHNICIAN GRADE - II,gavisiddayyabgavib@gmail.com,gavisiddayyabgavib@gmail.com
+'1124,BASAVARAJ HUGAR    ,MECHANICAL - RMS,ASSISTANT FOREMAN,BASAVHUGAR@GMAIL.COM,BASAVHUGAR@GMAIL.COM
+'1129,RAMESHA G  H ,MECHANICAL - CRANE,DEPUTY GENERAL MANAGER,ghramesh619@gmail.com,rameshgh@slrm.in
+'1131,D GANGADHARA    .,E AND A - RMS,SENIOR TECHNICIAN,Gangadhard775 ,dganga1988@gmail.com
+'1132,K KARIBASAPPA    ,E AND A - RMS,SENIOR FOREMAN,karibasappakiran@gmail.com,karibasappakiran@gmail.com
+'1140,DESAI UMESH  HANAMANT ,E AND A - RMS,SENIOR ENGINEER,umeshdesai7563@gmail.com,umeshdesai7563@gmail.com
+'1145,SANDEEP M    .,E AND A - RMS,SENIOR TECHNICIAN,maratisandeep74@gmail.com,s7899641135@gmail .com
+'1150,TALARI PAVAN  KUMAR ,QA AND QC,ASSISTANT MANAGER,kumarpavan766@gmail.com,qadtesting@slrm.in
+'1151,K   GURUBASAVARAJA,E AND A - SMS,SENIOR ENGINEER,gurukatrahalli@gmail.com,gurukatrahalli@gmail.com
+'1154,G NINGAPPA    .,SMS - OPERATION,SENIOR ENGINEER,ningappaminpro1@gmail.com,spelectrical@slrm.in
+'1155,MAHAMAD IRFAN  D ,SMS - OPERATION,SENIOR OPERATOR,mohemmedirfanytg@gmail.com,mohemmedirfanytg@gmail.com
+'1157,M BASAVARAJA    ,MBF - OPERATION,OPERATOR,,
+'1158,SOMASHEKHAR REDDI    ,RMS - OPERATION,SENIOR OPERATOR,somu1542@gmail.com,somu1542@gmail.com
+'1159,P JAYARAMA  REDDY ,RMS - OPERATION,SENIOR OPERATOR,jayaramareddy124@gmail.com,jayaramareddy124@gmail.com
+'1169,K SUBAN    .,STORES,MULTIPLE ASSISTANT,,
+'1178,NAGARAJ     Kuri,RMS - OPERATION,SENIOR OPERATOR GRADE - II,,
+'1182,NARASIMHA MADHVARAJ  UPPAL ,E AND A - MBF,SENIOR FOREMAN,narasimhauppal@rediffmail.com,narasimhauppal@rediffmail.com
+'1183,CHELAVADI    HANUMANTHAJJA,BULK RAW MATERIAL,JUNIOR ASSISTANT,hanumanthajja1997@gmail.com,hanumanthajja1997@gmail.com
+'1184,B CHANDRA    ,E AND A - CMD,TECHNICIAN,chandrabr95@gmail.com,chandrabr95@gmail.com
+'1185,MUTKURU YAMANURA    ,E AND A - CMD,TECHNICIAN,thumsa030497@email.com,thumsa030497@email.com
+'1186,SHIVA KANT  MISHRA ,RMS - OPERATION,SENIOR TECHNICIAN GRADE I,shivakantmishra@gmail.com,shivakantmishra@gmail.com
+'1188,B PRADEEP    ,UTILITY,TECHNICIAN,pradeepb.1188@gmail.com,pradeepb.1188@gmail.com
+'1191,KRISHNAPPA H    ,UTILITY,JUNIOR TECHNICIAN,krishna.slrm@gmail.com,krishna.slrm@gmail.com
+'1192,BASAVARAJ YATNAL    ,MECHANICAL - RMS,ASSISTANT FOREMAN,Yatnalbasavaraj1986@gmail.com,Yatnalbasavaraj1986@gmail.com
+'1193,Yogesh Hiraman Ankush,MARKETING,OFFICER,yogeshankush02@gmail.com,puneoffice@slrm.in
+'1195,NABI RASUL    ,E AND A - 66 KV MRSS,JUNIOR TECHNICIAN,rasulnabi74@gmail.com,rasulnabi74@gmail.com
+'1197,K M  NAGARAJA ,UTILITY,ASSISTANT MANAGER,nagarajkm412@gmail.com,nagarajkm412@gmail.com
+'1201,G NAGARAJ    ,UTILITY,SENIOR TECHNICIAN,nagaraj.9888g@gmail.com,nagaraj.9888g@gmail.com
+'1202,KOTRESHI KALLUMATADA    .,E AND A - INSTRUMATION LAB,ASSISTANT MANAGER,kmkotreshi@gmail.com,kmkotreshi@gmail.com
+'1203,HOLYACHE VISWANATHA    ,E AND A - CMD,DEPUTY MANAGER,vishwashree85@gmail.com,cranes.ele@slrm.in
+'1207,MANJAPPA     .,PRODUCTION PLANNING AND CONTROL,SENIOR OPERATOR - CRANE,manjappa1207@gmail.com,manjappa1207@gmail.com
+'1208,P REVANASIDDAPPA    ,RMS - OPERATION,ASSISTANT MANAGER,Prevu416 @gmail.com,prevu416 @gmail.com
+'1209,MANJUNATH SWAMI    ,RMS - OPERATION,SENIOR ENGINEER,manjusuper95@gmail.com,manjusuper95@gmail.com
+'1212,DURUGESHA GUTTURU  .  ,UTILITY,JUNIOR ASSISTANT,gdurugesh@gmail.com,gdurugesh@gmail.com
+'1214,Gangadhara   Patil,RMS - OPERATION,SENIOR TECHNICIAN GRADE - I,gangadharpatil117@gmail.com,gangadharpatil117@gmail.com
+'1216,PRADEEP G  HIREMATH ,RMS - OPERATION,ASSISTANT MANAGER,Pradeephiremath28@gmail,prdpghiremath28@gmail.com
+'1217,H MALLESH    ,RMS - OPERATION,TECHNICIAN,malleshh773@gmail.com,hmallesh2020@gmail.com
+'1220,MANJUNATHA K    ,MECHANICAL - RMS,SENIOR TECHNICIAN,Manjunathakuruba988@gmail.com,Manjunathakuruba988@gmail.Com
+'1224, SOMASHEKHARA  NAGARADA ,E AND A - CMD,TECHNICIAN,Somashekharanagarada528@gmail.com,Somashekharanagarada528@gmail.com
+'1226,G S LAKSHMANANAIK  CHOWHAN,RMS - OPERATION,SENIOR OPERATOR GRADE - II,lakshmananaik296@gmail.com,lakshmananaik296@gmail.com
+'1228,SHARANAPPA VITLAPUR    ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE - I,vitlapursharanappa@gmail.com,vitlapursharanappa@gmail.com
+'1230,B  Raman,MARKETING,SENIOR DEPUTY GENERAL MANAGER,raman.balu78@gmail.com,raman@slrm.in
+'1232,PRAKASH NAIK  L ,MECHANICAL - SMS,ASSISTANT MANAGER,prakashnaik679@gmail.com,prakashnaik679@gmail.com
+'1233,MANJUNATH NAIK  D ,RMS - OPERATION,TECHNICIAN,manjunathnaik1991@gmail.com,manjunathnaik6511@gmail.com
+'1234,Santosh Abaji Sawant,MARKETING,SENIOR DEPUTY GENERAL MANAGER,santhoshsawant01@gmail.com,santoshsawant@slrm.in
+'1235,LAXMI  RAI,MARKETING,DEPUTY MANAGER,rai27527@gmail.com,puneoffice@slrm.in
+'1236,N P  PARASHURAM ,RMS - OPERATION,SENIOR TECHNICIAN,parushur90@gmail.com,parushur90@gmail.com
+'1238,KOTRESHI N    ,RMS - OPERATION,SENIOR ENGINEER,Kotreshi.knhalli.88@gmail.com,Kotreshi.knhalli.88@gmail.com
+'1243,SUDHAKAR M  ARALIKATTI ,RMS - OPERATION,SENIOR TECHNICIAN,sudhakar18853@gmail.com,sudhakar18853@gmail.com
+'1251,NAGARAJ NAIK  S L,OCCUPATIONAL HEALTH CENTER,SENIOR OFFICER,nagu791@gmail.com,nagu791@gmail.com
+'1261,Ankit  Upadhyay,MARKETING,DEPUTY MANAGER,ankit.upadhyay11@gmail.com,ankit.upadhyay@slrm.in
+'1267,MARUTI     .,SMS - OPERATION,SENIOR TECHNICIAN,maruthilrf@gmail.com,maruthilrf@gmail.com
+'1271,RAGHURAJA  ANGADI ,E AND A - SMS,SENIOR ENGINEER,Raghurajangadi9@gmail.com ,Raghurajangadi9@gmail.com 
+'1272,PRAKASH PADENARA    .,SMS - OPERATION,TECHNICIAN,prakash80889@gmail.com,prakash80889@gmail.com
+'1277,MAHAMAD MATHEEN  R ,INDIRECT TAXES,SENIOR ASSISTANT,matheenms2244@gmail.com,matheenms2244@gmail.com
+'1281,DASARA MAHESH    ,SMS - OPERATION,TECHNICIAN,mahesh63352@gmail.com,mahesh63352@gmail.com
+'1284,MAHIPAL SINGH  NITHARWAL ,SECURITY,JUNIOR OFFICER,mahipal.s1982@gmail.com,mahipal.s1982@gmail.com
+'1290,SUSHANT RAGHUNATH  KARDILE ,QA AND QC,MANAGER,sushant714@gmail.com,sushant@slrm.in
+'1296,SAMEER HUSSAIN    ,UTILITY,ENGINEER,sameerhussaink174@gmail.com,sameerhussaink174@gmail.com
+'1300,M MUNEER    ,RMS - OPERATION,SENIOR TECHNICIAN GRADE - II,mmuneer1442@gmail.com,mmuneer1442@gmail.com
+'1301,VENKATESH  G,E AND A - CMD,TECHNICIAN,Venkateshy957@gmail.com,Venkateshy957@gmail.com
+'1305,T  SAGAR,E AND A - SMS,TECHNICIAN,sagartv1992@gmail.com,sagartv1992@gmail.com
+'1306,DHIREN BARMAN    ,SECURITY,SENIOR ASSISTANT,,
+'1307,Kanchan Kumar Hisariya,Finance And Accounts,SENIOR DEPUTY GENERAL MANAGER,kanchan.hisariya@gmail.com,k.hisariya@slrm.in
+'1320,AJAYA KUMAR ROWLO,FINANCE AND ACCOUNTS,MANAGER,n/a,akrowlo@slrm.in
+'1328,N AMBRESHA    ,RMS - OPERATION,JUNIOR ASSISTANT,nambresh2018@gmail.com,nambresh2018@gmail.com
+'1330,Rajesh Kumar Tiwari,FINANCE AND ACCOUNTS,DEPUTY MANAGER,rajeshanut@gmail.com,rajeshkumartiwari@slrm.in
+'1337,Amitkumar Jagannath Mantri,MARKETING,SENIOR MANAGER,amantri21@yahoo.com,amitmantri@slrm.in
+'1338,MANJUNATHA     ,MECHANICAL - RMS,SENIOR TECHNICIAN,manjunathaw689@gmail.com,manjunathaw689@gmail.com
+'1339,K NAVEEN  KUMAR ,UTILITY,JUNIOR ASSISTANT,naveenkumark043@gmail.com,naveenkumark043@gmail.com
+'1340,VIMAL RAJ  S ,MARKETING,DEPUTY MANAGER,Vimal.dvg@gmail.com,Vimal.dvg@gmail.com
+'1343,SHREEDHARA KORAVARA    ,RMS - OPERATION,ENGINEER,shreedharakoravara@gemil.com,shreedharakoravara@gemil.com
+'1344,RAMESH  POLICE,PRODUCTION PLANNING AND CONTROL,SENIOR MANAGER,rppatil85@gmail.com,rameshbp@slrm.in
+'1347,HANUMESH E  H ,SMS - OPERATION,TECHNICIAN,,
+'1353,SAROJ KUMAR  PASWAN ,MECHANICAL - SMS,SENIOR TECHNICIAN,sarojkumarparswan333@gmail.com,sarojkumarparswan333@gmail.com
+'1354,KIRANAKUMAR     .,MARKETING,ASSISTANT MANAGER,skiran03@gmail.com,skiran03@gmail.com
+'1355,NEERAJ RAMSAGAR  SINGH ,QA AND QC,SENIOR ENGINEER,singhniraj80195@gmail.com,singhniraj80195@gmail.com
+'1357,T MANSOOR  ALI ,MECHANICAL - SMS,SENIOR TECHNICIAN,,
+'1359,KOLMI RAKESH    ,RMS - OPERATION,SENIOR TECHNICIAN GRADE - I,rakesh.komli@gmail.com,rakesh.komli@gmail.com
+'1362,MAZAHAR     .,RMS - OPERATION,SENIOR ENGINEER,mazaharm1@gmail.com,mazaharm1@gmail.com
+'1366,LOKESH  B,MARKETING,OFFICER,b46816060@gmail.com,mktblr@slrm.in
+'1372,GOLLALAPPAGOUDA     ,RMS - OPERATION,SENIOR OPERATOR - CNC,gollalappa1984@gmail.com ,info@slrm.co.in
+'1375,ASHOK SHUKLA    .,SMS - OPERATION,SENIOR TECHNICIAN,ashokshukla125@gmail.com,ashokshukla125@gmail.com
+'1379,MAHANTESH PATIL    .,QA AND QC,ENGINEER,mahantesh10patil@rediffmail.com,mahantesh10patil@rediffmail.com
+'1383,J NAGARAJ  .  ,MECHANICAL - RMS,SENIOR FOREMAN,J.NAGARJ@401.GMAIL.COM,J.NAGARJ@401.GMAIL.COM
+'1387,Shashidhar Prasad Singh,Finance And Accounts,SENIOR MANAGER,shashi78.singh@gmail.com,shashidhar.singh@slrm.in
+'1393,PRABHAKAR     ,RMS - OPERATION,TECHNICIAN,,
+'1396,HANUMESH     ,RMS - OPERATION,SENIOR TECHNICIAN,,
+'1398,SANGANAGOUDA   .  ,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,patilsangamesh5@gmail.com,patilsangamesh5@gmail.com
+'1400,D GURURAJ    .,MARKETING,ASSISTANT MANAGER,gururajd_2007@rediffmail.com,gururajd@slrm.in
+'1406,KOTRESHA UPPARA    ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE - II,upparkotresh@gmail.com,upparkotresh@gmail.com
+'1407,SREEDHARA    D,MECHANICAL - SMS,SENIOR TECHNICIAN,bsridhara.143@gmail.com,dsridhara.143@gmail.com
+'1408,MARUTHI    .  ,RMS - OPERATION,SENIOR OPERATOR - CRANE,,
+'1409,SHANKAR NAIK  L ,MECHANICAL - CRANE,TECHNICIAN,shankarnaik.l1993@gmail.com,shankarnaik.l1993@gmail.com
+'1410,PRATAP PARIDA    .,SMS - OPERATION,SENIOR TECHNICIAN,pratapparida608@gmail.com,pratapparida608@gmail.com
+'1413,Sunil  Kumar,FINANCE AND ACCOUNTS,OFFICE ASSISTANT,sk010431@gmail.com,N/A
+'1414,NAGARAJ     ,SMS - OPERATION,SENIOR TECHNICIAN,nagaraj1994@gmail.com,nagaraj1994@gmail.com
+'1416,A VIJAYA  VITTALA ,MARKETING,DEPUTY MANAGER,vittal.com@gmai.com,vittal.com@gmai.com
+'1417,ARUNAKUMAR     ,MECHANICAL - CRANE,FOREMAN,arunkumarmane18@gmail.com,arunkumarmane18@gmail.com
+'1419,GANESH SINGH    ,SMS - OPERATION,SENIOR TECHNICIAN,ganeshsingh3@gmail.com,ganeshsingh3@gmail.com
+'1421,M WILSON    ,RMS - OPERATION,SENIOR TECHNICIAN GRADE - II,vicky.wilson.roy@gmail.com,vicky.wilson.roy@gmail.com
+'1423,SIDDALINGESH K  G ,E AND A - CMD,SENIOR ENGINEER,siddubpcl@gmail.com,siddubpcl@gmail.com
+'1425,RAGHAVENDRA B    .,MIS AND IT,ASSISTANT MANAGER,raghubangari2015@gmail.com ,raghubangari2015@gmail.com 
+'1429,VASANTHA RAO  MOKASHI ,PRODUCTION PLANNING AND CONTROL,ASSISTANT GENERAL MANAGER,vhmokashi@gmail.com,vhmokashi@slrm.in
+'1434,T KRISHNA  NAIK ,MECHANICAL - RMS,SENIOR TECHNICIAN,krishnanaik1986t@gmail.com,krishnanaik1986t@gmail.com
+'1436,MADHUSUDHANA M  N ,MBF - OPERATION,ASSISTANT GENERAL MANAGER,madhumuthaya@gmail.com,madhusudhana@slrm.in
+'1437,SHEKRA NAIK    ,CIVIL,ASSISTANT,shekarnaik3036@gmail.com,shekarnaik3036@gmail.com
+'1440,GURURAAJ K  R ,SMS - OPERATION,ENGINEER,rakshithrakshith9593@gmail.com ,rakshithrakshith9593@gmail.com
+'1445,MEGHA GOYAL  JAIN ,MANAGEMENT,MANAGEMENT TRAINEE,,
+'1449,RAJA BHASHA  VALI ,E AND A - RMS,DEPUTY MANAGER,rajabv2018@gmail.com,rajabv2018@gmail.com
+'1452,NAGARAJA K    .,RMS - OPERATION,SENIOR TECHNICIAN GRADE I,nagarajkogli@gmail.com,nagarajkogli@gmail.com
+'1454,D K  KIRANACHARI ,COMMERCIAL,SENIOR ENGINEER,kiranacharidk@gmail.com,kiranacharidk@slrm.in
+'1460,S CHANDRAGOUDA    ,UTILITY,SENIOR TECHNICIAN GRADE - II,goud27338@gmail.com,goud27338@gmail.com
+'1467,MARUTHI  MAL,MBF - OPERATION,SENIOR TECHNICIAN,malmaruthi2692@gmail.com,malmaruthi2692@gmail.com
+'1468,SHIVA KUMAR    ,MBF - OPERATION,TECHNICIAN,,
+'1469,P MANJUNATH    .,SINTER PLANT - OPERATION,SENIOR TECHNICIAN,,
+'1470,K HANUMANTHAPPA    ,MBF - OPERATION,TECHNICIAN,,
+'1471,P PARASHURAMA    ,MECHANICAL - RMS,TECHNICIAN,pparshu695@gmail.com,pparshu695@gmail.com
+'1474,RAKESH  P,E AND A - RMS,SENIOR TECHNICIAN GRADE - II,Rakesh. Mrb85@gmail.com,Rakesh. Mrb2015@gmail.com
+'1482,MANJUNATHA DASARA    ,UTILITY,TECHNICIAN,manjud0602@gmail.com,manjud0602@gmail.com
+'1484, K  B VITHALA,HR AND ADMIN,MULTIPLE ASSISTANT,vittalkb4503@gmail.com,vittalkb4503@gmail.com
+'1490,PUNEETHAYYA S  M ,E AND A - RMS,SENIOR TECHNICIAN,Punithsm0101@gmail.com ,Punithsm0101@gmail.com 
+'1503,RAJPAL  SINGH,MARKETING,SENIOR MANAGER,balarars@gmail.com,rajpal@slrm.in
+'1505,SAMUEL     B,MARKETING,JUNIOR OFFICER,sam.b.hpt@gmail.com,sam.b.hpt@gmail.com
+'1506,GIRINATHA     ,SMS - OPERATION,SENIOR TECHNICIAN,girinathab61@gmail.com,girinathab61@gmail.com
+'1508,SOGI MANJUNATHA    ,SMS - OPERATION,SENIOR OPERATOR - CRANE,Sogimanju5@gmail.com,Sogimanju5@gmail.com
+'1509,SUNIL G  .  ,COMMERCIAL,ASSISTANT MANAGER,suneel15.gk@gmail.com,suneel@slrm.in
+'1510,NATARAJ    G,QA AND QC,SENIOR ENGINEER,natarajgonchigar@gmail.com,natarajgonchigar@gmail.com
+'1514,R ANANDA  NAIK ,SMS - OPERATION,SENIOR OPERATOR - CRANE,,
+'1515,CHANNAPPA     .,SMS - OPERATION,OPERATOR - CRANE,Channuangadi45@gmail.com,Channuangadi54@gmail.com
+'1517,IRFAN KOTYALA    .,SAFETY AND ENVIRONMENT,JUNIOR ASSISTANT,kirfan19955@gmail.com,kirfan19955@gmail.com
+'1522,Vikram  Singh,MARKETING,MANAGER,vikramsingh28@outlook.com,vikramsingh@slrm.in
+'1524,RAMESHA T    ,E AND A - RMS,SENIOR TECHNICIAN,rameshtalavar1990@.gmail.com,rameshtalavar1990@.gmail.com
+'1528,B SRINIVASACHARI    .,E AND A - RMS,SENIOR TECHNICIAN,Srinivas. badiger61@Gmail.com,Srinivas. badiger61@Gmail.com
+'1536,SURESH SANNABASAPPA  MAKARI ,MBF - OPERATION,MANAGER,sureshmakari10@gmail.com,sureshmakari10@gmail.com
+'1538,MANJUNATHA     ,RMS - OPERATION,SENIOR OPERATOR - MACHINIST,manjugavishidhappa5357@gmail.com,manjugavishidhappa5357@gmail.com
+'1541,SUNIL     GUNDI,COMMERCIAL,ASSISTANT MANAGER,Gundisunil236@gmail.com ,sunilgundi@slrm.in
+'1542,SATISH B    ,E AND A - SINTER PLANT,SENIOR TECHNICIAN GRADE - II,Satishbpuni55@gmai.com,Satishbpuni55@gmil.com
+'1545,KOMMURU CHINNARAO    ,RMS - OPERATION,SENIOR MANAGER,kommuru.chinnarao@gmail.com,kommuru.chinnarao@gmail.com
+'1546,NAGARAJ N    ,MECHANICAL - MBF,SENIOR TECHNICIAN,nagarajdam777@gmail.com,nagarajdam777@gmail.com
+'1547,K MAHESHA    .,MECHANICAL - SINTER PLANT,SENIOR ENGINEER,maheshamaaahiii@gmail.com,maheshamaaahiii@gmail.com
+'1551,KIRANKUMAR CHATRAD    ,RMS - OPERATION,DEPUTY MANAGER,kiran.chatrad@gmail.com,kiran.chatrad@gmail.com
+'1554,HADAGALI    ANJINAPPA,E AND A - SMS,SENIOR TECHNICIAN,anjinappahadagali@gmail.com,anjinappahadagali@gmail.com
+'1556,RAVI KALI    ,MECHANICAL - SMS,ENGINEER,143ravi44@gmail.com ,143ravi44@gmail.com 
+'1560,VEERESHA V    ,SAFETY AND ENVIRONMENT,OFFICER,6veeru@gmail.com,Ehs@slrm.in
+'1562,RAGHAVENDRA M  P ,COMMERCIAL,ASSISTANT MANAGER,raghump82@gmail.com,raghump@slrm.in
+'1570,MANJUNATHA     ,RMS - OPERATION,SENIOR OPERATOR - CRANE,imanju901@gmail.com,imanju901@gmail.com
+'1572,VISHALAKUMAR S  HOSAPETI ,E AND A - 220 KV MRSS,TECHNICIAN,vishvishal158@gmail.com,vishvishal158@gmail.com
+'1573,BASAPPA AGASAR    .,RMS - OPERATION,SENIOR TECHNICIAN GRADE I,basappav26@gmail.com,basappav26@gmail.com
+'1574,VEERESHA   M,E AND A - RMS,TECHNICIAN,veerasogi@gmail.com,veerasogi@gmail.com
+'1577,KASIM ADIMANI    ,PRODUCTION PLANNING AND CONTROL,JUNIOR ASSISTANT,kasimadimani@gmail.com,kasimadimani@gmail.com
+'1578,SAMRINA     N,FINANCE AND ACCOUNTS,ASSISTANT,samrinan4058@gmail.com,samrinan4058@gmail.com
+'1580,ALLAHBAKSHA E    .,SMS - OPERATION,SENIOR MANAGER,allahbakash_steel@yahoo.co.in,allahbaksha@slrm.in
+'1581,GANESHA   S,HR AND ADMIN,SENIOR OFFICER,ganesha.s75@gmail.com,ganesha.s75@gmail.com
+'1584,SATYA NARAYANA  REDDY ,RMS - OPERATION,SENIOR OPERATOR - PULPIT,msreddy.sai.mr@gmali.com,Slrcareers@slr .in
+'1585,HARISH M  P ,RMS - OPERATION,SENIOR MANAGER,harishmp2006@gmail.com,harish.rms@slrm.in
+'1587,UMESH K  M ,RMS - OPERATION,SENIOR ENGINEER,umesh.mech17@gmail.com,umesh.mech17@gmail.com
+'1589,HOLYACHE   SHARANABASAVA,RMS - OPERATION,SENIOR OPERATOR - CRANE,holachis@gmail.com,holachis@gmail.com
+'1591,ADIMANI JEELAN  BASHA ,OCCUPATIONAL HEALTH CENTER,JUNIOR ASSISTANT,jeelanbashaadi@gmail.com,jeelanbashaadi@gmail.com
+'1592,R DADA  KALANDAR ,UTILITY,SENIOR ENGINEER,rdkhalandar@gmail.com,rdkhalandar@gmail.com
+'1594,PATEEL VEERABHADRA  GOWD,FINANCE AND ACCOUNTS,ASSISTANT MANAGER,vbgowd@gmail.com ,vgowda@slrm.in
+'1597,CHATRAPPA     ,MECHANICAL - RMS,TECHNICIAN,chatrappashindli@gmail.com,chatrappashindli@gmail.com
+'1601,RAKESHA  JANA,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,rakeshjswrb8@gmail.com,rakeshjswrb8@gmail.com
+'1602,MANJUNATHA G    ,MECHANICAL - RMS,TECHNICIAN,manjuvrp66@gmail.com,manjuvrp66@gmail.com
+'1603,N MANJUNATHA    ,MECHANICAL - RMS,SENIOR TECHNICIAN GRADE - II,manjun121216@gmail.com,manjun121216@gmail.com
+'1609,K RAMALI    ,SECURITY,JUNIOR ASSISTANT,ramalikramalik2121@gmail.com,ramalikramalik2121@gmail.com
+'1610,RAJASHEKARA   .,E AND A - SMS,TECHNICIAN,komalpurr@gmail.com,komalpurr@gmail.com
+'1611,PRASHANT KUMAR  TIWARI ,STORES,JUNIOR ENGINEER,prashantup5@gmail.com,prashantup5@gmail.com
+'1612,K RAMALI  SAHEB ,E AND A - CMD,TECHNICIAN,Ramalisab @gmail.com,Ramalisab@gmail.com
+'1613,R SUBHAN    ,MECHANICAL - SMS,TECHNICIAN,Subhanreddy786@gmail.com,Subhanreddy786@gmail.com
+'1614,A MANJUNATHA    ,E AND A - CMD,TECHNICIAN,a6752547@gmail.com,a6752547@gmail.com
+'1616,VIJAYENDRA M  P ,MARKETING,ASSISTANT MANAGER,vijayendraibm@gmail.com,mktg@slrm.co.in
+'1617,SIDDAPPA B  MULAKURI ,SECURITY,OFFICER,siddappamulakuri243@gmail.com,siddappamulakuri243@gmail.com
+'1623,MAILARAPPA ETI    ,SECURITY,SUPERVISOR,Mailarappamailarappa657@gmail.com,Mailarappamailarappa657@gmail.com
+'1624,VITTHAL BANASI    ,SECURITY,SUPERVISOR,banasivitthal20@gmail.com,banasivitthal20@gmail.com
+'1627,SURESH NAIK    ,MECHANICAL - SMS,SENIOR TECHNICIAN,sn339166@gmail.com,sn339166@gmail.com
+'1628,KARIBASAPPA U    .,SMS - OPERATION,TECHNICIAN,karibasappaupper53@gmail.com,karibasappaupper53@gmail.com
+'1629,PRADEEPA N  T M,SMS - OPERATION,TECHNICIAN,ntmpradeep98@gmail.com,ntmpradeep98@gmail.com
+'1631,L LAKSHMANA  NAIK ,MECHANICAL - SMS,ENGINEER,lakshamannaik144@gmail.com,lakshamannaik144@gmail.com
+'1633,NITHINKUMAR   S,MARKETING,ENGINEER,nithin2869@gmail.com,nithin2869@gmail.com
+'1638,PARASURAM     .,SMS - OPERATION,TECHNICIAN,,
+'1639,PRAKASH D    .,MBF - OPERATION,ASSISTANT MANAGER,Prakash1508@rediffmail.com,Prakash1508@rediffmail.com
+'1640,K M  CHANNAMALLIKARJUNA ,SAFETY AND ENVIRONMENT,SENIOR FIREMAN CUM DRIVER,kmmalli1970@gmail.com,kmmalli1970@gmail.com
+'1641,K GANESH  NAYAKA ,RMS - OPERATION,MANAGER,ganeshkhpt@gmail.com,ganeshk@slrm.in
+'1644,CHANDRASHEKHAR     ,SECURITY,SUPERVISOR,ccdannur@gmail.com,ccdannur@gmail.com
+'1645,S SATHYA  RAJA ,SAFETY AND ENVIRONMENT,FIREMEN CUM DRIVER,satyrajsatyraj227@gmail.com,satyrajsatyraj227@gmail.com
+'1647,D LAKSHMAN    ,SINTER PLANT - OPERATION,JUNIOR ASSISTANT,,
+'1648,MALLAYYA     ,SMS - OPERATION,SENIOR TECHNICIAN,mallayyabommanal6@gmail.com,mallayyabommanal6@gmail.com
+'1649,UDAYA KUMAR  S ,UTILITY,ENGINEER,udayanaik3242@gmail.com,udayanayaka3242@gmail.com
+'1650,MANEGARA BASAMMA    .,HR AND ADMIN,MULTIPLE ASSISTANT,Basamma1650@gmail.com,Basamma1650@gmail.com
+'1652,J BASAVARAJA  .  ,MECHANICAL - MBF,SENIOR ENGINEER,Javalibasava123@gmail.com ,Javalibasava123@gmail.com
+'1653,MANJUNATHA     .,SMS - OPERATION,JUNIOR TECHNICIAN,manjunathaedigar16@gmail.com,manjunathaedigar16@gmail.com
+'1654,H   DURUGESHA,E AND A - SMS,TECHNICIAN,durugeshh6@gmail.com,durugeshh6@gmail.com
+'1655,BELLARY RAPHIKA    .,SAFETY AND ENVIRONMENT,JUNIOR ASSISTANT,ballarirafiq143@gmail.com,Ehs@slrm.in
+'1656,N SAMEER  .  ,MECHANICAL - MBF,JUNIOR TECHNICIAN,Sameern2182@gmail.com,Sameern2182@ Gmail.com
+'1657,A IMAMA  HUSEN ,HORTICULTURE,JUNIOR ASSISTANT,imamhussain5331@gmail.com,imamhussain5331@gmail.com
+'1658,JAPARA     SABA,SMS - OPERATION,JUNIOR ASSISTANT,,
+'1659,PRAVEENAKUMARA UMESH  BELAVADI ,PRODUCTION PLANNING AND CONTROL,ENGINEER,praveenakumarub1996@gmail.com,praveenakumarub1996@gmail.com
+'1660,E AMBARISH    .,SMS - OPERATION,TECHNICIAN,,
+'1661,GANESH     ,RMS - OPERATION,SENIOR TECHNICIAN,ganeshar9999@gmail.com,ganeshar9999@gmail.com
+'1665,SHIVA KUMAR  G ,E AND A - RMS,SENIOR TECHNICIAN,shivagkumar542@gmail.com,shivagkumar542@gmail.com
+'1666,KALERA MAHESH    ,RMS - OPERATION,ENGINEER,maheshkalera1909@gmail.com,maheshkalera1909@gmail.com
+'1668,G PARASHURAM    ,E AND A - CMD,SENIOR TECHNICIAN,rpram8135@gmail.com,pramrutha387@gmail.com
+'1670,K SHASHIKUMAR    ,QA AND QC,ENGINEER,,
+'1672,RAMESHA C    ,E AND A - CMD,TECHNICIAN,ramesha1728@gmail.com,ramesha1728@gmail.com
+'1674,E   BASAVARAJA,E AND A - SMS,JUNIOR TECHNICIAN,,
+'1676,V ANDANAPPA    ,MECHANICAL - CRANE,SENIOR TECHNICIAN GRADE - II,anandavkbl87@gmail.com,anandavkbl87@gmail.com
+'1677,ANITHA     R,FINANCE AND ACCOUNTS,OFFICER,angeljai88@gmail.com,angeljai88@gmail.com
+'1682,Abhishek  Mukherjee,FINANCE AND ACCOUNTS,SENIOR ASSISTANT GENERAL MANAGER,abhishekmukherjee05@gmail.com,amukherjee@slrm.in
+'1683,KENCHAPPA CHAPATI    ,SECURITY,SUPERVISOR,,
+'1686,SHARANAPPA P  J ,QA AND QC,ENGINEER,sharanamt14044@gmail.com,sharanamt14044@gmail.com
+'1689,RATNA  KARA ,QA AND QC,ENGINEER,ratnakarjoshi3@gmail.com,ratnakarajoshi3@gmail.com
+'1691,ANJINAPPA  UPPARU,SAFETY AND ENVIRONMENT,FIREMEN CUM DRIVER,upparanjinappa@gmail.com,upparanjinappa@gmail.com
+'1695,AMBARESH P    .,MECHANICAL - SMS,TECHNICIAN,,
+'1697,PRABHAKARA GOLLARA    ,SMS - OPERATION,SENIOR OPERATOR,,
+'1702,ANIL KUMAR  M ,SECURITY,MANAGER,anumanju24@gmail.com,anilnair@slrm.in
+'1703,GONDALE   PARASHURAMA,E AND A - CMD,SENIOR TECHNICIAN,parashuramgondali7@gmail.com,parashuramgondali7@gmail.com
+'1704,ANJANEYA     ,OCCUPATIONAL HEALTH CENTER,JUNIOR OFFICER,anjipmrd74@gmail.com,anjipmrd74@gmail.com
+'1705,TALAVAR PAMPAPATHI    ,MECHANICAL - SMS,SENIOR TECHNICIAN GRADE - II,pampamm71@gmail.com,pampamm71@gmail.com
+'1711,M RAMANJINAYYA    .,SMS - OPERATION,JUNIOR TECHNICIAN,,
+'1716,VINOOP K    ,SECURITY,ASSISTANT,vinoopnair304@gmail.com,vinoopnair304@gmail.com
+'1721,KAUSHLENDRA   KUMAR,MARKETING,MANAGER,kaushlendra11@gmail.com,kaushlendra.k@slrm.in
+'1723,M HUSEN  BASHA ,MECHANICAL - RMS,JUNIOR ENGINEER,husenbhasha1994@gmail.com,husenbhasha1994@gmail.com
+'1725,Panchanan  Mishra,MARKETING,ASSISTANT GENERAL MANAGER,mishra.pm2006@gmail.com,panchanan.mishra@slrm.in
+'1727,M PRASHANT    ,E AND A - CMD,ENGINEER,mprashanthkool@gmail.com,mprashanthkool@gmail.com
+'1728,KOTRESHA A    ,E AND A - CMD,FOREMAN,akotresha51@gmail.com,akotresha51@gmail.com
+'1732,VISHWANATHA   L,E AND A - SMS,ENGINEER,vishwanathalv661@gmail.com,vishwanathalv661@gmail.com
+'1734,S VIJAYAKUMAR  .  ,OCCUPATIONAL HEALTH CENTER,JUNIOR OFFICER,vijayyadavs1996@gmail.com,vijayyadavs1996@gmail.com
+'1737,SHAHID ALI  B ,RMS - OPERATION,TECHNICIAN,,
+'1739,RAVINDRA MADIVALAR    ,E AND A - CMD,SENIOR TECHNICIAN,ravindramadivalar47@gmail.com,ravindramadivalar47@gmail.com
+'1743,HOSAMANE VEERANA  GOUDA ,E AND A - CMD,SENIOR ENGINEER,veeruph123@gmail.com,veeruph123@gmail.com
+'1749,VINOD KUMAR  RAY ,SMS - OPERATION,SENIOR TECHNICIAN,vinodkumarrai1986@gmail.com,vinodkumarrai1986@gmail.com
+'1750,ASHOK SINGH    .,SMS - OPERATION,SENIOR TECHNICIAN,ashoksingslrm1750@gmail.com,ashoksingslrm1750@gmail.com
+'1751,YOGENDRA   CHATURVEDI,MANAGEMENT,CHIEF OPERATING OFFICER,y.chaturvedi@rediffmail.com,y.chaturvedi@rediffmail.com
+'1752,SANTHOSH KUMAR  N ,FINANCE AND ACCOUNTS,SENIOR OFFICER,santhoshkumarkml83@gmail.com,accounts_project@slrm.in
+'1759,SANTHOSHA M  G ,E AND A - SINTER PLANT,JUNIOR ENGINEER,santhoshmg2110@gmail.com,santhoshmg2110@gmail.com
+'1760,HONNURAALI     .,SINTER PLANT - OPERATION,SENIOR ENGINEER,honnuraali@gmail.com,honnuraali@gmail.com
+'1761,A KAVIRAJA    ,QA AND QC,ENGINEER,kaviraj14001@gmail.com,kaviraj14001@gmail.com
+'1765,C HARISH    ,E AND A - RMS,SENIOR ENGINEER,chitwadgiharisha@gmail.com,chitwadgiharisha@gmail.com
+'1780,PRASHANTH S  M ,STORES,WEIGH BRIDGE - OPERATOR,prashanthsm8514@gmail.com,prashanthsm8514@gmail.com
+'1782,SANJANA     P,FINANCE AND ACCOUNTS,JUNIOR OFFICER,pssanjana7@gmail.com,pssanjana7@gmail.com
+'1790,AKARSHA M  R ,CIVIL,SENIOR ENGINEER,akarshamr338@gmail.com,akarshamr338@gmail.com
+'1791,VEERESH     H,MARKETING,OFFICER,veersh123sgp@gmail.com,veersh123sgp@gmail.com
+'1792,HUDDAR GAJANAND    ,SECURITY,OFFICER,gajanandhuddar99@gmail.com,gajanandhuddar99@gmail.com
+'1797,ANJANEYA    VADDANAKATTI,SMS - OPERATION,OPERATOR - CRANE,,
+'1798,M MOULA  HUSSAIN ,MECHANICAL - MBF,SENIOR TECHNICIAN,mmoulahussain1994@gmail.com,mmoulahussain1994@gmail.com
+'1800,ANIL KUMAR  A ,BULK RAW MATERIAL,OPERATOR - COMPUTER,anilani799@gmail.com,anilani799@gmail.com
+'1803,VAIBHAV GADWAL  R ,E AND A - RMS,ENGINEER,vaibhavr755@gmail.com,vaibhavr755@gmail.com
+'1806,SRINIVASA     B,MARKETING,OFFICER,drsrinivasb@gmail.com,drsrinivasb@gmail.com
+'1808,SHIDLINGAPPA     ,SECURITY,SUPERVISOR,shiddukk@gmail.com,shiddukk@gmail.com
+'1820,ERAPPA BALIGER    ,LEGAL AND LIASIONING ,OFFICER,erappa.baligar@gmail.com,erappa.baligar@gmail.com
+'1821,RAGHAVENDRA   KURUBARA,CIVIL,ENGINEER,raghukk995@gmail.com,raghukk995@gmail.com
+'1822,MANDALA BHATTI  CHAND BASHA,SMS - OPERATION,TECHNICIAN,chandabashamb125@gmail.com,chandabashamb125@gmail.com
+'1823,HADAPADA RAVIKUMAR    ,MECHANICAL - CRANE,SENIOR TECHNICIAN GRADE - II,Dhanushjsw@gmail.com,Dhanushjsw@gmail.com
+'1826,SHARANAPPA B    ,PRODUCTION PLANNING AND CONTROL,ENGINEER,Sharanappa12048@gmail.com,Sharanappa12048@gmail.com
+'1827,RAVI     ,MECHANICAL - CRANE,SENIOR TECHNICIAN,ravihligi@gmail.com,ravihligi@gmail.com
+'1828,ASHISH KUMAR  SINGH ,QA AND QC,ASSISTANT MANAGER,as7067968@gmail.com,as7067968@gmail.com
+'1829,B HEMANTHKUMAR  .  ,STORES,WEIGH BRIDGE - OPERATOR,hemanthkumar3816@gmail.com,hemanthkumar3816@gmail.com
+'1835,AJAY KUMAR    .,SECURITY,SECURITY GUARD,ajaykumarbgs0102@gmail.com,ajaykumarbgs0102@gmail.com
+'1836,VIRUPAKSHA    .,MECHANICAL - MBF,SENIOR ENGINEER,virupakshapoojar7601@gmail.com,virupakshapoojar7601@gmail.com
+'1845,GUDLANOORU NEELAPPA    .,STORES,JUNIOR ASSISTANT,neelappagudlanur1991@gmail.com,neelappagudlanur1991@gmail.com
+'1848,ANJI   BASAVARAJA,SAFETY AND ENVIRONMENT,FIREMEN CUM DRIVER,anjibasavaraj4584@gmail.com,anjibasavaraj4584@gmail.com
+'1849,M     KARTHIK,SAFETY AND ENVIRONMENT,FIREMEN CUM DRIVER,karthikm575@gmail.com,karthikm575@gmail.com
+'1851,MUNNA SHARMA    ,SMS - OPERATION,OPERATOR - CRANE,,
+'1852,VENKATESHA H    .,SMS - OPERATION,SENIOR OPERATOR,hvenki19@gmail.com,hvenki19@gmail.com
+'1856,B. RAMA  MOHAN ,SECURITY,SUPERVISOR,brammohan70@gmail.com,brammohan70@gmail.com
+'1861,ANURADHA   K,SECURITY,JUNIOR ASSISTANT,anuradha.hanu9591@gmail.com,payroll@slrm.in
+'1863,DEEPTI   WADHWANI,HR AND ADMIN,MANAGER,wadhwanideepti@rediffmail.com,hr_deeptiwadhwani@slrm.in
+'1870,DIWAKAR H    ,QA AND QC,JUNIOR ENGINEER,diwakarh1998@gmail.com,diwakarh1998@gmail.com
+'1872,UNNIKRISHNAN K    ,QA AND QC,DEPUTY MANAGER,unnikrishnan.k78@gmail.com,unnikrishnan.k78@gmail.com
+'1874,RAMAKRISHNA R    .,STORES,OFFICER,ram.rangopantha@gmail.com,ram.rangopantha@gmail.com
+'1875,RAJAVALI     ,HORTICULTURE,JUNIOR ASSISTANT,NA,NA
+'1876,MEHABOOB A  M ,BULK RAW MATERIAL,ASSISTANT,,
+'1879,MAYANK SAHANI    .,RMS - OPERATION,SENIOR ENGINEER,msahani39@gmail.com,msahani39@gmail.com
+'1881,VISHAL KUMAR    .,STORES,JUNIOR ASSISTANT,vishalsinghnavner@gmail.com,vishalsinghnavner@gmail.com
+'1884,VASANTHAKUMARA S    ,RMS - OPERATION,SENIOR ENGINEER,vasanthgs75@gmail.com,vasanthgs75@gmail.com
+'1885,ABHISHEK PATIL    ,RMS - OPERATION,SENIOR ENGINEER,abhishekpatil.hg@gmail.com,abhishekpatil.hg@gmail.com
+'1886,MANJUNATHA KALAL  .  ,COMMERCIAL,SENIOR ENGINEER,manjunathkala123@gmail.com,manju.k@slrm.in
+'1896,HAMPI     CHARANARAJA,FINANCE AND ACCOUNTS,SENIOR OFFICER,charanrajhampi@gmail.com,charanrajhampi@gmail.com
+'1900,ANOOP K    ,SECURITY,ASSISTANT,anoopn099@gmail.com,anoopn099@gmail.com
+'1905,ATUL  BANSAL,E AND A - RMS,ASSISTANT GENERAL MANAGER,bansalkumaratul@gmail.com,atul.bansal@slrm.in
+'1908,V MANOJA    ,SMS - OPERATION,JUNIOR TECHNICIAN,manojvagga999@gmail.com,manojvagga999@gmail.com
+'1910,DAYANAND ANEKALLU    .,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR ENGINEER,aaradhayadaya@gmail.com,aaradhayadaya@gmail.com
+'1911,MOULA HUSSEIN  BUKKITAGARA ,SMS - OPERATION,OPERATOR - CRANE,,
+'1912,SURYANARAYANA K  Y ,MECHANICAL - MBF,MANAGER,kysurya@gmail.com,kysurya@gmail.com
+'1915,ABHISHEK G  B ,QA AND QC,SENIOR CHEMIST,abhishek.gb7@gmail.com,abhishek.gb7@gmail.com
+'1916,MEGHARAJA CHALAVADI    ,SECURITY,ENGINEER,megharaja98@gmail.com,megharaja98@gmail.com
+'1924,JILAN BHASHA  A ,MECHANICAL - MBF,JUNIOR TECHNICIAN,jilanjilanbasha293@gmail.com,jilanjilanbasha293@gmail.com
+'1927, MARATI  RUPABAI ,SECURITY,MULTIPLE ASSISTANT,bairoopa198@gmail.com,bairoopa198@gmail.com
+'1930,SHIVARAJA S    ,MECHANICAL - SMS,SENIOR TECHNICIAN,sshivaraja8762@gmail.com,sshivaraja8762@gmail.com
+'1931,ANAND  BARADUR,MECHANICAL - SMS,SENIOR TECHNICIAN,anandbaradur436@gmail.com,anandbaradur436@gmail.com
+'1932,MANJUNATH KACHATI    ,MECHANICAL - SMS,TECHNICIAN,,
+'1933,G JAGADEESHA   .,QA AND QC,CHEMIST,Jagadeeshg16599@gmail.com,Jagadeeshg16599@gmail.com
+'1938,PARISE MOHAN    .,QA AND QC,SENIOR ENGINEER,parise.mohan1090@gmail.com,mohanp@slrm.in
+'1941,KEMAYNAIK L    ,MECHANICAL - RMS,TECHNICIAN,gayathrikemyanaik@gmail.com,gayathrikemyanaik@gmail.com
+'1945,MANJUNATHA U  .  ,QA AND QC,CHEMIST,manjunathauppar123@gmail.com,manjunathauppar123@gmail.com
+'1947,SHANKRANAIK G    .,STORES,JUNIOR ASSISTANT,shankranaik2016@gmail.com,shankranaik2016@gmail.com
+'1949,VENKATASUBBAIAH   .  ,MECHANICAL - SINTER PLANT,DEPUTY MANAGER,abbi156@gmail.com,abbi156@gmail.com
+'1951,HARE RAM  YADAV ,MBF - OPERATION,OPERATOR,hareramslrm@gmail.com,hareramslrm@gmail.com
+'1952,VIJAY   .  ,SECURITY,SENIOR DEPUTY GENERAL MANAGER,vijay01@live.co.uk,vijay_nehra@slrm.in
+'1961,RAJENDRA PATIL    ,SECURITY,OFFICER,patilrajendra313@gmail.com,patilrajendra313@gmail.com
+'1963,NAREN LOHAN    ,SECURITY,OFFICER,lahon1971@gmail.com,lahon1971@gmail.com
+'1966,KOUSHIK E    ,QA AND QC,ENGINEER,koushikediga3@gamil.com,koushikediga3@gamil.com
+'1968,NANDEESHA K    .,PRODUCTION PLANNING AND CONTROL,ASSISTANT,nandimegha97@gmail.com,nandimegha97@gmail.com
+'1969,SWAMY K  S ,PRODUCTION PLANNING AND CONTROL,OFFICER,swamyks0351@gmail.com,swamyks0351@gmail.com
+'1970,OBALESHA H    ,PRODUCTION PLANNING AND CONTROL,ASSISTANT,obalesh1997@gmail.com,obalesh1997@gmail.com
+'1971,KANAKAPPA     ,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,kanakappabasapur@gmail.com,kanakappabasapur@gmail.com
+'1972,KRISHNA NAIK  Y S,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,krishnanaik963@gmail.com,krishnanaik963@gmail.com
+'1973,DUSHYANT SINGH    .,SECURITY,MANAGER,singhdparmar339191@gmail.com,singhdparmar339191@gmail.com
+'1978,ARUNACHARI D  K ,MECHANICAL - MBF,SENIOR ENGINEER,arunacharidkghl@gmail.com,arunacharidkghl@gmail.com
+'1979,MANOJ A    ,MECHANICAL - CRANE,ENGINEER,manojhyr2@gmail.com,manojhyr2@gmail.com
+'1981,NANDEESH PATTAN  R ,STORES,DEPUTY MANAGER,nandeesh.r.pattan@gmail.com,nandeeshrp@slrm.in
+'1986,KOTRESH K  M ,MECHANICAL - CRANE,SENIOR ENGINEER,Kotreshkm18@gmail.com,Kotreshkm18@gmail.com
+'1987,PRAVEENKUMAR G    ,MECHANICAL - CRANE,SENIOR ENGINEER,praveenaik9630@gmail.com,praveenaik9630@gmail.com
+'1988,VADDARA SRINIVAS    .,STORES,WEIGH BRIDGE - OPERATOR,,
+'1989,GIRISH KUMARA  A ,FINANCE AND ACCOUNTS,ASSISTANT MANAGER,shivagirishkumara@gmail.com,shivagirishkumara@gmail.com
+'1990,BABU EMMI    .,SECURITY,SENIOR SUPERVISOR,bbmm1006@gmail.com,bbmm1006@gmail.com
+'1991,SHIVAKUMARA M  .  ,CSR,JUNIOR OFFICER,mshivakumar562@gmail.com,mshivakumar562@gmail.com
+'1992,GADILINGAPPA M  H ,MECHANICAL - SMS,SENIOR ENGINEER,gadilingamh@gmail.com,gadilingamh@gmail.com
+'1993,DEEPAK BILLUR   .,MECHANICAL - MBF,SENIOR MANAGER,deepakbillur.atn@gmail.com,deepak.billur@slrm.in
+'1995,SATISH KUMAR    ,SECURITY,SENIOR SECURITY GUARD,satishkumarkharkhari1993@gmail.com,satishkumarkharkhari1993@gmail.com
+'1997,UMAKANTA NAYAK    ,MBF - OPERATION,OPERATOR,umakantanayak197702@gmail.com,umakantanayak197702@gmail.com
+'1998,MAHESWAR MALLICK    ,MBF - OPERATION,OPERATOR,maheswarmallick1998@gmail.com,maheswarmallick1998@gmail.com
+'1999,PAMPAPATHI K    .,MECHANICAL - SMS,SENIOR ENGINEER,pampapathi.k2000@gmail.com,pampapathi.k2000@gmail.com
+'2003,NAGARAJA     .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,nagaraja0222@gmail.com,nagaraja0222@gmail.com
+'2005,NAGARAJ   .  ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,nagarajamrutha50@gmail.com,nagarajamrutha50@gmail.com
+'2007,HULAGAPPA   .  ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,hulagappa002@gmail.com,hulagappa002@gmail.com
+'2008,BASAVARAJ   .  ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,barkerbavaraj02@gmail.com,barkerbavaraj02@gmail.com
+'2009,PUNDALIK   .  ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,poojarpundalik@gmail.com,poojarpundalik@gmail.com
+'2011,MADIVALARA     SURESHA,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,sureshamadival7@gmail.com,sureshamadival7@gmail.com
+'2014,SAMEER P    ,UTILITY,JUNIOR TECHNICIAN,,
+'2021,K     DURUGESHA,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,durugeshak776@gmail.com,durugeshak776@gmail.com
+'2022,SANKETHA R  LAMBANI ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,sankethrlambani454@gmail.com,sankethrlambani454@gmail.com
+'2023,HULUGAJJA MALAVI    MALAVI,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,hulugesha6@gmail.com,hulugesha6@gmail.com
+'2025,SOMAPPA     KOLLAPPANARA,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,somappak785@gmail.com,somappak785@gmail.com
+'2026,SOMAPPA     VADDINAKATTE,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,,
+'2027,MANJUNATHA     G,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,manjunathamanjunatha6@gmail.com,manjunathamanjunatha6@gmail.com
+'2028,SURESH     U,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,surebilla143@gmail.com,surebilla143@gmail.com
+'2029,ADIL NAVAZ  K ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,adilnavaz059@gmail.com,adilnavaz059@gmail.com
+'2030,JAHANGEER NAGARI    ,RMS - OPERATION,ENGINEER,jahangeernagari27@gmail.com,jahangeernagari27@gmail.com
+'2032,PRADEEP M    ,MBF - OPERATION,ENGINEER,pradeep316m@gmail.com,pradeep316m@gmail.com
+'2035,B KOTRESH    ,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,bkotresh155@gmail.com,bkotresh155@gmail.com
+'2036,GUDADESHA M    ,MECHANICAL - RMS,SENIOR ENGINEER,gudadesh1998@gmail.com,gudadesh1998@gmail.com
+'2037,NEKARAKAVIRAJA     .,MECHANICAL - SMS,SENIOR ENGINEER,nkavi027@gmail.com,nkavi027@gmail.com
+'2038,VINAYAKA D    ,COMMERCIAL,SENIOR ENGINEER,vinayaka9035@gmail.com,d.vinay@slrm.in
+'2041,SURESH KUMAR    ,UTILITY,SENIOR ENGINEER,sk508me15054@gmail.com,sk508me15054@gmail.com
+'2042,ASHOK L  O ,PRODUCTION PLANNING AND CONTROL,ENGINEER,ashokmmrock@gmail.com,ashokmmrock@gmail.com
+'2044,POHADARE VIKRAM  BANDUJI ,QA AND QC,DEPUTY MANAGER,vickypohadare@gmail.com,vikram.p@slrm.in
+'2046,MANMOHAN VIJAYSINGH TOMAR,BRIGHT BAR AND HEAT TREATMENT,SENIOR ASSISTANT GENERAL MANAGER,manmohantomar22984@gmail.com,tomarmv@slrm.in
+'2047,PRAVEENA G    ,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,g.praveen34@gmail.com,g.praveen34@gmail.com
+'2048,JAGADEESHA   .  ,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,jagadeeshmoti124@gmail.com,jagadeeshmoti124@gmail.com
+'2053,RAGHAVENDRA K    ,QA AND QC,JUNIOR ENGINEER,rr933360@gmail.com,rr933360@gmail.com
+'2054,C PRAVEEN    ,QA AND QC,JUNIOR CHEMIST,praveenck7090@gmail.com,praveenck7090@gmail.com
+'2056,HARIKANT TIWARI    ,QA AND QC,DEPUTY MANAGER,t.harikanthayahavo.com,t.harikant@yahoo.com
+'2059,RAGHU G    ,MBF - OPERATION,ASSISTANT GENERAL MANAGER,raghughsl2020@gmail.com,raghughsl2020@gmail.com
+'2060,BHEEMAPPA ULIGAYI    ,UTILITY,SENIOR TECHNICIAN,bheemappauligayi@gmail.com,bheemappauligayi@gmail.com
+'2061,CHIRANJEVI P    ,UTILITY,SENIOR TECHNICIAN,chiranjevihb64@gmail.com,chiranjevihb64@gmail.com
+'2062,BABUSWAMI S    ,UTILITY,SENIOR TECHNICIAN,,
+'2063,TEEKYANAIK D    ,UTILITY,TECHNICIAN,teekyanaik996@gmail.com,teekyanaik996@gmail.com
+'2068,K MANJUNATH    ,MBF - OPERATION,JUNIOR ENGINEER,mk1074196@gmail.com,mk1074196@gmail.com
+'2072,ARITRA   ROUTH,QA AND QC,ASSISTANT MANAGER,aritrarouth@gmail.com,aritrarouth@slrm.in
+'2076,SUNIL SINGH    .,SECURITY,SUPERVISOR,8279237139ss@gmail.com,8279237139ss@gmail.com
+'2077,DODDA    BASAVARAJA,FINANCE AND ACCOUNTS,MULTIPLE ASSISTANT,jaihanuma9686@gmail.com,jaihanuma9686@gmail.com
+'2079,ROHITPRASAD     ,PRODUCTION PLANNING AND CONTROL,ENGINEER,rohitprasadrajput18427@gmail.com,rohitprasadrajput18427@gmail.com
+'2083,H   ARUN,E AND A - RMS,SENIOR ENGINEER,arunheee.rymec@gmail.com,arunheee.rymec@gmail.com
+'2091,MAHESHA U    ,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN,,
+'2094,HANUMANTHA G  S ,MECHANICAL - SINTER PLANT,ENGINEER,hanumanthags220@gmail.com,hanumanthags220@gmail.com
+'2095,Y GANESH    ,UTILITY,SENIOR ENGINEER,yganeshyganesh@gmail.com,yganeshyganesh@gmail.com
+'2096,RAJESH GANESH  PATLE ,PRODUCTION PLANNING AND CONTROL,DEPUTY MANAGER,patlerajesh199@gmail.com,patlerajesh199@gmail.com
+'2097,ANKUR   MATHUR,FINANCE AND ACCOUNTS,SENIOR ASSISTANT GENERAL MANAGER,caankur19@gmail.com,ankur.mathur@slrm.in
+'2098,BRIJESH KUMAR  UPADHYAY ,MD - OFFICE,ASSISTANT GENERAL MANAGER,acma.brijesh@gmail.com,brijesh@slrm.in
+'2099,BABU KUMAR   .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,,
+'2100,ADRI     SHIVARAJA,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,shivarajaadri@gmail.com,shivarajaadri@gmail.com
+'2101,T  GANDEPPA,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,,
+'2102,NANDINI P    .,SECURITY,JUNIOR SECURITY GUARD,nandini2216@gmail.com,nandini2216@gmail.com
+'2103,AKHAY BARMAN    ,SECURITY,SECURITY GUARD,akhaybarman45@gmail.com,akhaybarman45@gmail.com
+'2104,DURGYANAIK S    .,QA AND QC,JUNIOR CHEMIST,sdurgyanaik@gmail.com,sdurgyanaik@gmail.com
+'2106,ARSHADKHAN     .,QA AND QC,JUNIOR CHEMIST,arshadkhankhan02809@gmail.com,arshadkhankhan02809@gmail.com
+'2110,PREMKUMAR     G,FINANCE AND ACCOUNTS,JUNIOR OFFICER,gpremkumarjesus555@gmail.com,premkumar@slrm.in
+'2113,LAXMAN PARANDI  .  ,SECURITY,OFFICER,laxmanpandi@gmail.com,laxmanparndi@gmail.com
+'2114,VINODARAJA     ,INDIRECT TAXES,JUNIOR OFFICER,vinodarajamavinalli@gmail.com,vinodarajamavinalli@gmail.com
+'2116,KOTRESHA ULLAGADDI    ,SMS - OPERATION,JUNIOR TECHNICIAN,kotreshu1994@gmail.com,kotreshu1994@gmail.com
+'2120,PANDURADDI   .  ,SECURITY,SUPERVISOR,pandureddy05272@gmail.com,pandureddy05272@gmail.com
+'2124,RAGHAVENDRA PATRADA    .,RMS - OPERATION,OPERATOR - CRANE,raghavendrap713@gmail.com,raghavendrap713@gmail.com
+'2129,MAQBOOL BASHA  K ,MECHANICAL - SINTER PLANT,ASSISTANT MANAGER,maqboolbashak@gmail.com,maqboolbashak@gmail.com
+'2130,BASAVARAJA D    .,E AND A - SINTER PLANT,ENGINEER,basavaraj199101@gmail.com,basavaraj199101@gmail.com
+'2135,K VENKATA  RAGHAVENDRA ,INDIRECT TAXES,SENIOR DEPUTY GENERAL MANAGER,venkatraghu2112@gmail.com,venkatraghu@slrm.in
+'2139,KAMMARA PAVAN  KUMAR ,MBF - OPERATION,ENGINEER,pavanvishwakarma6851@gmail.com,pavanvishwakarma6851@gmail.com
+'2141,BHEEMAPPA     ,SECURITY,SUPERVISOR,bheemu247@gmail.com,bheemu247@gmail.com
+'2142,VENKATESH   KATIGIBEDARU,MBF - OPERATION,ENGINEER,kbvenky4@gmail.com,kbvenky4@gmail.com
+'2143,NAGAPPA     ,SECURITY,SUPERVISOR,nagarajbudihal6538@gmail.com,nagarajbudihal6538@gmail.com
+'2144,SUCHITHRA    . ,MIS AND IT,ENGINEER,suchithra2668@gmail.com,suchithra2668@gmail.com
+'2148,VADDARA LAKSHMI  .  ,HR AND ADMIN,ASSISTANT,vaddarulakshmi@gmail.com,attendance@slrm.in
+'2149,RAHUL KUMAR  JHA ,SECURITY,SUPERVISOR,rahulaanshikkumar@gmail.com,rahulaanshikkumar@gmail.com
+'2160,ANUPAM   GHOSH,SECURITY,SECURITY GUARD,ghoshanupam199@gmail.com,ghoshanupam199@gmail.com
+'2165,SHIVAYOGI B  SHEKKI ,INDIRECT TAXES,DEPUTY MANAGER,shivayogi.s@rediffmail.com,shivayogi2165@slrm.in
+'2166,S ANJANAPPA    ,MECHANICAL - MBF,FOREMAN,anjanappahyr@gmail.com,anjanappahyr@gmail.com
+'2167,MANOJ MANDAL    ,SECURITY,SECURITY GUARD,sismanojmandal@gmail.com,sismanojmandal@gmail.com
+'2169,KAMBANNA     ,RMS - OPERATION,JUNIOR TECHNICIAN,kambanna64@gmail.com,kambanna64@gmail.com
+'2171,NEELAKANTA MADIVALAR    .,RMS - OPERATION,JUNIOR TECHNICIAN,neelakanthaneelakantha79@gmail.com,neelakanthaneelakantha79@gmail.com
+'2172,S MANJUNATH    ,RMS - OPERATION,JUNIOR TECHNICIAN,manjunath1998hpt@gmail.com,manjunath1998hpt@gmail.com
+'2174,AMAN   SINGH,MECHANICAL - MBF,SENIOR ENGINEER,amansingh1038@gmail.com,amansingh1038@gmail.com
+'2175,RABINS TIWARI    ,SECURITY,ASSISTANT SUPERVISOR,trabinsh@gmail.com,trabinsh@gmail.com
+'2176,GADILINGAPPA  B,QA AND QC,JUNIOR CHEMIST,gadil2254@gmail.com,gadil2254@gmail.com
+'2177,U B  PRAJWAL ,QA AND QC,JUNIOR CHEMIST,prajwalhpt7@gmail.com,prajwalhpt7@gmail.com
+'2178,H PURUSHOTHAMA  NAIK ,QA AND QC,JUNIOR CHEMIST,hpnaik06@gmail.com,hpnaik06@gmail.com
+'2179,H MANJUNATHA    .,SINTER PLANT - OPERATION,SENIOR OPERATOR,manjunathhmanjunathh014@gmail.com,manjunathhmanjunathh014@gmail.com
+'2180,NIDUGURTHI  SHIVARAJA,SINTER PLANT - OPERATION,ENGINEER,rajashiva904@gmail.com,rajashiva904@gmail.com
+'2181,PUJARA VEERANNA    .,SINTER PLANT - OPERATION,SENIOR OPERATOR,veeru3291@gmail.com,v6417897@gmail.com
+'2183,RAMASHREE K  N ,AUDIT,SENIOR ASSISTANT,kavyashreekn98@gmail.com,slrmaudit@slrm.in
+'2184,DOLLINA YOGANAND    ,QA AND QC,JUNIOR TECHNICIAN,nandayoganand@gmail.com,nandayoganand@gmail.com
+'2186,BASAVANA GOWDA  K ,SMS - OPERATION,ASSISTANT MANAGER,kbasavapruthvi@gmail.com,kbasavapruthvi@gmail.com
+'2188,YARISWAMY K    .,POWER PLANT - OPERATION AND MAINTENANCE,BOILER OPERATOR,yariswamikotihall7293@gmail.com,yariswamikotihall7293@gmail.com
+'2189,MAHANTA GOUDA  MUKKANNAVAR ,SECURITY,ASSISTANT SUPERVISOR,goudamahanta3@gmail.com,goudamahanta3@gmail.com
+'2191,YELLAPPA   N,MARKETING,OFFICER,yellappa.nimbagal@gmail.com,logistics@slrm.in
+'2196,SATISH KUMAR  MISHRA ,BRIGHT BAR AND HEAT TREATMENT,SENIOR OPERATOR,satishkumarmishra747@gmail.com,satishkumarmishra747@gmail.com
+'2200,MANJUNATHA KUMAR  K S,RMS - OPERATION,ENGINEER,manjunatha8181@gmail.com,manjunatha8181@gmail.com
+'2202,UMESHA     .,RMS - OPERATION,JUNIOR ENGINEER,umeshaholagundi@gmail.com,umeshaholagundi@gmail.com
+'2203,TAMINAN JAGADISH    ,BRIGHT BAR AND HEAT TREATMENT,OPERATOR,tamminanaja3@gmail.com,tamminanaja3@gmail.com
+'2206,MANIKANTA MANJUNATHA  .  ,MIS AND IT,ENGINEER,manikanta_m@outlook.com,manikanta_m@outlook.com
+'2208,HARI NANDAN  SHARMA ,SECURITY,SUPERVISOR,harinandansharma47@gmail.com,harinandansharma47@gmail.com
+'2211,SIDDESH     ,MECHANICAL - CRANE,TECHNICIAN,siddeshachalavadi906@gmail.com,siddeshchalavadi906@gmail.com
+'2212,KARIBASAPPA   CHALAVADI,MECHANICAL - CRANE,TECHNICIAN,basavaraj.c.basava807@gmail.com,basavaraj.c.basava807@gmail.com
+'2213,VEERESH ANGADI    .,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,veereshangadi1999@gmail.com,veereshangadi1999@gmail.com
+'2214,GURUBASAVARAJA K    .,SMS - OPERATION,JUNIOR ENGINEER,gurubasavamt@gmail.com,gurubasavamt@gmail.com
+'2216,VASANTA KUMARA  T ,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,vasanthv781@gmail.com,vasanthv781@gmail.com
+'2219,K   MARUTHI,CIVIL,SENIOR ENGINEER,maruthimorigere8@gmail.com,maruthimorigere8@gmail.com
+'2220,B GIRISH    ,QA AND QC,JUNIOR ENGINEER,gireeshabellary@gmail.com,gireeshabellary@gmail.com
+'2221,MADHU SUDHAN    ,MECHANICAL - CRANE,SENIOR TECHNICIAN,madhusudanms382@gmail.com,mmadhums65@gmail.com
+'2224,NAGARAJ   .,COMMERCIAL,DEPUTY MANAGER,shivaraddi05@gmail.com,shivaraddi05@gmail.com
+'2226,NARASIMHAMURTHY     .,FINANCE AND ACCOUNTS,ASSISTANT MANAGER,nmurty009@gmail.com,costing@slrm.in
+'2227,VINAY KUMAR  U ,QA AND QC,ENGINEER,ukkad7799@gmail.com,ukkad7799@gmail.com
+'2229,DADEGAL GAVISIDDAYYA    ,BRIGHT BAR AND HEAT TREATMENT,MULTIPLE ASSISTANT,siddayyagavi161@gmail.com,siddayyagavi161@gmail.com
+'2230,B V  ANIL KUMAR,QA AND QC,ENGINEER,anilani14013@gmail.com,anilani14013@gmail.com
+'2231,CHANDRAPPA H    .,BRIGHT BAR AND HEAT TREATMENT,JUNIOR OPERATOR,chandrappah1993@gmial.com,chandrappah1993@gmial.com
+'2232,N NAGARAJA    .,PRODUCTION PLANNING AND CONTROL,JUNIOR OPERATOR,NA,NA
+'2233,P     VANI,FINANCE AND ACCOUNTS,SENIOR ASSISTANT,vanipoojar5555@gmail.com,vanipoojar5555@gmail.com
+'2235,RANGA SATHISHA  .  ,FINANCE AND ACCOUNTS,OFFICER,sathisha3456@gmail.com,sathisha3456@gmail.com
+'2241,RAMESH   .  ,E AND A - RMS,TECHNICIAN,rameshkmaddi@gmail.com,rameshkmaddi@gmail.com
+'2243,N ABHISHEKA    .,CSR,MULTIPLE ASSISTANT,NA,alerts@slrm.in
+'2247,PAWAN KUMAR    ,SECURITY,SECURITY GUARD,pawanbhambh4007@gmail.com,pawanbhambh4007@gmail.com
+'2248,JEELAN BASHA    ,QA AND QC,DEPUTY MANAGER,jeelanbasha73@gmail.com,jeelanbasha73@gmail.com
+'2250,K   KIRANA,E AND A - AFHT,JUNIOR ENGINEER,kirankirank8691@gmail.com,kirankirank8691@gmail.com
+'2252,H SOMASHEKHAR    ,BRIGHT BAR AND HEAT TREATMENT,JUNIOR OPERATOR,somashekhar372@gmail.com,somashekhar372@gmail.com
+'2253,POOJARA KADLEJJA    ,QA AND QC,CHEMIST,pkadlejja@gmail.com,pkadlejja@gmail.com
+'2256,AMIT KUMAR  MISHRA ,QA AND QC,ENGINEER,mishra.amit.am72@gmail.com,mishra.amit.am72@gmail.com
+'2257,BANNETTI   GIRISHA,QA AND QC,CHEMIST,girig7914@gmail.com,girig7914@gmail.com
+'2258,U VIJAYA  KUMAR ,QA AND QC,JUNIOR CHEMIST,vijay300046@gmail.com,vijay300046@gmail.com
+'2259,BATTU PAVAN KUMAR  RAJU,E AND A - INSTRUMATION LAB,JUNIOR TECHNICIAN,pavankmr7411@gmail.com,pavankmr7411@gmail.com
+'2261,ABHISHEK B  M,QA AND QC,SENIOR ENGINEER,abhiballikatte@gmail.com,abhiballikatte@gmail.com
+'2263,KATIGE RAJESH    ,E AND A - SINTER PLANT,ASSISTANT MANAGER,rajesh.katige@gmail.com,rajesh.katige@gmail.com
+'2265,SUDHEENDRA V  PATIL ,SMS - OPERATION,DEPUTY MANAGER,sudeei99@gmail.com,sudeei99@gmail.com
+'2266,E S  MANJUNATH ,MECHANICAL - SMS,ENGINEER,manjunathendi1@gmail.com,manjunathendi1@gmail.com
+'2267,RAVI     ,MECHANICAL - SMS,SENIOR ENGINEER,ravicrazy185@gmail.com,ravicrazy185@gmail.com
+'2268,KUSHA KUMAR  H T,E AND A - SMS,ENGINEER,kushalava404@gmail.com,kushalava404@gmail.com
+'2271,DASARI   DHANUSHWAR,CIVIL,ENGINEER,dhanushwar30@gmail.com,dhanushwar30@gmail.com
+'2274,ARUNKUMAR KALALAPPA  JIRAL ,QA AND QC,ASSISTANT MANAGER,arunjiral905@gmail.com,arunjiral905@gmail.com
+'2278,HUBBALLI   PARUSHARAMA,SMS - OPERATION,JUNIOR ENGINEER,parashuramaparu@gmail.com,parashuramaparu@gmail.com
+'2281,H ASHOK  KUMAR ,SMS - OPERATION,JUNIOR ENGINEER,kashok86792@gmail.com,kashok86792@gmail.com
+'2282,BASAVARAJ     .,MIS AND IT,JUNIOR ENGINEER,basavarajraj9845@gmail.com,basavarajraj9845@gmail.com
+'2284,AJAY     .,FINANCE AND ACCOUNTS,ASSISTANT GENERAL MANAGER,kulask21@gmail.com,ajaysk@slrm.in
+'2286,RAHUL DEV  VERMAN ,SECURITY,ASSISTANT SUPERVISOR,rahuldev5414@gmail.com,rahuldev5414@gmail.com
+'2287,RAHUL PAL    ,SECURITY,ASSISTANT SUPERVISOR,palr72928@gmail.com,palr72928@gmail.com
+'2288,VINOD KUAMR    ,SECURITY,OFFICER,vinodtripathi1985@gmail.com,vinodtripathi1985@gmail.com
+'2290,G AKSHAY  KUMAR ,CIVIL,SENIOR ENGINEER,gakshaykumar1998@gmail.com,gakshaykumar1998@gmail.com
+'2293,PRADIP KUMAR  BARMAN ,SECURITY,SENIOR SUPERVISOR,pb9474415@gmail.com,pb9474415@gmail.com
+'2295,DEVARAJA B  B ,E AND A - CMD,TECHNICIAN,bdevaraja12@gmail.com,bdevaraja12@gmail.com
+'2297,ABDUL WAHID  P ,MECHANICAL - MBF,JUNIOR TECHNICIAN,wahidpattar201@gmail.com,wahidpattar201@gmail.com
+'2300,UDAYA  KUMAR ,E AND A - AFHT,SENIOR TECHNICIAN,udytaju123@gmail.com,udytaju123@gmail.com
+'2301,N YAMANOORA    ,QA AND QC,JUNIOR ASSISTANT,yamanooraneeralli@gmail.com,yamanooraneeralli@gmail.com
+'2302,CHANDRASHEKHAR K  B ,QA AND QC,JUNIOR ASSISTANT,chandrashekarkatigi@gmail.com,chandrashekarkatigi@gmail.com
+'2303,D ASHOKA    .,QA AND QC,JUNIOR ASSISTANT,ashokad@gmail.com,ashokad@gmail.com
+'2306,POMPANNA  .,QA AND QC,SENIOR OFFICER,sajjanpompanna@gmail.com,sajjanpompanna@gmail.com
+'2307,RAJA M    .,SMS - OPERATION,ASSISTANT MANAGER,simonjoyejoye@gmail.com,simonjoyejoye@gmail.com
+'2308,HOSAPETE PRATHAPA    .,STORES,ASSISTANT,prathapanu007@gmail.com,prathapanu007@gmail.com
+'2312,VISHWANATHA K    ,BULK RAW MATERIAL,JUNIOR ASSISTANT,kvishwak487@gmail.com,kvishwak487@gmail.com
+'2314,VENKATESHA KURUBARA    .,BRIGHT BAR AND HEAT TREATMENT,JUNIOR OPERATOR,venkateshvenkatesh0159@gmail.com,venkateshvenkatesh0159@gmail.com
+'2315,M PRAVEEN  KUMAR ,RMS - OPERATION,JUNIOR FITTER,mpraveenkumar740@gmail.com,mpraveenkumar740@gmail.com
+'2317,KOTRESHA  K,E AND A - 220 KV MRSS,JUNIOR TECHNICIAN,kotresh9606@gmail.com,kotresh9606@gmail.com
+'2319,M G  SANJAY ,E AND A - SMS,ENGINEER,mgsanjay436@gmail.com,mgsanjay436@gmail.com
+'2321,UDAYAKUMAR U  N ,MECHANICAL - MBF,ASSISTANT MANAGER,udayvsl@gmail.com,udayvsl@gmail.com
+'2322,KALESHREE N  G ,E AND A - SMS,JUNIOR ENGINEER,kaleshree012@gmail.com,kaleshree012@gmail.com
+'2324,RAJA     ,MBF - OPERATION,JUNIOR ENGINEER,rajaraja22072001@gamil.com,rajaraja22072001@gamil.com
+'2325,MURADI SANNA  NAGAPPA ,CIVIL,DEPUTY MANAGER,nagappa1988@slrm.in,nagappa1988@slrm.in
+'2326,K B  AKHILESH ,MBF - OPERATION,ENGINEER,kbakhilesh87@gmail.com,kbakhilesh87@gmail.com
+'2327,DEVENDRA  P,SECURITY,MULTIPLE ASSISTANT,pdevandra7@gmail.com,pdevandra7@gmail.com
+'2328,MANJUNATH   .,E AND A - SMS,DIPLOMA ENGINEER TRAINEE,manjumanju2562001@gmail.com,manjumanju2562001@gmail.com
+'2329,SUDEEP     ,MBF - OPERATION,JUNIOR ENGINEER,sudeepsudeep64565@gmail.com,sudeepsudeep64565@gmail.com
+'2332,N KALAPPA    ,MECHANICAL - RMS,SENIOR TECHNICIAN,NA,NA
+'2335,RAGHAVENDRA KUMAR  K S,SECURITY,ASSISTANT,ksspsgp@gmail.com,ksspsgp@gmail.com
+'2336,G CHANDRAKANTH    .,MBF - OPERATION,ENGINEER,gchandrakanth777@gmail.com,gchandrakanth777@gmail.com
+'2337,BHEEM SINGH    .,SECURITY,SENIOR SECURITY GUARD,rajputbheem70@gmail.com,rajputbheem70@gmail.com
+'2338,SHASHAVALI     ,RMS - OPERATION,MILL FITTER,shashu1484@gmail.com,shashu1484@gmail.com
+'2339,RAM KRISHNA  BARMAN ,SECURITY,SENIOR SUPERVISOR,ramkrishnabarman71@gmail.com,ramkrishnabarman71@gmail.com
+'2344, N  K SANTHOSH,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,santhu8880328545@gmail.com,santhu8880328545@gmail.com
+'2345,SANDEEP  KUMAR,HR AND ADMIN,MANAGER,sandeephrd61@gmail.com,hr_sandeep@slrm.in
+'2347,RAJKUMAR PASWAN    ,SECURITY,ASSISTANT SUPERVISOR,paswanrajkumar145@gmail.com,paswanrajkumar145@gmail.com
+'2348,AJAY KUMAR    ,MBF - OPERATION,JUNIOR ENGINEER,ajaysv6399@gmail.com,ajaysv6399@gmail.com
+'2349,KARUNA SAGAR  SHIRAGERI ,E AND A - RMS,JUNIOR ENGINEER,sagardue@gmail.com,sagardue@gmail.com
+'2350,RAVIKUMAR BASAVARAJ  BINNAL ,PRODUCTION PLANNING AND CONTROL,ENGINEER,binnalravikumarb@gmail.com,binnalravikumarb@gmail.com
+'2352,SANTOSHA KUMAR  N ,COMMERCIAL,SENIOR MANAGER,santoshadadala@gmail.com,santoshdadala@slrm.in
+'2364,SACHCHU KUMAR    ,SECURITY,SECURITY GUARD,kumarasacchu038@gmail.com,kumarasacchu038@gmail.com
+'2366,SANGAM KUMAR    ,SECURITY,SECURITY GUARD,,
+'2367,KANHU MAJHI    ,SECURITY,SECURITY GUARD,kanhuyjhz500@gmail.com,kanhuyjhz500@gmail.com
+'2370,GURURAJA G  N ,SMS - OPERATION,JUNIOR ENGINEER,gururajgnguruj@gmail.com,gururajgnguruj@gmail.com
+'2372,SHIVASHANKARA GOUDA    .,SINTER PLANT - OPERATION,SENIOR ASSISTANT GENERAL MANAGER,sangu.shiv@gmail.com,shivashankar.g@slrm.in
+'2373,NAVEENKUMAR   MARATHI,E AND A - SMS,ENGINEER,nkumarmarati@gmail.com,nkumarmarati@gmail.com
+'2374,TRAYAMBHAKESHWAR     ,UTILITY,ENGINEER,trayambhakeshwar766@gmail.com,trayambhakeshwar766@gmail.com
+'2376,GAVISIDDAPPA PALLED    ,E AND A - CMD,ENGINEER,gavipalled.eee.rymec@gmail.com,gavipalled.eee.rymec@gmail.com
+'2377,MURALIMANOHAR     ,MECHANICAL - SMS,JUNIOR ENGINEER,muruliderek@gmail.com,muruliderek@gmail.com
+'2379,SHESHADRI H    ,BRIGHT BAR AND HEAT TREATMENT,SENIOR ENGINEER,sheshadrih123@gmail.com,sheshadrih123@gmail.com
+'2380,VINODAKUMARA G    ,MECHANICAL - RMS,SENIOR ENGINEER,vinodvinni471@gmail.com,vinodvinni471@gmail.com
+'2381,AMITSINGH     RAJPUT,MIS AND IT,SENIOR MANAGER,amitraj21@gmail.com,amitsingh@slrm.in
+'2382,KALLAPPA     ,SMS - OPERATION,SENIOR MANAGER,kallappa1280@gmail.com,kallappa1280@gmail.com
+'2384,VIRESH     VIRESH,PRODUCTION PLANNING AND CONTROL,ENGINEER,vireshsm191@gmail.com,vireshsm191@gmail.com
+'2385,GOKUL B  A ,MIS AND IT,JUNIOR ASSISTANT,gokulba45@gmail.com,gokulba45@gmail.com
+'2387,DAYANANDA H  M ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,dayanandahm035@gmail.com,dayanandahm035@gmail.com
+'2393,SUNIL     GARG,FINANCE AND ACCOUNTS,OFFICER,gargsunil405@gmail.com,sunilgarg@slrm.in
+'2394,GOVINDARAJU     .,SMS - OPERATION,SENIOR MANAGER,govi_77@yahoo.co.in,govi_77@yahoo.co.in
+'2397,CHOWTGIJUMMAPPA   .  ,CIVIL,SENIOR ENGINEER,chowtgijummappa@gmail.com,chowtgijummappa@gmail.com
+'2398,V SABARINATH    .,RMS - OPERATION,DEPUTY MANAGER,sabari_00792@yahoo.in,sabari_00792@yahoo.in
+'2400,T K  KANDASWAMY ,E AND A - 220 KV MRSS,FOREMAN,kandaswamyakhil@gmail.com,kandaswamyakhil@gmail.com
+'2403,MARUTHI GOSHI  .  ,CSR,SENIOR ASSISTANT,maruthigoshi51@gmail.com,maruthigoshi51@gmail.com
+'2404,UPPAR VASANTHA  .  ,E AND A - RMS,TECHNICIAN,vasulaxmi9@gmail.com,vasulaxmi9@gmail.com
+'2405,S BASAVARAJA    ,SINTER PLANT - OPERATION,JUNIOR ENGINEER,basavasdr@gmail.com,basavasdr@gmail.com
+'2408,RAJKUMAR BRIJLAL  PATEL ,QA AND QC,ENGINEER,rajkumarp286@gmail.com,rajkumarp286@gmail.com
+'2411,K HULUGAPPA    .,STORES,OPERATOR - FORK LIFT,,
+'2413,DEVARAJ     ,MECHANICAL - RMS,JUNIOR ENGINEER,devarajambrad8@gmail.com,devarajambrad8@gmail.com
+'2415,MALLIKARJUNA H    ,MBF - OPERATION,ENGINEER,mallikarjunm322@gmail.com,mallikarjunm322@gmail.com
+'2417,MANJUNATH   .  ,QA AND QC,JUNIOR CHEMIST,manjunath8273@gmail.com,manjunath8273@gmail.com
+'2418,ANANDA G    ,QA AND QC,DEPUTY MANAGER,anandghorpade94@gmail.com,anandghorpade94@gmail.com
+'2419,MALLIKARJUNA     ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,malli39057@gmail.com,malli39057@gmail.com
+'2420,KRISHNAMURTI     ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,krishnask9148@gmail.com,krishnask9148@gmail.com
+'2421,PAMPAPATHI     ,MECHANICAL - SMS,SENIOR ENGINEER,pampa333p@gmail.com,pampa333p@gmail.com
+'2422,A   RAVICHANDRA,E AND A - CMD,JUNIOR ENGINEER,ravirasvi01@gmail.com,ravirasvi01@gmail.com
+'2423,SANDEEP B  .  ,STORES,WEIGH BRIDGE - OPERATOR,sandeepbklm@gmail.com,sandeepbklm@gmail.com
+'2424,M NAVEEN    .,QA AND QC,JUNIOR ENGINEER,naveennavi82960@gmail.com,naveennavi82960@gmail.com
+'2425,VAIBHAV BHASKARRAO  BHONDE ,QA AND QC,SENIOR ENGINEER,vbhonde7@gmail.com,vbhonde7@gmail.com
+'2427,KOMAL N  BHANDGE ,FINANCE AND ACCOUNTS,JUNIOR ASSISTANT,komalnbhandge4747@gmail.com,komalnbhandge4747@gmail.com
+'2428,G     SANDHYA,FINANCE AND ACCOUNTS,JUNIOR ASSISTANT,sandhya.g031997@gmail.com,sandhya.g@slrm.in
+'2429,GAVISIDDESH   .  ,FINANCE AND ACCOUNTS,JUNIOR ASSISTANT,gavidkk0000@gmail.com,gavidkk0000@gmail.com
+'2430,DURGYA NAIK    NAIK,SMS - OPERATION,ENGINEER,durgyanaik.1si20me403@gmail.com,durgyanaik.1si20me403@gmail.com
+'2433,N NAGARAJ    ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,nn453858@gmail.com,nn453858@gmail.com
+'2434,GANTLA SUNKAPPA    ,QA AND QC,ENGINEER,gsunkappa@gmail.com,gsunkappa@gmail.com
+'2435,BHARATHA KUMARA  S HIREMATH,PRODUCTION PLANNING AND CONTROL,SENIOR ENGINEER,bharathhiremath1995@gmail.com,bharathhiremath1995@gmail.com
+'2436,JAMMEERABHASHA     ,QA AND QC,ASSISTANT MANAGER,zameerbasha25@gmail.com,zameerbasha25@gmail.com
+'2440,CHAITANYA KUMAR  U S,UTILITY,SENIOR ENGINEER,chaitanyaus444@gmail.com,chaitanyaus444@gmail.com
+'2441,SOGI BASAVARAJA    .,SMS - OPERATION,OPERATOR - CRANE,basavarajsogi1631@gmail.com,basavarajsogi1631@gmail.com
+'2446,D RAJESHA    ,MECHANICAL - SINTER PLANT,ENGINEER,rajesh689078@gmail.com,rajesh689078@gmail.com
+'2447,KIRANKUMAR     ,MECHANICAL - MBF,SENIOR ENGINEER,kirankumar23456@gmail.com,kirankumar23456@gmail.com
+'2448,VENKATESHA K    .,MECHANICAL - SMS,SENIOR ENGINEER,venkateshk631@gmail.com,venkateshk631@gmail.com
+'2449,B VEERESH    .,MECHANICAL - CRANE,ENGINEER,veereshtony0@gmail.com,veereshtony0@gmail.com
+'2451,RAHUL GOVIND  ZADE ,E AND A - RMS,ASSISTANT MANAGER,zade123rahul@gmai.com,zade123rahul@gmail.com
+'2452,SUBHAN YENNI    ,RMS - OPERATION,ENGINEER,subhanyenni1227@gmail.com,subhanyenni1227@gmail.com
+'2455,K NITHIN    ,E AND A - RMS,SENIOR TECHNICIAN,nithinachari@gmail.com,nithinachari@gmail.com
+'2456,MAHESH     .,SMS - OPERATION,OPERATOR - CRANE,maheshangadi419@gmail.com,maheshangadi419@gmail.com
+'2457,GOWDA R  H ,MECHANICAL - MBF,DEPUTY MANAGER,harish.rhg@gmail.com,harish.rhg@gmail.com
+'2460,B V  NITHIN KUMAR,E AND A - RMS,ENGINEER,nithin2015kumar@gmail.com,nithin2015kumar@gmail.com
+'2461,SHIVA RAJ  K R,BRIGHT BAR AND HEAT TREATMENT,ENGINEER,shivu.mech.rymec@gmail.com,shivu.mech.rymec@gmail.com
+'2462,DIWAKAR BABU  A ,E AND A - RMS,ENGINEER,diwakarbabu5422@gmail.com,diwakarbabu5422@gmail.com
+'2465,HEMANT KUMAR    ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,kumarhemanth769@gmail.com,kumarhemanth769@gmail.com
+'2468,SHIRATTI PRASHANTHA    ,RMS - OPERATION,JUNIOR OFFICER,prashanthashiratti@gmail.com,prashanthashiratti@gmail.com
+'2469,GOUTAM MANDAL    ,QA AND QC,MANAGER,goutammet89@gmail.com,goutam.mandal@slrm.in
+'2470,NAGARAJ     ,E AND A - CMD,JUNIOR TECHNICIAN,nagarajrathod42@gmail.com,nagarajrathod42@gmail.com
+'2471,SRINIDHI DESAI    DESAI,FINANCE AND ACCOUNTS,JUNIOR ASSISTANT,srinidhidesai13@gmail.com,srinidhidesai13@gmail.com
+'2472,LOKESHA K  M ,MBF - OPERATION,JUNIOR ENGINEER,lokeshakm2003@gmail.com,lokeshakm2003@gmail.com
+'2473,SANDEEPA   BAVALLI,QA AND QC,JUNIOR CHEMIST,sandeepbneela2001@gmail.com,sandeepbneela2001@gmail.com
+'2474,B V  RUDRESH ,E AND A - SMS,JUNIOR ENGINEER,rudraraavana7@gmail.com,rudraraavana7@gmail.com
+'2476,ASHUTOSH TIWARI    ,BRIGHT BAR AND HEAT TREATMENT,SENIOR OFFICER,ashutoshtiwari202@gmail.com,ashutoshtiwari202@gmail.com
+'2477,SURESH P    ,UTILITY,JUNIOR ENGINEER,s7264172@gmail.com,s7264172@gmail.com
+'2478,BRAJESH KUMAR  PANDEY ,SMS - OPERATION,DEPUTY MANAGER,jkpandey1987@gmail.com,jkpandey1987@gmail.com
+'2479,ANANDA   .  ,MBF - OPERATION,JUNIOR OFFICER,anandnp99@gmail.com,anandnp99@gmail.com
+'2486,SUDEEP     ,QA AND QC,CHEMIST,sbbaganalsudeep@gmail.com,sbbaganalsudeep@gmail.com
+'2489,MALLIKARJUNA K    .,CSR,SENIOR OFFICER,mallikarjunakottal@gmail.com,mallikarjunakottal@gmail.com
+'2490,L KIRAN  NAYAKA ,MIS AND IT,MULTIPLE ASSISTANT,appugaming24@gmail.com,appugaming24@gmail.com
+'2492,TIRUMALA   JOSHI,COMMERCIAL - COAL AND COKE,ENGINEER,joshithirumala@gmail.com,coalcoke@slrm.in
+'2493,MALLIKARJUNA KOTTURU  ANGADI ,QA AND QC,CHEMIST,mallikarjunakotturangadi@gmail.com,mallikarjunakotturangadi@gmail.com
+'2494,PRASHANTH K  .  ,MIS AND IT,JUNIOR TECHNICIAN,prashanthk1921@gmail.com,prashanthk1921@gmail.com
+'2495,MOUNESH BADIGER    ,UTILITY,ENGINEER,mouneshsb007@gmail.com,mouneshsb007@gmail.com
+'2496,MALLESH NAIK  M ,QA AND QC,ENGINEER,malleshnaik888@gmail.com,malleshnaik888@gmail.com
+'2497,GANGADHAR NAIK  H ,MIS AND IT,JUNIOR ENGINEER,gangadharnaik.h@gmail.com,gangadharnaik.h@gmail.com
+'2498,PRASANNA  P,E AND A - RMS,SENIOR TECHNICIAN,prasanna.p1988@gmail.com,prasanna.p1988@gmail.com
+'2504,UPENDRA RAY    .,SMS - OPERATION,TECHNICIAN,upendaryadav20685@gmail.com,upendaryadav20685@gmail.com
+'2505,NARENDRA GANGRAS    ,PRODUCTION PLANNING AND CONTROL,SENIOR DEPUTY GENERAL MANAGER,nsgangras@yahoo.co.in,narendra.g@slrm.in
+'2506,SHUSHANTH   KUMAR,QA AND QC,JUNIOR CHEMIST,shushanthkumarnshushanth@gmail.com,shushanthkumarnshushanth@gmail.com
+'2507,ELANGOVAN  P,SINTER PLANT - OPERATION,MANAGER,pelangovan1974@gmail.com,elangovan.p@slrm.in
+'2508,KESHAVA D  PATIL ,BRIGHT BAR AND HEAT TREATMENT,ASSISTANT MANAGER,keshava1995p@gmail.com,keshava1995p@gmail.com
+'2509,VIJAYKUMAR     ,MECHANICAL - CRANE,DEPUTY MANAGER,vwadappi@gmail.com,vwadappi@gmail.com
+'2511,MRUTHYUNJAYASWAMY     .,QA AND QC,ENGINEER,mruthyunjayamuttu@gmail.com,mruthyunjayamuttu@gmail.com
+'2518,ARIHANT  PAYAGONDA NIDAGUNDI ,SAFETY AND ENVIRONMENT,SENIOR MANAGER,arihant.nidagundi@gmail.com,arihant@slrm.in
+'2519,VARUN KUMAR  A ,BRIGHT BAR AND HEAT TREATMENT,ENGINEER,aliveluvarun1426@gmail.com,aliveluvarun1426@gmail.com
+'2520,VINAYAK     M,MARKETING,ENGINEER,vinaymudhol35@gmail.com,fero_vinay@slrm.in
+'2523,ASHOK KUMAR BASAVARAJ  SATYAPPANAVAR,RMS - OPERATION,JUNIOR OFFICER,ashoksatyappanavar156@gmail.com,ashoksatyappanavar156@gmail.com
+'2524,KIRAN KUMAR  G ,MECHANICAL - RMS,ENGINEER,gkkiran1996@gmail.com,gkkiran1996@gmail.com
+'2528,TALAVARA NARASAPPA    .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,narasimh081@gmail.com,narasimh081@gmail.com
+'2529,MANOJ E  R ,E AND A - 220 KV MRSS,JUNIOR ENGINEER,manojer428@gmail.com,manojer428@gmail.com
+'2530,DEVARAJ     .,MECHANICAL - CRANE,JUNIOR ASSISTANT,devukuri0@gmail.com,devukuri0@gmail.com
+'2531,HANUMANTAPPA     .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,hanumantappamadivalar@gmail.com,hanumantappa055@gmail.com
+'2532,EDGIRA MANJUNATH    .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,manjuedigara11@gmail.com,manjuedigara11@gmail.com
+'2533,PUJARA MANJUNATHA    .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,manjurohit156@gmail.com,manjurohit156@gmail.com
+'2536,GUROJI RAO    ,MECHANICAL - CRANE,SENIOR TECHNICIAN GRADE - I,guroji0107@gmail.com,guroji0107@gmail.com
+'2537,THALAVARA NAGARAJA    .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,tnagaraj0806@gmail.com,tnagaraj0806@gmail.com
+'2538,KOTRESH H    .,E AND A - SINTER PLANT,JUNIOR ENGINEER,kotreshkiccha858@gmail.com,kotreshkiccha858@gmail.com
+'2540,RAM RANJAN  KUMAR ,SECURITY,SECURITY GUARD,ramranjank376@gmail.com,ramranjank376@gmail.com
+'2541,RAHUL KUMAR    ,SECURITY,SECURITY GUARD,RAHUL492196@GMAIL.COM,RAHUL492196@GMAIL.COM
+'2543,A   ELAYARAJA,COKE - OVEN PLANT,VICE PRESIDENT,elayaraja26@yahoo.co.in,elayaraja@slrm.in
+'2544,SANTOSH KUMAR  V K,QA AND QC,SENIOR ENGINEER,santoshkumarvk129@gmail.com,santhoshvk@slrm.in
+'2545,B PAVAN    .,MECHANICAL - RMS,JUNIOR ENGINEER,pavanb7023@gmail.com,pavanb7023@gmail.com
+'2546,PRASHANT     .,MECHANICAL - MBF,DEPUTY MANAGER,p2pujari@gmail.com,p2pujari@gmail.com
+'2547,RAGHAVENDRA U    ,MECHANICAL - SINTER PLANT,DEPUTY MANAGER,raghu.rymec@gmail.com,raghu.rymec@gmail.com
+'2548,VEERESH SWAMY  .  ,RMS - OPERATION,ENGINEER,VEERESHH31@GMAIL.COM,VEERESHH31@GMAIL.COM
+'2549,PRADEEP KUMAR  V S,MECHANICAL - MBF,ENGINEER,pradeep.true5@gmail.com,pradeep.true5@gmail.com
+'2550,MATTIHALLI   MANJUNATHA,MBF - OPERATION,JUNIOR OFFICER,manjunathamattihalli2001@gmail.com,manjunathamattihalli2001@gmail.com
+'2551,SUHAS V  HIREMATH ,MBF - OPERATION,JUNIOR ENGINEER,suhasvhiremath8310@gmail.com,suhasvhiremath8310@gmail.com
+'2554,MANIKANTHA   .  ,MBF - OPERATION,ENGINEER,gadadmani80@gmail.com,gadadmani80@gmail.com
+'2555,SAHANA   SHILPI,AUDIT,JUNIOR OFFICER,sahanarekha4@gmail.com,sahanarekha4@gmail.com
+'2556,KULRANJAN TIGGA    ,SECURITY,SECURITY GUARD,tiggakulranjan10@gmail.com,tiggakulranjan10@gmail.com
+'2557,ALBIN   DUNGDUNG,SECURITY,ASSISTANT SUPERVISOR,dungdungalbin55@gmail.com,dungdungalbin55@gmail.com
+'2559,B K  ARAVIND ,RMS - OPERATION,JUNIOR FITTER,,
+'2563,ASHOK KUMAR  TALVAR ,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,kumar9535995184@gmail.com,kumar9535995184@gmail.com
+'2564,PUNEETH H  M ,COMMERCIAL,ENGINEER,puneethhosmath@gmail.com,puneeth@slrm.in
+'2565,MOHAMMED SAHIL    ,MECHANICAL - SINTER PLANT,ENGINEER,mdsahilsrk@gmail.com,mdsahilsrk@gmail.com
+'2566,PAVAN KUMAR  R ,E AND A - CMD,JUNIOR ENGINEER,pavankumareng2906@gmail.com,pavankumareng2906@gmail.com
+'2568,NANDEESH    R ,E AND A - MBF,JUNIOR ENGINEER,rumald1997@gmail.com,rumald1997@gmail.com
+'2569,NAGESH   KUMAR,FINANCE AND ACCOUNTS,OFFICER,nageshkumar.h@gmail.com,nageshkumar.h@gmail.com
+'2570,B A  MANIKANTHA ,E AND A - 220 KV MRSS,Trainee Technician,,
+'2571,SHIV SHANKER  YADAV ,RMS - OPERATION,OPERATOR - CNC,,
+'2572,SHIVARAJ  E,COMMERCIAL,ENGINEER,shivarajkumarswamy@gmail.com,shivaraj@slrm.in
+'2573,NAGABHUSHANACHARYA A    ,E AND A - CMD,TECHNICIAN,nagabhushana7829@gmail.com,nagabhushana7829@gmail.com
+'2575,M     UPENDRA,E AND A - SINTER PLANT,ENGINEER,upendra.m9513@gmail.com,upendra.m9513@gmail.com
+'2577,UMESHA M    .,E AND A - MBF,JUNIOR TECHNICIAN,umesham064@gmail.com,umesham064@gmail.com
+'2579,MANOJ KUMAR    ,QA AND QC,JUNIOR CHEMIST,mbilamkar230@gmail.com,mbilamkar230@gmail.com
+'2580,K MAHESH    ,E AND A - CMD,JUNIOR ENGINEER,maheshakote1996@gmail.com,maheshakote1996@gmail.com
+'2581,PRADEEPGOUDA   NANYAPUR,STORES,ENGINEER,pradeepnanyapur018@gmail.com,pradeepnanyapur018@gmail.com
+'2582,PURLI GURURAJA    .,E AND A - SINTER PLANT,JUNIOR TECHNICIAN,gururajap208@gmail.com,gururajap208@gmail.com
+'2583,T   GANGADHAR,FINANCE AND ACCOUNTS,OFFICER,gangadharat820@gmail.com,gangadharat820@gmail.com
+'2584,RAVI   KUMAR,E AND A - MBF,Trainee Technician,cravikumar9972@gmail.com,cravikumar9972@gmail.com
+'2585,LINGARAJ B    ,E AND A - CMD,FOREMAN,lingaraj.b11@gmail.com,lingaraj.b11@gmail.com
+'2588,ABHILASH K  .  ,QA AND QC,JUNIOR CHEMIST,abhi45578@gmail.com,abhi45578@gmail.com
+'2590,G M  KARTHIK ,E AND A - 220 KV MRSS,ENGINEER,karthikashu1994@gmail.com,karthikashu1994@gmail.com
+'2592,PATTAR SAMEER  .  ,QA AND QC,CHEMIST,pattarsameer533@gmail.com,pattarsameer533@gmail.com
+'2593,RAGHAVENDRA D    .,QA AND QC,JUNIOR CHEMIST,rnaik1067@gmail.com,rnaik1067@gmail.com
+'2594,KRISHNAKUMAR     B,E AND A - SMS,JUNIOR ENGINEER,krishnakumarhsk@gmail.com,krishnakumarhsk@gmail.com
+'2595,VEDAVYASACHAR  K,HR AND ADMIN,SENIOR MANAGER,vedavyasa007@gmail.com,hr_vedavyasa@slrm.in
+'2597,KIRAN KUMAR  H M,E AND A - MBF,TECHNICIAN,hmkirankumar665@gmail.com,hmkirankumar665@gmail.com
+'2598,PRAVEEN KUMAR  B ,QA AND QC,JUNIOR CHEMIST,praveen60439001@gmail.com,praveen60439001@gmail.com
+'2599,S CHETAN  KUMAR ,QA AND QC,ENGINEER,sogichetankumar@gmail.com,sogichetankumar@gmail.com
+'2600,MAHANTESH   .  ,QA AND QC,CHEMIST,mahanteshk5330@gmail.com,mahanteshk5330@gmail.com
+'2604,M   SUDEEP,QA AND QC,JUNIOR ENGINEER,msudeepsudeep200@gmail.com,msudeepsudeep200@gmail.com
+'2606,RAHUL M  SHINGRI ,COMMERCIAL - COAL AND COKE,DEPUTY MANAGER,shingri.rahul@gmail.com,shingri.rahul@gmail.com
+'2608,MANJUNATH    .,BRIGHT BAR AND HEAT TREATMENT,DIPLOMA ENGINEER TRAINEE,mmanjunath2957@gmail.com,mmanjunath2957@gmail.com
+'2609,UMAPATHI   T,E AND A - CMD,MANAGER,umapathi.taluru@gmail.com,umapathi@slrm.in
+'2610,MANOHAR     .,SMS - OPERATION,MANAGER,manoharsuvarna263@gmail.com,manoharsuvarna263@gmail.com
+'2611,DHANANJAY     KUMAR,HR AND ADMIN,DEPUTY GENERAL MANAGER,dyuvraj117@gmail.com,dhananjay@slrm.in
+'2612,DEEPIKA     ,COMMERCIAL,SENIOR OFFICER,deepika8747@gmail.com,deepika@slrm.in
+'2613,PRASHANTH B    .,QA AND QC,ENGINEER,prashanthb892@gmail.com,prashanthb892@gmail.com
+'2614,BITTU BABU    ,QA AND QC,SENIOR ENGINEER,bittug177@gmail.com,bittug177@gmail.com
+'2616,A     RAFI,MBF - OPERATION,JUNIOR ENGINEER,rafiam38@gmail.com,rafiam38@gmail.com
+'2617,ANIL KUMAR SOGI,MBF - OPERATION,JUNIOR ENGINEER,anilsogi92@gmail.com,anilsogi92@gmail.com
+'2618,KURUBURU KUMAR SWAMY,E AND A - MBF,JUNIOR TECHNICIAN,kkumarswamy058@gmail.com,kkumarswamy058@gmail.com
+'2619,DEVENDRA  .,UTILITY,JUNIOR TECHNICIAN,devendrauppar03@gmail.com,devendrauppar03@gmail.com
+'2620,RIYAZ  KOTTAL,UTILITY,JUNIOR TECHNICIAN,riyazkotyal@gmail.com,riyazkotyal@gmail.com
+'2621,MANJUNATHA  MALLARA,MBF - OPERATION,JUNIOR ENGINEER,manju012kichha@gmail.com,manju012kichha@gmail.com
+'2622,SREEDHARA  PATRADA,QA AND QC,JUNIOR TECHNICIAN,sreedharpathrad@gmail.com,sreedharpathrad@gmail.com
+'2623,K  SRINIVASA,MECHANICAL - SMS,ENGINEER,kssk6915781@gmail.com,kssk6915781@gmail.com
+'2625,YALLANAGOUDA  B,MECHANICAL - SMS,ENGINEER,goudag428@gmail.com,goudag428@gmail.com
+'2626,V  VIJAYA,MECHANICAL - RMS,JUNIOR TECHNICIAN,vijay974237@gmail.com,vijay974237@gmail.com
+'2627,PRUTHVIRAJ  NAIK,MECHANICAL - MBF,JUNIOR TECHNICIAN,pruthviraj200170@gmail.com,pruthviraj200170@gmail.com
+'2628,MABASHA  U,QA AND QC,JUNIOR TECHNICIAN,mabashau.72@gmail.com,mabashau.72@gmail.com
+'2629,B  MANTHESH,HORTICULTURE,TRAINEE MPA,,
+'2630,MANJUNATHA  KURUBARA,MBF - OPERATION,JUNIOR TECHNICIAN,manjumanjunathak96@gmail.com,manjumanjunathak96@gmail.com
+'2632,M  KARTHIKA,SMS - OPERATION,GRADUATE TRAINEE,mkarthimkarthi38@gmail.com,mkarthimkarthi38@gmail.com
+'2633,C M  PRAJWAL,MIS AND IT,ENGINEER,cmprajwal098@gmail.com,cmprajwal098@gmail.com
+'2634,MAHE  SHA,E AND A - 220 KV MRSS,SENIOR FOREMAN,maheshsunith1947@gmail.com,maheshsunith1947@gmail.com
+'2637,JAMBAYYA  KADEMANI,MBF - OPERATION,JUNIOR TECHNICIAN,jambuk878@gmail.com,jambuk878@gmail.com
+'2638,ARUN KUMAR B,SINTER PLANT - OPERATION,ENGINEER,arunkumarb1057@gmail.com,arunkumarb1057@gmail.com
+'2640,VINODAKUMARA  GOWRIPURADA,SAFETY AND ENVIRONMENT,JUNIOR ENGINEER,vinu10008@gmail.com,vinu10008@gmail.com
+'2641,MANJUNATH  .,E AND A - 66 KV MRSS,SENIOR ENGINEER,manjunathbyadgi9@gmail.com,manjunathbyadgi9@gmail.com
+'2642,KUBERAPPA  HAKKI,E AND A - SMS,ASSISTANT MANAGER,kbhakki2@gmail.com,ccmea@slrm.in
+'2643,SRIKANTH A M,SMS - OPERATION,JUNIOR ENGINEER,kanth9206@gmail.com,kanth9206@gmail.com
+'2645,PRAVEENAKUMARA G C,E AND A - CMD,TECHNICIAN,,
+'2648,HANUMANTAPPA M ENAGI,RMS - OPERATION,JUNIOR TECHNICIAN,hanumantappaenagi@gmail.com,hanumantappaenagi@gmail.com
+'2651,SHIVAKUMAR T S,MBF - OPERATION,DEPUTY MANAGER,shivaspicer@gmail.com,shivaspicer@gmail.com
+'2652,M  THIPPESWAMY,RMS - OPERATION,ENGINEER,thippeswamym063@gmail.com,thippeswamym063@gmail.com
+'2654,SUJAN  N,MBF - OPERATION,JUNIOR ENGINEER,sujanshimogga@gmail.com,sujanshimogga@gmail.com
+'2655,DURGESH  KUMAR,SECURITY,SECURITY GUARD,durgeshk848204@gmail.com,durgeshk848204@gmail.com
+'2660,RAMESHA  T,MECHANICAL - SINTER PLANT,JUNIOR TECHNICIAN,tr6470704@gmail.com,tr6470704@gmail.com
+'2662,AYYANAGOUDA HONNAPPA BELAGAL,QA AND QC,CHEMIST,agoudabelagal7315@gmail.com,agoudabelagal7315@gmail.com
+'2665,KOTRESH  N,SINTER PLANT - OPERATION,ENGINEER,nkotresh01@gmail.com,nkotresh01@gmail.com
+'2666,SHIVUKUMAR  L ,QA AND QC,JUNIOR CHEMIST,shivunaik2616@gmail.com,shivunaik2616@gmail.com
+'2667,RAMADAS NAIK   P,MECHANICAL - MBF,ENGINEER,pramadasnaik@gmail.com,pramadasnaik@gmail.com
+'2668,KAKUBALU VANDUVAGALI  KOTRESH,E AND A - CMD,JUNIOR ENGINEER,kotreshkv8050@gmail.com,kotreshkv8050@gmail.com
+'2669,SHRUNGESH   B,SINTER PLANT - OPERATION,ENGINEER,shrungesh968@gmail.com,shrungesh968@gmail.com
+'2670,GANESH   K,SINTER PLANT - OPERATION,ENGINEER,kganeshkantli@gmail.com,kganeshkantli@gmail.com
+'2671,CHANDRA SHEKAR   P CHALAWADI,MECHANICAL - MBF,ENGINEER,chandrucs4525@gmail.com,chandrucs4525@gmail.com
+'2672,B  YAMANAPPA,SMS - OPERATION,OPERATOR - CRANE,yamanappamadivalar76@gmail.com,yamanappamadivalar76@gmail.com
+'2673,K   MANJUNATHA,SAFETY AND ENVIRONMENT,FIREMEN CUM DRIVER,mkmanjunath34@gmail.com,mkmanjunath34@gmail.com
+'2674,P ANIL   KUMAR,E AND A - SMS,ENGINEER,anilanil404404@gmai.com,anilanil404404@gmai.com
+'2676,SANJAYA KUMAR   MANEGAR,UTILITY,ENGINEER,sanjumanegar@gmail.com,sanjumanegar@gmail.com
+'2677,TEJYA NAIK    N,E AND A - SMS,GRADUATE ENGINEER TRAINEE,tejyanaik1597@gmail.com,tejyanaik1597@gmail.com
+'2679,KARTHIKA   MADURU,E AND A - SMS,JUNIOR TECHNICIAN,karthikajju7447@gmail.com,karthikajju7447@gmail.com
+'2680,P  BHUVANENDRA  KUMAR,MBF - OPERATION,ASSISTANT VICE PRESIDENT,bhuvanendra.3@gmail.com,bhuvanendra@slrm.in
+'2681,PUNITH   NAYAK,SMS - OPERATION,SENIOR ENGINEER,S.punithnayak@gmail.com,S.punithnayak@gmail.com
+'2682,SHIVANAKATTESHWAR   ITAGI,E AND A - SINTER PLANT,ENGINEER,shivanakatteshwar.itagi@gmail.com,shivanakatteshwar.itagi@gmail.com
+'2683,JABIULLA   C,CIVIL,DEPUTY MANAGER,jabiulla5466@gmail.com,jabiulla@slrm.in
+'2685,RAMESH  .,E AND A - AFHT,TECHNICIAN,rameshchaluvadhi1992@gmail.com,rameshchaluvadhi1992@gmail.com
+'2686,AKASH   T S,MECHANICAL - SMS,ENGINEER,akashgouda2933@gmail.com,akashgouda2933@gmail.com
+'2688,D  SHIVARAJA  NAIK,POWER PLANT - OPERATION AND MAINTENANCE,JUNIOR ENGINEER,shivarajanaik1996@gmail.com,shivarajanaik1996@gmail.com
+'2689,E   ANJINYA,STORES,OPERATOR - FORK LIFT,hr_poojanaidu@slrm.in,hr_poojanaidu@slrm.in
+'2690,SUMANTH   KONANGI,MBF - OPERATION,JUNIOR ENGINEER,sumanth.konangi@gmail.com,sumanth.konangi@gmail.com
+'2691,K  SANTOSH  KUMAR,MBF - OPERATION,JUNIOR ENGINEER,santhoshkyadhigal2002@gmail.com,santhoshkyadhigal2002@gmail.com
+'2693,BEERESHA   M,SAFETY AND ENVIRONMENT,JUNIOR ENGINEER,beeresh717@gmail.com,beeresh717@gmail.com
+'2694,AMARESH   NAIKA,SINTER PLANT - OPERATION,OFFICER,amareshnaika101@gmail.com,amareshnaika101@gmail.com
+'2695,L LOKYA   NAIK,MECHANICAL - MBF,JUNIOR TECHNICIAN,hr_mallikarjuna@slrm.in,hr_mallikarjuna@slrm.in
+'2697,GANESH   A,QA AND QC,CHEMIST,ganeshayali60743@gmail.com,ganeshayali60743@gmail.com
+'2699,V P   SHRISHA,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,shrishavp@gmail.com,shrishavp@gmail.com
+'2701,MADIVALARA   HULLESH,QA AND QC,CHEMIST,hullesh.mm1999@gmail.com,hullesh.mm1999@gmail.com
+'2702,MANJUNATHA  G,QA AND QC,CHEMIST,manjunathaguledal1143@gmail.com,manjunathaguledal1143@gmail.com
+'2703,ABHISHEK  .,SINTER PLANT - OPERATION,ENGINEER,alluabhi1122@gmail.com,alluabhi1122@gmail.com
+'2705,G P  MANOJ KUMAR REDDY,E AND A - SMS,JUNIOR ENGINEER,gpmankum@gmail.com,gpmankum@gmail.com
+'2708,E   RAJESH,MECHANICAL - SINTER PLANT,TECHNICIAN,rajeshedigar123@gmail.com,rajeshedigar123@gmail.com
+'2709,AKASH    M,QA AND QC,JUNIOR CHEMIST,r9535916093@gmail.con,r9535916093@gmail.con
+'2710,AMEY   YADAV,MBF - OPERATION,ENGINEER,ameysingh243@gmail.com,ameysingh243@gmail.com
+'2712,JALAGARA  SAGARA,SINTER PLANT - OPERATION,ENGINEER,jalagarasagara@gmail.com,jalagarasagara@gmail.com
+'2713,SHISHUVINAHALLI  SINDHUJA,COMMERCIAL,ENGINEER,sindhu9538@gmail.com,sindhuja.s@slrm.in
+'2715,NARESH  KUMAR,FINANCE AND ACCOUNTS,GENERAL MANAGER,nkumarca4@gmail.com,sales.acc@slrm.in
+'2716,PRAVEENKUMAR  B LADI,QA AND QC,CHEMIST,praveenbladi5002@gmail.com,praveenbladi5002@gmail.com
+'2717,VISHWANATH  .,MECHANICAL - CRANE,ENGINEER,vishwavishu184@gmail.com,vishwavishu184@gmail.com
+'2719,H  YASHVANTHKUMAR,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,hyashvanthkumar@gmail.com,hyashvanthkumar@gmail.com
+'2720,GOTETI  SESHASAI,LEGAL AND LIASIONING ,SENIOR ASSISTANT GENERAL MANAGER,seshaasai@gmail.com,seshasai.g@slrm.in
+'2721,G H  RAJESH,UTILITY,DEPUTY MANAGER,rajeshgh95@gmail.com,rajeshgh95@gmail.com
+'2722,CHANNNABASANA  GOWDA,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,channuramatal93@gmail.com,channuramatal93@gmail.com
+'2723,KUSHAL  D,MBF - OPERATION,JUNIOR ENGINEER,kushaldaipule@gmail.com,kushaldaipule@gmail.com
+'2724,PRAJWAL  J D,FINANCE AND ACCOUNTS,JUNIOR ASSISTANT,prajwaljd1999@gmail.com,accounts@slrm.co.in
+'2727,CHANDAN  KUMAR SINGH,SECURITY,ASSISTANT SUPERVISOR,ck1303957@gmail.com,ck1303957@gmail.com
+'2728,MANJUNATHA  MALLU,SMS - OPERATION,MULTIPLE ASSISTANT,,
+'2729,SIMANTA  MAHATO,SECURITY,ASSISTANT SUPERVISOR,simantamahato26@gmail.com,simantamahato26@gmail.com
+'2730,JOSEPH  MURMU,SECURITY,ASSISTANT SUPERVISOR,,
+'2731,RAMAKRUSHNA  R,MECHANICAL - MBF,ENGINEER,ramakrushnar7@gmail.com,ramakrushnar7@gmail.com
+'2732,RAVI TEJA  G,MECHANICAL - MBF,ENGINEER,gravitejayadav@gmail.com,gravitejayadav@gmail.com
+'2733,PARVATHI  M,QA AND QC,CHEMIST,parvathibparvathi09035@gmail.com,parvathibparvathi035@gmail.com
+'2734,YERISWAMY  S,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN,yeriswamy683@gmail.com,yeriswamy683@gmail.com
+'2736,DEVENDRA  M,MECHANICAL - MBF,ENGINEER,devendra.m1431@gmail.com,devendra.m1431@gmail.com
+'2737,MEENIGA SYAM KUMAR,COKE - OVEN PLANT,SENIOR MANAGER,shyammeeniga@gmail.com,syam.kumar@slrm.in
+'2739,MANJUNATH  B,PRODUCTION PLANNING AND CONTROL,ENGINEER,manjuuppar777@gmail.com,manjuuppar777@gmail.com
+'2742,BABLU KUMAR  YADAV,SMS - OPERATION,TECHNICIAN,bablukumar755@gmail.com,bablukumar755@gmail.com
+'2743,DAVID FERNDEZ  S,RMS - OPERATION,DEPUTY MANAGER,davidfernandez.samuel@gmail.com,davidfernandez.samuel@gmail.com
+'2744,REKHA  .,COMMERCIAL,JUNIOR ENGINEER,rekhaagadi1999@gmail.com,rekha.agadi@slrm.in
+'2745,HANUMANTHARAYA  A,SINTER PLANT - OPERATION,TECHNICIAN,rayana143ni@gmail.com,rayana143ni@gmail.com
+'2746,K  SHIVARAJA,SINTER PLANT - OPERATION,TECHNICIAN,shivarajak988@gmail.com,shivarajak988@gmail.com
+'2747,VARUN KUMAR  A BISANALI,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,bisanalli28@gmail.com,bisanalli28@gmail.com
+'2749,K  ABHI,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,jackieabhi87@gmail.com,jackieabhi87@gmail.com
+'2750,CHIDANANDA  G,E AND A - CMD,TECHNICIAN,chidanandag0007@gmail.com,chidanandag0007@gmail.com
+'2751,G  GANESH,E AND A - SMS,ENGINEER,ganeshgudasalmani12@gmail.com,ganeshgudasalmani12@gmail.com
+'2752,BASAVARAJ  .,MBF - OPERATION,OPERATOR - CRANE,,
+'2753,VINDHYACHAL  SRIVASTAVA,CIVIL,SENIOR ENGINEER,vindhayanchalsrivastava1998@gmail.com,coke.civil@slrm.in
+'2754,RAHUL  MISHRA,STORES,MANAGER,rahulmishra_sbi@yahoo.com,rahulmishra_sbi@yahoo.com
+'2755,S TARUN  KUMAR,UTILITY,JUNIOR ENGINEER,kstarun39@gmail.com,kstarun39@gmail.com
+'2756,TALAVARA  PRASHANTHA,SINTER PLANT - OPERATION,OPERATOR,prashantha.t0206@gmail.com,prashantha.t0206@gmail.com
+'2758,KOTRESH  .,UTILITY,ENGINEER,kotresh2014basappa@gmail.com,kotresh2014basappa@gmail.com
+'2759,BHARATH  U,SINTER PLANT - OPERATION,OPERATOR,bharathupbharathup2@gmail.com,bharathupbharathup2@gmail.com
+'2761,MALLAGOUDA KUNTANA  GOUDRA,SAFETY AND ENVIRONMENT,SENIOR ENGINEER,mallanagoudak1@gmail.com,mallanagoudak1@gmail.com
+'2762,VIJAYAKUMAR  RAIKOTI,SMS - OPERATION,VICE PRESIDENT,vijay.raikoti@gmail.com,vijayakumar.raikoti@slrm.in
+'2765,KURUBA  RAMESH,E AND A - SINTER PLANT,TECHNICIAN,kurubaramesh91@gmail.com,kurubaramesh91@gmail.com
+'2766,B  BRUNDA,MIS AND IT,SENIOR ASSISTANT,brundab900@gmail.com,brundab900@gmail.com
+'2767,PRABHAKAR  S,E AND A - SINTER PLANT,SENIOR TECHNICIAN,prabhakar7513@gmail.com,prabhakar7513@gmail.com
+'2769,H  CHINNA,QA AND QC,CHEMIST,chinnadon0047@gmail.com,chinnadon0047@gmail.com
+'2770,RAHUL  M,QA AND QC,JUNIOR CHEMIST,rahulmnaik5@gmail.com,rahulmnaik5@gmail.com
+'2771,MOOLINTI LOKANATH  REDDY,E AND A - MBF,SENIOR ENGINEER,lokanatha4567@gmail.com,lokanatha4567@gmail.com
+'2772,PRADIP  JANA,SINTER PLANT - OPERATION,SENIOR ENGINEER,janapradip474@gmail.com,janapradip474@gmail.com
+'2773,SHASHIKIRANA  BYLAHUNSHI,MECHANICAL - RMS,SENIOR ENGINEER,shashi.byalahunsi@gmail.com,shashi.byalahunsi@gmail.com
+'2774,MANJUNATH  ADAVIGOUDA,QA AND QC,JUNIOR CHEMIST,manjuadavi1812@gmail.com,manjuadavi1812@gmail.com
+'2775,RAMESH H  KIRESUR,SINTER PLANT - OPERATION,SENIOR ENGINEER,kiresur.ramesh@gmail.com,kiresur.ramesh@gmail.com
+'2777,KALAKALESH  .,QA AND QC,ENGINEER,royalfame.kgpallled@gmail.com,royalfame.kgpallled@gmail.com
+'2778,M  VEERENDRA,MBF - OPERATION,ENGINEER,mveerendra7026@gmail.com,mveerendra7026@gmail.com
+'2779,SAIKUMAR  .,MBF - OPERATION,OPERATOR,ksai63688@gmail.com,ksai63688@gmail.com
+'2780,KALLALA  MANJUNATHA,QA AND QC,JUNIOR SAMPLER,manjunayaka219@gmail,manjunayaka219@gmail
+'2782,VINUTAN  G,COMMERCIAL,DEPUTY MANAGER,vinuthan.gg@gmail.com,vinuthan.gg@gmail.com
+'2783,SHRIKANTHA  .,PRODUCTION PLANNING AND CONTROL,ENGINEER,shrims500@gmail.com,shrims500@gmail.com
+'2784,Basavaraja Swamy   B H M,MBF - OPERATION,JUNIOR ENGINEER,basavarajaswamybhm111@gmail.com,basavarajaswamybhm111@gmail.com
+'2785,SURESH  .,MBF - OPERATION,SENIOR OFFICER,surihalligudi@gmail.com,surihalligudi@gmail.com
+'2787,B BHUVANA  CHANDRA,AUDIT,SENIOR ASSISTANT,bhuvanchandra7090@gmail.com,bhuvanchandra7090@gmail.com
+'2788,KIRAN RAJ  S,COKE - OVEN PLANT,DEPUTY MANAGER,kiranrajs.krs@gmail.com,kiranrajs.krs@gmail.com
+'2791,B  RASHMI,BULK RAW MATERIAL,SENIOR ASSISTANT,badaladikirashmi@gmail.com,badaladikirashmi@gmail.com
+'2794,RANJIT  KUMAR,E AND A - MBF,DEPUTY MANAGER,ranjitvec@gmail.com,ranjitvec@gmail.com
+'2796,MANJUNATHA  E,E AND A - MBF,JUNIOR ENGINEER,manjuemanju702@gmail.com,manjuemanju702@gmail.com
+'2797,MALLIKARJUNA CHIDAMBARA JOSHI,INDIRECT TAXES,JUNIOR ASSISTANT,mallikarjunjoshi39@gmail.com,mallikarjunjoshi39@gmail.com
+'2798,ASHOK KUMAR BISWAL,MBF - OPERATION,ASSISTANT OPERATOR,,
+'2799,MASKI  CHANDRASHEKHAR,E AND A - CMD,JUNIOR TECHNICIAN,maskichandrashekhar33@gmail.com,maskichandrashekhar33@gmail.com
+'2802,P  NAGARAJA,HORTICULTURE,DEPUTY MANAGER,,
+'2803,MANOJ  K N,COO - OFFICE,OFFICER,manojkn372@gmail.com,manojkn372@gmail.com
+'2804,K  VENKATESHA,UTILITY,JUNIOR ENGINEER,venkatesha0519@gmail.com,venkatesha0519@gmail.com
+'2805,PAVITRA  K,STORES,ENGINEER,pavitrak19111999@gmail.com,pavitrak19111999@gmail.com
+'2806,SANTHOSH  G,AUDIT,JUNIOR ASSISTANT,santhoshsara121@gmail.com,santhoshsara121@gmail.com
+'2807,MUNIPALLI  VIJAY KUMAR,MBF - OPERATION,SENIOR ENGINEER,munipallivijay.met036@gmail.com,munipallivijay.met036@gmail.com
+'2808,M  RAMAN,COKE - OVEN PLANT,SENIOR MANAGER,manickam.raman4@gmail.com,m.raman@slrm.in
+'2809,GUTTHA  SREENIVASULU,MBF - OPERATION,SENIOR MANAGER,srinugutha@gmail.com,srinugutha@gmail.com
+'2810,GAVISIDDESH  BANAGAR,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR ENGINEER,gavibanagar@gmail.com,gavibanagar@gmail.com
+'2812,ANIRUDH  .,UTILITY,JUNIOR ENGINEER,anirudhg10011@gmail.com,anirudhg10011@gmail.com
+'2813,RITHIKA   SINGH,AUDIT,ASSISTANT,rithusingh59@gmail.com,rithusingh59@gmail.com
+'2814,Pitambar   Sahu,MBF - OPERATION,OPERATOR CAST HOUSE,myselfpitmber@gmail.com,myselfpitmber@gmail.com
+'2815,Gourahari  Patra,MBF - OPERATION,OPERATOR CAST HOUSE,gouraharip052@gmail.com,gouraharip052@gmail.com
+'2816,Sanjay Kumar   Nayak,MBF - OPERATION,OPERATOR CAST HOUSE,sanjaykumarnayak845@gmail.com,sanjaykumarnayak845@gmail.com
+'2819,MANOJ KUMAR   SIMHA VENKATA,COMMERCIAL,SENIOR ENGINEER,manojs.v9990@gmail.com,manojsv@slrm.in
+'2821,BASAVARAJA  T,MBF - OPERATION,JUNIOR OPERATOR,allubasava09@gmail.com,allubasava09@gmail.com
+'2822, IMBRANA  S,COKE - OVEN PLANT,JUNIOR ENGINEER,imransmmh@gmail.com,imransmmh@gmail.com
+'2823,MALLIKARJUN R ANGADI,MBF - OPERATION,SENIOR ENGINEER,mallikarjunangadi92@gmail.com,mallikarjunangadi92@gmail.com
+'2824,DRUVA NARAYANA S,AUDIT,OFFICER,dhruvanarayanas@gmail.com,dhruvanarayanas@gmail.com
+'2825,H M  PARSHURAMA,MECHANICAL - MBF,TECHNICIAN,parashuramahm9978@gmail.com,parashuramahm9978@gmail.com
+'2826,TALAVARA  RAMAKRISHNA,MBF - OPERATION,OPERATOR,tramakrishna19997@gmail.com,tramakrishna19997@gmail.com
+'2828,KAUSHIK  M,SINTER PLANT - OPERATION,ENGINEER,kaushikmallisetty@gmail.com,kaushikmallisetty@gmail.com
+'2829,LOKESH  THANAPPAN,SMS - OPERATION,JUNIOR ENGINEER,lokeshthanappana@gmail.com,lokeshthanappana@gmail.com
+'2830,RAHULKUMARA   K C,SMS - OPERATION,JUNIOR ENGINEER,rahulkumarkc20@gmail.com,rahulkumarkc20@gmail.com
+'2833,RANJITH KUMAR  SINGH,STORES,SENIOR MANAGER,singhranjit00@yahoo.co.in,singhranjit00@yahoo.co.in
+'2834,RAJKUMAR  PANDA,MBF - OPERATION,OPERATOR CAST HOUSE,rajkumarpanda082@gamil.com,rajkumarpanda082@gamil.com
+'2835,RAMESH  UPPAR,MBF - OPERATION,MASON,,
+'2836,UDAYA  M R,STORES,JUNIOR ASSISTANT,kk2382355@gmail.com,kk2382355@gmail.com
+'2838,E  Raghavendra,MECHANICAL - MBF,TECHNICIAN,,
+'2839,Parasurama  B,MECHANICAL - CRANE,TECHNICIAN,,
+'2840,Dev Kumar  Bakshi,COMMERCIAL,DEPUTY MANAGER,devbakshi123@gmail.com,devbakshi123@gmail.com
+'2842,Jitendra  Chaudhary,MECHANICAL - MBF,SENIOR TECHNICIAN,,
+'2843,Parashurama  Kuri,MECHANICAL - MBF,TECHNICIAN,,
+'2845,Santoshakumar   Vantakar,SINTER PLANT - OPERATION,JUNIOR ENGINEER,santoshvantakarvantakar@gmail.com,santoshvantakarvantakar@gmail.com
+'2846,Manas Ranjan  Mallik,MBF - OPERATION,OPERATOR CAST HOUSE,manasranjanmallick1994@gmail.com,manasranjanmallick1994@gmail.com
+'2847,MANJUNATH   G V,E AND A - SMS,ENGINEER,manjunathgv446sanpoly@gmail.com,manjunathgv446sanpoly@gmail.com
+'2848,Giridhar   Bikki,POWER PLANT - OPERATION AND MAINTENANCE,ASSISTANT GENERAL MANAGER,bikki_giridhar@rediffmail.com,bikki_giridhar@rediffmail.com
+'2849,Aruna Kumar   Bhuyan,SINTER PLANT - OPERATION,SENIOR ENGINEER,bhuyanaruna95@gmail.com,bhuyanaruna95@gmail.com
+'2850,G   Yamanura,MBF - OPERATION,OPERATOR - CRANE,,
+'2851,L  Appunaik,MARKETING,SENIOR ASSISTANT,appunaik@606gmail.com,appunaik@606gmail.com
+'2852,Raghunandan   K N,MBF - OPERATION,ASSISTANT GENERAL MANAGER,raghu_doni@rediffmail.com,raghu_doni@rediffmail.com
+'2853,Randhir Prasad   Thakur,MBF - OPERATION,SENIOR MANAGER,randhir5jun@gmail.com,randhir5jun@gmail.com
+'2854,Ghorpade   Akhilesh,E AND A - RMS,JUNIOR ENGINEER,akhileshghorpade6@gmail.com,akhileshghorpade6@gmail.com
+'2855,Muttanna  .,SMS - OPERATION,JUNIOR ENGINEER,muttumuttu12028@gmail.com,muttumuttu12028@gmail.com
+'2856,K   Kumaraswamy,SMS - OPERATION,JUNIOR ENGINEER,kurubarakumarswamy@gmail.com,kurubarakumarswamy@gmail.com
+'2857,Lingaraja   N,E AND A - SMS,ENGINEER,rn711597@gmail.com,rn711597@gmail.com
+'2858,Srikanth  T K ,QA AND QC,JUNIOR ENGINEER,srikanthnaiktk@gmail.com,srikanthnaiktk@gmail.com
+'2859,Dileep Kumar   C,MARKETING,SENIOR ASSISTANT,dileep.mba.rymec@gmail.com,dileep.mba.rymec@gmail.com
+'2860,G  Sudeep,QA AND QC,JUNIOR CHEMIST,gsudeep140@gmail.com,gsudeep140@gmail.com
+'2861,Kenchappa  N,MARKETING,JUNIOR ASSISTANT,kenchanakra1313@gmail.com,kenchanakra1313@gmail.com
+'2862,H P   Nikhil Kumar,COMMERCIAL,ENGINEER,nikky959190@gmail.com,nikky959190@gmail.com
+'2863,Vinay Pavan  B,QA AND QC,JUNIOR ASSISTANT,wildxdevilick@gmail.com,wildxdevilick@gmail.com
+'2864,Shreedhar  .,SMS - OPERATION,MANAGER,shreedharlg5@gmail.com,shreedhar.lg@slrm.in
+'2865,Upendra  .,MARKETING,SENIOR ASSISTANT,upendrakumar524439@gmail.com,upendrakumar524439@gmail.com
+'2866,Durga Prasad  Nayak,MBF - OPERATION,FOREMAN,durgaprasadnayak1982@gmail.com,durgaprasadnayak1982@gmail.com
+'2868,Myasara  Obajja,QA AND QC,SAMPLER,obalesham98@gmail.com,obalesham98@gmail.com
+'2869,S  Mithilesh Prasad,MBF - OPERATION,OPERATOR CAST HOUSE,mithleshprasad639@gmail.com,mithleshprasad639@gmail.com
+'2870,J  Hanumantha,MARKETING,ASSISTANT,jhkhanu8055@gmail.com,jhkhanu8055@gmail.com
+'2871,Bhujendara  H P,COMMERCIAL - COAL AND COKE,ENGINEER,bhujji765@gmail.com,bhujji765@gmail.com
+'2872,Naveen   Totadh,E AND A - MBF,GRADUATE ENGINEER TRAINEE,thotadnaveen@gmail.com,thotadnaveen@gmail.com
+'2873,Manjunath   Pallakki,MBF - OPERATION,OPERATOR CAST HOUSE,,
+'2875,Poornima   B H,COMMERCIAL,ENGINEER,poornimabh17@gmail.com,poornimabh17@gmail.com
+'2876,Ashwin   S,E AND A - SMS,DIPLOMA ENGINEER TRAINEE,ashwinnair396@gmail.com,ashwinnair396@gmail.com
+'2877,Charanraja   A,E AND A - SMS,JUNIOR ENGINEER,charan010903@gmail.com,charan010903@gmail.com
+'2878,U   Santhosh Kumar,E AND A  - POWER PLANT,JUNIOR TECHNICIAN,rsantoshdh@gmail.com,rsantoshdh@gmail.com
+'2879,Shashi  kumar,MBF - OPERATION,OPERATOR - CRANE,,
+'2880,U K   Nagesh,SINTER PLANT - OPERATION,ENGINEER,nageshuknagesh74@gmail.com,nageshuknagesh74@gmail.com
+'2882,Pradeep  .,QA AND QC,MANAGEMENT TRAINEE,PRADEEPASONUPRADEEPA@GMAIL.COM,PRADEEPASONUPRADEEPA@GMAIL.COM
+'2883,Kalakesh  .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,kalakesh.vanageri@gmail.com,kalakesh.vanageri@gmail.com
+'2884,Mahamad Ajuruddin   Junaidi,COKE - OVEN PLANT,MANAGER,azharjunaidi1@gmail.com,azharjunaidi1@gmail.com
+'2886,Ravitej    S R,QA AND QC,JUNIOR CHEMIST,ravitej9742@gmail.com,ravitej9742@gmail.com
+'2887,Malla   Manjunatha,HORTICULTURE,TRAINEE MPA,mm9282343@gmail.com,mm9282343@gmail.com
+'2888,Gutturu   Manjunatha,BULK RAW MATERIAL,Graduate Trainee,gutturumanju@gmail.com,gutturumanju@gmail.com
+'2889,Nagaraj  .,STORES,TRAINEE MPA,,
+'2890,Sagar  G,MECHANICAL - SMS,ENGINEER,sagarsagg223@gmail.com,sagarsagg223@gmail.com
+'2891,Dilip  .,POWER PLANT - OPERATION AND MAINTENANCE,ASSISTANT FOREMAN,,
+'2892,Ayyasamy   N,SMS - OPERATION,ASSISTANT GENERAL MANAGER,ayyasis@gmail.com,ayyasis@gmail.com
+'2893,Nithish   Singh,MBF - OPERATION,OPERATOR CAST HOUSE,nithishsing7676@gmail.com,nithishsing7676@gmail.com
+'2894,K   Dodda Basappa,E AND A - SINTER PLANT,TECHNICIAN,doddabasappakk57@gmail.com,doddabasappakk57@gmail.com
+'2895,T   Basavaraja,SINTER PLANT - OPERATION,GRADUATE ENGINEER TRAINEE,basavat1430@gmail.com,basavat1430@gmail.com
+'2896,P   Tarak,COKE - OVEN PLANT,GRADUATE ENGINEER TRAINEE,pathipatitarak@gmail.com,pathipatitarak@gmail.com
+'2898,Prajwal   K,SINTER PLANT - OPERATION,DIPLOMA ENGINEER TRAINEE,kharadprajwal19@gmail.com,kharadprajwal19@gmail.com
+'2899,Tarun   Kumar,QA AND QC,JUNIOR ENGINEER,tarunkumarkkaradakal@gmail.com,tarunkumarkkaradakal@gmail.com
+'2900,Naveen   V,MECHANICAL - SINTER PLANT,DIPLOMA ENGINEER TRAINEE,navi89998@gmail.com,navi89998@gmail.com
+'2901,A Sravan   Kumar,MBF - OPERATION,OPERATOR CAST HOUSE,sravankumar3518@gmail.com,sravankumar3518@gmail.com
+'2904,Sumanth   A,MIS AND IT,SENIOR ASSISTANT,sumanthsummu0504@gmail.com,sumanthsummu0504@gmail.com
+'2905,Yashavanta Raja   U,SINTER PLANT - OPERATION,TECHNICIAN,yashu.u.009@gmail.com,yashu.u.009@gmail.com
+'2906,B   Anil Kumar,SINTER PLANT - OPERATION,TECHNICIAN,anilkumarb767676@gmail.com,anilkumarb767676@gmail.com
+'2907,Hosamani   Veeranna,SINTER PLANT - OPERATION,OPERATOR,hasamaniveeranna5@gmail.com,hasamaniveeranna5@gmail.com
+'2908,Maddi   Chinnappa,COKE - OVEN PLANT,SENIOR MANAGER,chinnappa233@gmail.com,chinnappa233@gmail.com
+'2909,Ravi Kumar   K,SINTER PLANT - OPERATION,Trainee Technician,ravikumark622001@gmail.com,ravikumark622001@gmail.com
+'2910,N   Santosh ,SMS - OPERATION,TRAINEE MPA,,
+'2911,Hulugappa   K,SINTER PLANT - OPERATION,Trainee Technician,khulugappak@gmail.com,khulugappak@gmail.com
+'2912,Marutesha   E,SINTER PLANT - OPERATION,OPERATOR,maruthie8137@gmail.com,maruthie8137@gmail.com
+'2915,K   Ranganath,E AND A - MBF,SENIOR ENGINEER,karnamranganath1995@gmail.com,karnamranganath1995@gmail.com
+'2916,S   Jagadeesan,POWER PLANT - OPERATION AND MAINTENANCE,ASSISTANT MANAGER,mechjaga22@gmail.com,mechjaga22@gmail.com
+'2917,Pankaj Kumar   Tiwari,QA AND QC,ASSISTANT MANAGER,pankaj941957@gmail.com,pankaj941957@gmail.com
+'2918,Venkatesha  .,STORES,ASSISTANT,venkateshvenk883@gmail.com,venkateshvenk883@gmail.com
+'2919,Doopadahalli   Chandrappa,SINTER PLANT - OPERATION,JUNIOR TECHNICIAN,dchadru77@gmail.com,dchadru77@gmail.com
+'2920,Nayakara   Giridhar,MECHANICAL - SMS,JUNIOR TECHNICIAN,,
+'2921,G   Anjinappa,MECHANICAL - SMS,JUNIOR TECHNICIAN,anjianjianji839@gmail.com,anjianjianji839@gmail.com
+'2922,Eshappa  .,SINTER PLANT - OPERATION,OPERATOR,mudabalieshappa@gmail.com,mudabalieshappa@gmail.com
+'2923,Muzamilbaig  .,MIS AND IT,ENGINEER,muzammilbaig780@gmail.com,muzammilbaig780@gmail.com
+'2924,Vijay Kumar Naik   M,MECHANICAL - MBF,JUNIOR TECHNICIAN,vijianju656@gmail.com,vijianju656@gmail.com
+'2925,Naveen   Kumar,STORES,ASSISTANT,nckamplinaveen@gmail.com,nckamplinaveen@gmail.com
+'2926,Guru   Basavana  Gouda,MARKETING,JUNIOR OFFICER,gurugouda66@gmail.com,gurugouda66@gmail.com
+'2927,Darshan  .,SMS - OPERATION,ENGINEER,darshanhurakadli05@gmail.com,darshanhurakadli05@gmail.com
+'2928,Anantha   R,SMS - OPERATION,ENGINEER,ananthar1999@gmail.com,ananthar1999@gmail.com
+'2929,Manjunatha   R,MECHANICAL - SINTER PLANT,DEPUTY MANAGER,rmanjunath.89@gmail.com,rmanjunath.89@gmail.com
+'2930,Rosannagari  Chinna  Rangaswami,SINTER PLANT - OPERATION,SENIOR ENGINEER,rangaswami68437@gmail.com,rangaswami68437@gmail.com
+'2931,G  MAHESHA,MECHANICAL - SINTER PLANT,ENGINEER,maheshhpt597@gmail.com,maheshhpt597@gmail.com
+'2932,Katte  Thippeswami,E AND A - SINTER PLANT,TECHNICIAN,thippeswamykswamy4@gmail.com,thippeswamykswamy4@gmail.com
+'2933,Abhishek  H M,MECHANICAL - MBF,GRADUATE ENGINEER TRAINEE,abhiranna@gmail.com,abhiranna@gmail.com
+'2934,Nallamadi Tejavardan Reddy,MBF - OPERATION,ASSISTANT MANAGER,tejavardhan005@gmail.com,tejavardhan005@gmail.com
+'2935,Vishwanatha   Rajur,MARKETING,OFFICER,vishwanath.rajur88@gmail.com,vishwanath.rajur88@gmail.com
+'2936,Kadur   Karibasappa,MECHANICAL - MBF,SENIOR ENGINEER,kadurkaribasappa@gmail.com,kadurkaribasappa@gmail.com
+'2937,Manjunath  .,E AND A - SINTER PLANT,TECHNICIAN,manjukadagada@gmail.com,manjukadagada@gmail.com
+'2938,Umesh  .,MBF - OPERATION,DEPUTY MANAGER,Umesh2kx@gmail.com,Umesh2kx@gmail.com
+'2939,Prashanta  S Kambar,E AND A - SMS,JUNIOR ENGINEER,kambarprashanth@gmail.com,kambarprashanth@gmail.com
+'2940,K Vijaya  Kumar,MECHANICAL - MBF,MANAGER,vijayme096@gmail.com,vijayme096@gmail.com
+'2941,Vidyasagar   H M,UTILITY,JUNIOR ENGINEER,vidyasagarhm@gmail.com,vidyasagarhm@gmail.com
+'2942,Prakasha   T,SMS - OPERATION,ASSISTANT MANAGER,ptodlar@yahoo.com,ptodlar@yahoo.com
+'2943,Vinayaka   R,MBF - OPERATION,MANAGER,vinnu.rajpur@gmail.com,vinnu.rajpur@gmail.com
+'2944,SHANKARA  P S ,STORES,ASSISTANT,shankaraps95@gmail.com,shankaraps95@gmail.com
+'2945,Syed   Ismail,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR ENGINEER,syed7676188681@gmail.com,syed7676188681@gmail.com
+'2946,Palappa   B,COKE - OVEN PLANT,DEPUTY MANAGER,palappaganesh3@gmail.com,palappaganesh3@gmail.com
+'2947,MANJUNATH  .,E AND A - RMS,SENIOR TECHNICIAN,manjunathal854@gmail.com,manjunathal854@gmail.com
+'2948,S  Vishwanatha,MECHANICAL - MBF,SENIOR TECHNICIAN,vishwavishwanaths59@gmail.com,vishwavishwanaths59@gmail.com
+'2949,Manjunatha  V,MECHANICAL - SINTER PLANT,SENIOR ENGINEER,valmiki01998@gmail.com,valmiki01998@gmail.com
+'2950,B  Rajesh,MBF - OPERATION,MANAGEMENT TRAINEE,rajeshk241521@gmail.com,rajeshk241521@gmail.com
+'2951,Stewart   Fernandis,SINTER PLANT - OPERATION,MANAGER,stewartjmj@gmail.com,stewartjmj@gmail.com
+'2953,Sathishkumar  R,SINTER PLANT - OPERATION,SENIOR ENGINEER,sathishkumar.robo@gmail.com,sathishkumar.robo@gmail.com
+'2954,Amar  .,BRIGHT BAR AND HEAT TREATMENT,JUNIOR ENGINEER,agh2002ab@gmail.com,agh2002ab@gmail.com
+'2955,Mahesh Kumar   M S,QA AND QC,ASSISTANT MANAGER,maheshmsbhat@gmail.com,maheshmsbhat@gmail.com
+'2956,B M Vinod,UTILITY,ENGINEER,bmvinod9663@gmail.com,bmvinod9663@gmail.com
+'2958,Chowdanaik   D,MECHANICAL - SINTER PLANT,SENIOR ENGINEER,chowdanaik91@gmail.com,chowdanaik91@gmail.com
+'2959,Nareshkumar  B,SMS - OPERATION,ENGINEER,nareshkumarmay19@gmail.com,nareshkumarmay19@gmail.com
+'2960,Manjunatha  T,COMMERCIAL - COAL AND COKE,SENIOR ENGINEER,ammumanju47300@gmail.com,ammumanju47300@gmail.com
+'2961,Lavkush   Kumar,MECHANICAL - SINTER PLANT,TECHNICIAN,lavkushkumarlavkush81994@gmail.com,lavkushkumarlavkush81994@gmail.com
+'2962,Modi  Mahesh,E AND A - SINTER PLANT,ASSISTANT MANAGER,maheshrameshmodi@gmail.com,maheshrameshmodi@gmail.com
+'2963,B  Hanumesh,COKE - OVEN PLANT,TECHNICIAN,hanumeshbannikal@gmail.com,hanumeshbannikal@gmail.com
+'2964,H  M  Siddeshi,E AND A - SINTER PLANT,SENIOR ENGINEER,siddu.bmm@gmail.com,siddu.bmm@gmail.com
+'2965,M  D Manjunatha,QA AND QC,TRAINEE,md.manjunatha56@gmail.com,md.manjunatha56@gmail.com
+'2966,Basavaraj  ..,QA AND QC,TRAINEE,b63073796@gmail.com,b63073796@gmail.com
+'2967,K   Somesh,QA AND QC,TRAINEE,someshksomesh11887@gmail.com,someshksomesh11887@gmail.com
+'2968,Hulugappa   Gouleru,MBF - OPERATION,GRADUATE TRAINEE,huligeshhuli9959@gmail.com,huligeshhuli9959@gmail.com
+'2969,Bangli   Prashantha,QA AND QC,TRAINEE,prashanthbprashanthb172@gmail.com,prashanthbprashanthb172@gmail.com
+'2970,K   Sharana,CIVIL,DIPLOMA ENGINEER TRAINEE,sharankali@gmail.com,sharankali@gmail.com
+'2971,B  R Sachin,MBF - OPERATION,TRAINEE,sachinbangli2@gmail.com,sachinbangli2@gmail.com
+'2972,ANEMATHARA   RAZAQ,STORES,TRAINEE,amrazaq786@gmail.com,amrazaq786@gmail.com
+'2973,C   Basavaraj,STORES,TRAINEE,cb258675@gmail.com,cb258675@gmail.com
+'2974,Punith  Kumar  Patrada,MARKETING,TRAINEE,punithkumarppunith@gmail.com,punithkumarppunith@gmail.com
+'2975,Marati  Sunil  Kumar,STORES,TRAINEE,ms5009311@gmail.com,ms5009311@gmail.com
+'2976,Sandur   Shreelekha,HR AND ADMIN,OFFICER,sandurshreelekha@gmail.com,sandurshreelekha@gmail.com
+'2977,D   Harshavardhan,COKE - OVEN PLANT,DEPUTY MANAGER,viruharsha@gmail.com,viruharsha@gmail.com
+'2978,Shrinivas  .,CSR,JUNIOR OFFICER,shriravana7991@gmail.com,shriravana7991@gmail.com
+'2980,Basavaraja  M S,UTILITY,DEPUTY MANAGER,msbasavaraj44@gmail.com,msbasavaraj44@gmail.com
+'2981,Shivanagouda  Patil,SMS - OPERATION,ASSISTANT MANAGER,Shivupatil896@gmail.com,Shivupatil896@gmail.com
+'2982,Anil Kumar   B,MIS AND IT,ASSISTANT GENERAL MANAGER,anilbkumar2813@gmail.com,anil@slrm.co.in
+'2983,Sukesh   V,MECHANICAL - RMS,ASSISTANT GENERAL MANAGER,sukeshgouda80@gmail.com,sukeshgouda80@gmail.com
+'2985,Hanamappa   NalavadiHa,MECHANICAL - MBF,DEPUTY MANAGER,hraddi.nalavadi@gmail.com,hraddi.nalavadi@gmail.com
+'2986,Santhosh   Kumar,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,9620868524sk@gmail.com,9620868524sk@gmail.com
+'2987,Gavisiddayya  .,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,gavihiremath19@gmail.com,gavihiremath19@gmail.com
+'2988,Gururaj   S,COKE - OVEN PLANT,SENIOR TECHNICIAN,gururajsatya1@gmail.com,gururajsatya1@gmail.com
+'2989,Shekhar   Harijana,COKE - OVEN PLANT,TECHNICIAN,hshekar07668@gmail.com,hshekar07668@gmail.com
+'2990,Puneeth   M G,QA AND QC,DEPUTY MANAGER,puneeth.mg@gmail.com,puneeth.mg@gmail.com
+'2991,C   Parameshwara,BULK RAW MATERIAL,TRAINEE,payroll@slrm.in,payroll@slrm.in
+'2992,Chandrashekar   T M,E AND A - SINTER PLANT,JUNIOR ENGINEER,chandrucharan1@gmail.com,chandrucharan1@gmail.com
+'2993,Ganesh   Chitragar,MECHANICAL - SINTER PLANT,GRADUATE ENGINEER TRAINEE,ganeshc974220@gmail.com,ganeshc974220@gmail.com
+'2994,Maruthi  H J,LEGAL AND LIASIONING ,OFFICER,maruthidruwa@gmail.com,maruthidruwa@gmail.com
+'2995,Praveen  B,PRODUCTION PLANNING AND CONTROL,Graduate Trainee,praveen.chintrapalli5759@gmail.com,praveen.chintrapalli5759@gmail.com
+'2996,Vivekananda  Virakthamatha M,PRODUCTION PLANNING AND CONTROL,ASSISTANT MANAGER,praveen.chintrapalli5759@gmail.com,praveen.chintrapalli5759@gmail.com
+'2997,Mallikarjun  .,SAFETY AND ENVIRONMENT,ENGINEER,MALLUP.G111@GMAIL.COM,mallup.g111@gmail.com
+'2998,Ajay  Kumar  Chaubey,MBF - OPERATION,VICE PRESIDENT,aryan2akc@rediffmail.com,akchaubey@slrm.in
+'2999,Satish   Kumar,RMS - OPERATION,DIPLOMA ENGINEER TRAINEE,15satishkumaryadav@gmail.com,15satishkumaryadav@gmail.com
+'3000,Shanmukhayya  .,MECHANICAL - CRANE,TECHNICIAN,shanmukayya2494@gmail.com,shanmukayya2494@gmail.com
+'3001,Mallara  Basavaraja,E AND A - RMS,TRAINEE,mallarabasavaraja@gmail.com,mallarabasavaraja@gmail.com
+'3002,Kalappa   Koravara,E AND A - RMS,TECHNICIAN,koravarakalappa967@gmail.com,koravarakalappa967@gmail.com
+'3003,Basavaraja   K,E AND A - RMS,JUNIOR TECHNICIAN,kbasavaraja771@gmail.com,kbasavaraja771@gmail.com
+'3004,Veeresha  K,AUDIT,ASSISTANT MANAGER,veerukengeri187@gmail.com,veerukengeri187@gmail.com
+'3005,Anilkumar  B,MECHANICAL - MBF,TECHNICIAN,kp930948@gmail.com,kp930948@gmail.com
+'3006,S N  Ramesh,MECHANICAL - CRANE,TECHNICIAN,sramesha260@gmail.com,sramesha260@gmail.com
+'3007,Nibin  S,MBF - OPERATION,CRANE OPERATOR,nibinnikhila@gmail.com,nibinnikhila@gmail.com
+'3008,H  Sagar,E AND A - RMS,TRAINEE,sh4561851@gmail.com,sh4561851@gmail.com
+'3009,Nandi   Basavaraja,SAFETY AND ENVIRONMENT,SENIOR ENGINEER,basavaraj55nandi@gmail.com,basavaraj55nandi@gmail.com
+'3010,Srinivasa   C,SINTER PLANT - OPERATION,SENIOR ENGINEER,srinivasa1356@gmail.com,srinivasa1356@gmail.com
+'3011,Rogannara   Sudeep,SMS - OPERATION,TECHNICIAN,,
+'3012,Shivaraja  H,SMS - OPERATION,TRAINEE,hsivaraj344215@gmail.com,hsivaraj344215@gmail.com
+'3013,K   Rama Krishna Reddy,SAFETY AND ENVIRONMENT,MANAGER,ramkrishna.hpt@gmail.com,ramkrishna.hpt@gmail.com
+'3014,A K Ramesha,QA AND QC,MULTIPLE ASSISTANT,akr33539@gmail.com,akr33539@gmail.com
+'3015,Eranna  .,MECHANICAL - MBF,FITTER,erannaveerapur123@gmail.com,erannaveerapur123@gmail.com
+'3016,Sonu  .,MECHANICAL - SINTER PLANT,ASSISTANT FOREMAN,sonu2551656@gmail.com,sonu2551656@gmail.com
+'3017,Basapurada  Kotresha,QA AND QC,Graduate Trainee,kotreshkdbvkotresh@gmail.com,kotreshkdbvkotresh@gmail.com
+'3018,Nandish M S,BRIGHT BAR AND HEAT TREATMENT,TRAINEE,nandishmallur@gmail.com ,nandishmallur@gmail.com 
+'3019,CHANDBASHA  BANADA,SINTER PLANT - OPERATION,SENIOR ASSISTANT,chandbashab756@gmail.com,chandbashab756@gmail.com
+'3020,HARSHAVARDHANA  P,E AND A - CMD,SENIOR ENGINEER,p.h.vardhana@gmail.com,p.h.vardhana@gmail.com
+'3021,HAREESHA  MP,SINTER PLANT - OPERATION,GRADUATE ENGINEER TRAINEE,harshajaimaruthi@gmail.com,harshajaimaruthi@gmail.com
+'3023,Muttayya  Sharanayya  Sasi,SMS - OPERATION,FITTER,matturajsasi@gmail.com,matturajsasi@gmail.com
+'3024,Prahlada   H,MECHANICAL - SINTER PLANT,GRADUATE ENGINEER TRAINEE,kkpprahlad@gmail.com,kkpprahlad@gmail.com
+'3025,G R Chethan,MECHANICAL - SINTER PLANT,GRADUATE ENGINEER TRAINEE,chethanchatu2849@gmail.com,chethanchatu2849@gmail.com
+'3026,Abhijna   K,HR AND ADMIN,MANAGEMENT TRAINEE,abhikrishna040@gmail.com,careers@slrm.in
+'3027,Santhosha   A M C,RMS - OPERATION,ASSISTANT MANAGER,santhumechanic@gmail.com,santhumechanic@gmail.com
+'3028,Vasanthkumar   S P,RMS - OPERATION,ASSISTANT MANAGER,vasuvasanth14324@gmail.com,vasuvasanth14324@gmail.com
+'3030,Somappa   Kachati,MECHANICAL - SMS,TECHNICIAN,somasomu1497@gmail.com,somasomu1497@gmail.com
+'3031,P Arun Kumar,BRIGHT BAR AND HEAT TREATMENT,SENIOR OPERATOR,arunkumar.pdhruva@gmail.com,arunkumar.pdhruva@gmail.com
+'3032,Boresha  P,E AND A  - POWER PLANT,ENGINEER,boreshp6292@gmail.com,boreshp6292@gmail.com
+'3033,Ashok Kumar Patra,MBF - OPERATION,MANAGER,ashokpatra31@gmail.com,ashokpatra31@gmail.com
+'3034,Gali Nageswara Reddy,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN,galinagesh86@gmail.com,galinagesh86@gmail.com
+'3035,K M   Nagarakshita,MIS AND IT,GRADUATE ENGINEER TRAINEE,,
+'3036,K   Shrinivas,MIS AND IT,MANAGEMENT TRAINEE,nivaskampli@gmail.com,nivaskampli@gmail.com
+'3037,A  Elumalai,MBF - OPERATION,OPERATOR CAST HOUSE,,
+'3038,Shivakumar  G,SAFETY AND ENVIRONMENT,TRAINEE MPA,shivakumarhpt19@gmail.com,shivakumarhpt19@gmail.com
+'3039,V  Umesh,COKE - OVEN PLANT,SENIOR TECHNICIAN,,
+'3040,Triveni  E Y,HR AND ADMIN,OFFICER,triveniejantkar@gmail.com,triveniejantkar@gmail.com
+'3042,Paveen  H Bhooti,SMS - OPERATION,SENIOR ENGINEER,praveenhbhooticr7@gmail.com,praveenhbhooticr7@gmail.com
+'3043,Kori   Dodda Basappa,MECHANICAL - CRANE,SENIOR TECHNICIAN,doddabasappakori@gmail.com,doddabasappakori@gmail.com
+'3044,Venkatesh   Nailk H,PRODUCTION PLANNING AND CONTROL,OPERATOR - CRANE,manasavnaik6@gmail.com,manasavnaik6@gmail.com
+'3045,Vinod   Kumar,SECURITY,SECURITY GUARD,kumarvinod09034@gmail.com,kumarvinod09034@gmail.com
+'3046,Ganesh  S B,POWER PLANT - OPERATION AND MAINTENANCE,ENGINEER,,
+'3047,H Shambesh   Kumar ,COKE - OVEN PLANT,SENIOR ENGINEER,,
+'3048,G   Vishwas,COKE - OVEN PLANT,GRADUATE ENGINEER TRAINEE,,
+'3050,Vijaya Mahantesh   Baligar,STORES,ASSISTANT MANAGER,,
+'3051,Robert   J,MECHANICAL - SINTER PLANT,JUNIOR ENGINEER,rrobertsmith923@gmail.com,rrobertsmith923@gmail.com
+'3052,Girisha   C,COKE - OVEN PLANT,GRADUATE ENGINEER TRAINEE,girishdravid7@gmail.com,girishdravid7@gmail.com
+'3053,Buchupalli   Madhusudana Reddy,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN,madumadu4387@gmail.com,madumadu4387@gmail.com
+'3054,Uttangi   Devappa,MBF - OPERATION,OPERATOR,devappauttangiuttangi@gmail.com,devappauttangiuttangi@gmail.com
+'3055,Naveenaswami   B M,COKE - OVEN PLANT,SENIOR ENGINEER,,
+'3056,U   Somu,MBF - OPERATION,OPERATOR,bmnaveen12@gmail.com,bmnaveen12@gmail.com
+'3057,Nagabushana   Anekallu,POWER PLANT - OPERATION AND MAINTENANCE,DEPUTY MANAGER,naganekal089@gmail.com,naganekal089@gmail.com
+'3058,T H M   Shivaputraiah,POWER PLANT - OPERATION AND MAINTENANCE,BOILER OPERATOR,shivuthm1986@gmail.com,shivuthm1986@gmail.com
+'3059,T   Hulisha,BULK RAW MATERIAL,TRAINEE,,
+'3060,K John   Bosco,COKE - OVEN PLANT,DEPUTY GENERAL MANAGER,johnbosco.k2024@gmail.com,john.bosco@slrm.in
+'3061,Durga Sai   Kumar,POWER PLANT - OPERATION AND MAINTENANCE,SENIOR ENGINEER,,
+'3062,Manoj M   kulkarni ,SMS - OPERATION,DIPLOMA ENGINEER TRAINEE,,
+'3063,Hudedara   Somanna,MECHANICAL - CRANE,TECHNICIAN,,
+'3064,Ravivarma   Halagi,SMS - OPERATION,FITTER,,
+'3065,Manjunatha   S,E AND A - MBF,TECHNICIAN,,
+'3066,Honnuraswamy   H,BRIGHT BAR AND HEAT TREATMENT,SENIOR ENGINEER,,
+'3067,Devaraja   J G,SMS - OPERATION,ENGINEER,,
+'3068,Nagaraj   M,COMMERCIAL,ASSISTANT MANAGER,,
+'3069,Bikesh   kumar,SECURITY,SECURITY GUARD,bikeshkjck@gmail.com,bikeshkjck@gmail.com
+'3070,Chandru   R,MECHANICAL - MBF,SENIOR ENGINEER,,
+'3071,Amaresha   A P,SINTER PLANT - OPERATION,OPERATOR,,
+'3072,Bharath   J,COKE - OVEN PLANT,ENGINEER,jbharath817349@gmail.com,jbharath817349@gmail.com
+'3073,Pavan  kumar,E AND A - MBF,TECHNICIAN,pavandpavan865@gmail.com,pavandpavan865@gmail.com
+'3074,Gopal Krishna   Yadava,E AND A - MBF,TECHNICIAN,krisgopal351@gmail.com,krisgopal351@gmail.com
+'3075,R   Nagaraj,COKE - OVEN PLANT,SENIOR TECHNICIAN,,
+'3076,Sreenivas   E,SAFETY AND ENVIRONMENT,ASSISTANT MANAGER,seenae18@gmail.com,seenae18@gmail.com
+'3077,K   Someshekhar,MECHANICAL - SINTER PLANT,FOREMAN,somashekhar577@gmail.com,somashekhar577@gmail.com
+'3078,Eranna   A,MARKETING,SENIOR OFFICER,erannaarakat@gmail.com,eranna.a@slrm.in
+'3079,Manohara   L,BRIGHT BAR AND HEAT TREATMENT,DIPLOMA ENGINEER TRAINEE,manumanohara896@gmail.com,manumanohara896@gmail.com
+'3080,Siddeshwara   K M,COKE - OVEN PLANT,DIPLOMA ENGINEER TRAINEE,,
+'3081,Akash   G,RMS - OPERATION,DIPLOMA ENGINEER TRAINEE,,
+'3082,Adarsh   K,COMMERCIAL - COAL AND COKE,Graduate Trainee,,
+'3083,K   Shivananda,SAFETY AND ENVIRONMENT,ENGINEER,,
+'3084,Venkatesha   D,MECHANICAL - SINTER PLANT,SENIOR TECHNICIAN,,
+'3085,Santosh   Kumar,QA AND QC,CHEMIST,,
+'3086,K Bhujanga   Rao,LEGAL AND LIASIONING ,MANAGER,kbrao1975@gamil.com,kbrao1975@gamil.com
+'3087,Sudam  .,PRODUCTION PLANNING AND CONTROL,CRANE OPERATOR,,
+'3088,M   Ramesh,MECHANICAL - MBF,SENIOR TECHNICIAN,,
+'3089,Chandrashekhara   Kadli,COKE - OVEN PLANT,TECHNICIAN,,
+'3090,Gowdra   Ninganagouda,E AND A - SINTER PLANT,SENIOR TECHNICIAN,,
+'3091,Kedaranatha Panna   SM,BULK RAW MATERIAL,GRADUATE ENGINEER TRAINEE,kkedaranath22@gmail.com,kkedaranath22@gmail.com
+'3092,Arun   Kumar,STORES,WEIGH BRIDGE - OPERATOR,arunkumar@gmail.com,arunkumar@gmail.com
+'3093,N   Durugesh,PRODUCTION PLANNING AND CONTROL,CRANE OPERATOR,,
+'3094,Harijana   Ramesha,MIS AND IT,TRAINEE,rsmrdh874888647@gmail.com,rsmrdh874888647@gmail.com
+'3095,Manoj Kumar   Dahayat,E AND A - MBF,SENIOR MANAGER,manojdahayat@gmail.com,manojdahayat@gmail.com
+'3096,Y   Rudresh,SMS - OPERATION,DIPLOMA ENGINEER TRAINEE,yrudresh340@gmail.com,yrudresh340@gmail.com
+'3097,Pilli Madhu  Sekhar,E AND A - MBF,ASSISTANT MANAGER,madhusekhar41@gmail.com,madhusekhar41@gmail.com
+'3098,Bharath   K,STORES,WEIGH BRIDGE - OPERATOR,,
+'3099,Kshitija   I M,COMMERCIAL,SENIOR ENGINEER,,
+'3100,Jagadesha   K,COKE - OVEN PLANT,DIPLOMA ENGINEER TRAINEE,jagguu1835@gmail.com,jagguu1835@gmail.com
+'3102,Pramendra Kumar   Singh,SMS - OPERATION,SENIOR ASSISTANT GENERAL MANAGER,pramendra.kumarsingh@gmail.com,pramendra.kumarsingh@gmail.com
+'3103,H Ravi   Kumar,QA AND QC,TECHNICIAN,kravi442355@gmail.com,kravi442355@gmail.com
+'3104,G Hamsa   Raj,SMS - OPERATION,DIPLOMA ENGINEER TRAINEE,hamsarajhamsa432@gmail.com,hamsarajhamsa432@gmail.com
+'3105,R M   Adarsh,SMS - OPERATION,DIPLOMA ENGINEER TRAINEE,,
+'3106,N   Srinivasa,UTILITY,DIPLOMA ENGINEER TRAINEE,sn5040281@gmail.com,sn5040281@gmail.com
+'3107,Kallappa  .,PRODUCTION PLANNING AND CONTROL,JUNIOR ENGINEER,angadikallppa.s07@gmail.com,angadikallppa.s07@gmail.com
+'3108,Gururaj   K,COKE - OVEN PLANT,SENIOR TECHNICIAN,gururaj1722@gmail.com,gururaj1722@gmail.com
+'3109,Jaldi   Manjunatha,SINTER PLANT - OPERATION,SENIOR TECHNICIAN,jaldimanjunatha@gmail.com,jaldimanjunatha@gmail.com
+'3110,H Praveen   Kumar,COKE - OVEN PLANT,DIPLOMA ENGINEER TRAINEE,hpraveenkumars31@gmail.com,hpraveenkumars31@gmail.com
+'3111,L G Jetendra   Naik,STORES,Graduate Trainee,lgjetendranaikg003@gmail.com,lgjetendranaikg003@gmail.com
+'3112,Nikhil   N,E AND A - RMS,GRADUATE ENGINEER TRAINEE,nikhilchavanrao@gmail.com,nikhilchavanrao@gmail.com
+'3113,M   Vasu,E AND A - RMS,GRADUATE ENGINEER TRAINEE,mvasu021@gmail.com,mvasu021@gmail.com
+'3114,Shravan   Karalatti,E AND A - SINTER PLANT,GRADUATE ENGINEER TRAINEE,shravankaralatti34@gmail.com,shravankaralatti34@gmail.com
+'3115,G   Basavaraja,SMS - OPERATION,FITTER,basavarajgb9900@gmail.com,basavarajgb9900@gmail.com
+'3116,D   Prajwal,COKE - OVEN PLANT,GRADUATE ENGINEER TRAINEE,batav7264@gmail.com,batav7264@gmail.com
+'3117,Anudeep   Nerlakar,COKE - OVEN PLANT,SENIOR ENGINEER,anudeepnerlekar@gmail.com,anudeepnerlekar@gmail.com
+'3118,Narayana Swamy   S,RMS - OPERATION,JUNIOR ENGINEER,narayananu456@gmail.com,narayananu456@gmail.com
+'3119,Mahesh   Bhosale,HR AND ADMIN,ASSISTANT GENERAL MANAGER,hr.mahesh@yahoo.co.in,hr_mahesh@slrm.in
+'3120,Chandrashekhara   T M,MECHANICAL - SMS,GRADUATE ENGINEER TRAINEE,chandra21.tm@gmail.com,chandra21.tm@gmail.com
+'3121,Krishnamurthy   H,COKE - OVEN PLANT,SENIOR ENGINEER,krishnamurthy182@gmail.com,krishnamurthy182@gmail.com
+'3122,Pruthviraj  .,PRODUCTION PLANNING AND CONTROL,DIPLOMA ENGINEER TRAINEE,pruthvishindli@gmail.com,pruthvishindli@gmail.com
+'3123,Shalem   Raju,MECHANICAL - SMS,GRADUATE ENGINEER TRAINEE,shalomsanapur@gmail.com,shalomsanapur@gmail.com
+'3124,Hanumanta  .,MECHANICAL - SMS,GRADUATE ENGINEER TRAINEE,hanumantasadigi1154@gmail.com,hanumantasadigi1154@gmail.com
+'3125,G   Krishna,PRODUCTION PLANNING AND CONTROL,DIPLOMA ENGINEER TRAINEE,,
+'3126,Basavaraj   Kuri,MECHANICAL - MBF,SENIOR TECHNICIAN,basavarajkuri355@gmail.com,basavarajkuri355@gmail.com
+'3127,Hanumanthappa   H,POWER PLANT - OPERATION AND MAINTENANCE,BOILER OPERATOR,hhanumantha1992@gmail.com,hhanumantha1992@gmail.com
+'3128,Vani   S,HR AND ADMIN,RECEPTIONIST,sindhevani48@gmail.com,sindhevani48@gmail.com
+'3129,Yama Ravi  Teja,STORES,WEIGH BRIDGE - OPERATOR,yamaraviteja@gmail.com,yamaraviteja@gmail.com
+'3130,Mani Bhushan   Singh,BULK RAW MATERIAL,SENIOR GENERAL MANAGER,innovativemani@yahoo.com,innovativemani@yahoo.com
+'3131,Ranjith   MBS,SINTER PLANT - OPERATION,ASSISTANT MANAGER,mbs.ranjith03@gmail.com,mbs.ranjith03@gmail.com
+'3132,Shivaraj   V,STORES,WEIGH BRIDGE - OPERATOR,shivagovt123@gmail.com,shivagovt123@gmail.com
+'3133,Manoj Kumar   P,QA AND QC,Graduate Trainee,manumanu12197@gmail.com,manumanu12197@gmail.com
+'3134,Santhosh Naik   P,E AND A - SINTER PLANT,SENIOR ENGINEER,santhoshnaikbitm@gmail.com,santhoshnaikbitm@gmail.com
+'3135,B   Manjunath,MARKETING,SUPERVISIOR,manjub3149@gmail.com,manjub3149@gmail.com
+'3136,Santosh   T,MARKETING,SUPERVISOR,,
+'3137,Shivakumar   Badadamath,MECHANICAL - SMS,SENIOR MANAGER,,
+'3138,Mulinti Harinatha   Reddy,E AND A - SINTER PLANT,JUNIOR TECHNICIAN,,
+'3139,Avinash Keshaorao  Gawande ,SMS - OPERATION,GENERAL MANAGER,,
+'3140,Morgeri   Rudresh,HR AND ADMIN,JUNIOR OFFICER,,
+'3141,Nagabhushana   .,HR AND ADMIN,JUNIOR OFFICER,,
+'4062,T  NAGARAJA,BULK RAW MATERIAL,Apprentice Trainee,,
+'4068,RAJANAIK  H,BRIGHT BAR AND HEAT TREATMENT,Apprentice Trainee,,
+'4070,VIVEK  H P,E AND A - MBF,Apprentice Trainee,,
+'4071,KAVITHAMMA  M,STORES,Apprentice Trainee,,
+'4072,N  Shekshavali,SECURITY,Apprentice Trainee,,
+'4073,Manegara   Akasha,SMS - OPERATION,Apprentice Trainee,,
+'4074,M   Basavaraja,BRIGHT BAR AND HEAT TREATMENT,Apprentice Trainee,basuvabasuva091@gmail.com,
+'4078,Aman   Sharma,CIVIL,APPRENTICE TRAINEE,,
+'4079,M   Balaji,E AND A - MBF,Apprentice Trainee,balajimelagiri194@gmail.com,
+'4080,Banakara   Kotresha,E AND A - MBF,Apprentice Trainee,bkotresh55@gmail.co,
+'4081,Raja   K,E AND A - RMS,Apprentice Trainee,kraju88439@gmail.com,
+'4082,Pavan Ganesh   J ,HR AND ADMIN,Apprentice Trainee,,
+'4083,Charan Deepak   C,MECHANICAL - MBF,Apprentice Trainee,,
+'4084,Valapura   Shreeharsha,SMS - OPERATION,Apprentice Trainee,,
+'4085,Harijana   Venkatesha,SMS - OPERATION,Apprentice Trainee,,
+'4086,Uppar Pavan   Kumar,PRODUCTION PLANNING AND CONTROL,Apprentice Trainee,,
+'4087,D   Hanumantha,SMS - OPERATION,Apprentice Trainee,hanumantharocky583@gmail.com,hanumantharocky583@gmail.com
+'4088,Parashuram   AK,SMS - OPERATION,Apprentice Trainee,akparushurama72@gmail.com,akparushurama72@gmail.com
+'4089,Manegara   Hulugappa,MECHANICAL - MBF,Apprentice Trainee,mhulugappa866@gmail.com,mhulugappa866@gmail.com
+'4090,Mahesha   G,SINTER PLANT - OPERATION,Apprentice Trainee,,
+'4091,B Mahammad   Sharif,MECHANICAL - SMS,Apprentice Trainee,,
+'4513,G M  SOMESWARA ,OCCUPATIONAL HEALTH CENTER,DEPUTY GENERAL MANAGER,drsomsuha@gmail.com,drsomsuha@gmail.com
+'4514,NAVEEN   KUMAR,BULK RAW MATERIAL,VICE PRESIDENT,naveenca@rediffmail.com,
+'4516,RAMJI SINGH  .  ,FINANCE AND ACCOUNTS,VICE PRESIDENT,ramjisinghbepl@yahoo.co.in,ramjisinghbepl@yahoo.co.in
+'4519,PRAKASH RACHAPPA  ANGADI ,QA AND QC,SENIOR GENERAL MANAGER,prakashar_2007@rediffmail.com,prakashar@slrm.in
+'4526,ANUGRAH   MISRA,COMMERCIAL,GENERAL MANAGER,anugrahmisra@rediffmail.com,anugrah@slrm.in
+'4533,KULWANT SINGH  MALLY ,RMS - OPERATION,ASSISTANT MANAGER,kulwantsinghmally@gmail.com,kulwantsinghmally@gmail.com
+'4534,VINAYAK VENKATESH  KAMAT ,QA AND QC,DEPUTY MANAGER,vinayakkamat1963@gmail.com,vinayakkamat1963@gmail.com
+'4536,AVINASH NARAYANRAO  PANSI ,QA AND QC,VICE PRESIDENT,pansiavinash@gmail.com,pansiavinash@gmail.com
+'4539,ABHIJIT MAZUMDAR  .  ,COMMERCIAL,SENIOR GENERAL MANAGER,amazumdar64@gmail.com,amazumdar64@gmail.com
+'4545,SHIVARUDRAPPA  PATIL,CIVIL,GENERAL MANAGER,patilsv47@gmail.com,shivarudrappa@slrm.in
+'4556,RAVI KUMAR  YADAV B,SAFETY AND ENVIRONMENT,DEPUTY GENERAL MANAGER,rkymys@gmail.com,smsopr@slrm.in
+'4557,ALOKKUMAR  AGARWAL ,CIVIL,GENERAL MANAGER,alok2107@yahoo.com,alok2107@yahoo.com
+'4558,BABU KUTTAN  K ,SECURITY,SENIOR ASSISTANT GENERAL MANAGER,babukuttanpillai10@gmail.com,babukuttanpillai10@gmail.com
+'4560,RAMKISHUN YADAV    .,MBF - OPERATION,SENIOR FOREMAN GRADE  I,ramkishun.yadavji@gmail.com,ramkishun.yadavji@gmail.com
+'4564,MACHANI  CHANDRA SEKHAR,MARKETING,DEPUTY MANAGER,,qrcode@slrm.in
+'4571,KADADI  VINAY VASANTRAO,MARKETING,MANAGER,,kadadivinayak@gmail.com
+'4572,SURESH  .,OCCUPATIONAL HEALTH CENTER,JUNIOR RESIDENT MEDICAL OFFICER ,,
+'4573,PRAKASH  .,RMS - OPERATION,SENIOR ASSISTANT GENERAL MANAGER,,prakashkondi123@gmail.com
+'4574,RAJESH  NANOO,MARKETING,GENERAL MANAGER,,rajeshnanoo1@yahoo.co.uk
+'4576,Vivek   Lakshkar,RMS - OPERATION,SENIOR GENERAL MANAGER,,
+'4577,Susheel Kumar   Shukla,STORES,DEPUTY GENERAL MANAGER,,
+'4578,Suresh   Desai,SINTER PLANT - OPERATION,DEPUTY MANAGER,surashdesai734@gmail.com,
+'4579,Sridhar  Krishnamoorthy,MD - OFFICE,Advisor,,
+'4580,Asish  Panda,SAFETY AND ENVIRONMENT,CONSULTANT,,
+'4581,Pannaga  .,LEGAL AND LIASIONING ,CONSULTANT,,
+'4801,Vineet  Goel,MARKETING,CONSULTANT - VICE PRESIDENT,vineetgoel@slrm.in,vineetgoel@slrm.in
+'4803,M K   Ramesh,MARKETING,CONSULTANT - SENIOR GENERAL MANAGER,ramesh@slrm.in,ramesh@slrm.in
+'4805,Shiv  dutt,FINANCE AND ACCOUNTS,DEPUTY CHIEF FINANCE OFFICE,,
+'4806,Parijaat  Gaur,FINANCE AND ACCOUNTS,CONSULTANT - SENIOR GENERAL MANAGER,,
+'5001,Accounts Anitha  or Dixit,ADMINISTARTION,Advisor,,
+'5003,Raja  Pravin,MARKETING,MANAGER,rajapravin50@gmail.com,rajapravin@slrm.in
+'5004,Rohit Ramesh Kulkarni,MARKETING,MANAGER,rohitrkulkarni123@gmail.com,rohit.kulkarni@slrm.in
+'5005,Damanpreet  Kaur,FINANCE AND ACCOUNTS,ASSISTANT GENERAL MANAGER,preet.daman919@gmail.com,daman@slrm.in
+'5007,Anirudha Arvind Deshmukh,MARKETING,DEPUTY MANAGER,d_anirudha@rediffmail.com,anirudhadeshmukh@slrm.in
+'5008,Prem  Singh,HR AND ADMIN,OFFICE ASSISTANT,premkaira439@gmail.com,premkaira439@gmail.com
+'5009,Avinash Balwant Naykodi,MARKETING,ASSISTANT MANAGER,avinashnaikodi88@gmail.com,puneoffice@slrm.in
+'5010,Neha  Goel,MARKETING,MANAGER,neha_kansal85@yahoo.co.in,neha_kansal85@yahoo.co.in
+'5012,Nagendra Singh Bhadouria,MARKETING,DEPUTY GENERAL MANAGER,agendra.bhadouria@yahoo.com,nagendrasingh@slrm.in
+'5013,L  Pandian,MARKETING,ASSISTANT MANAGER,pandian.jsw1@gmail.com,marketing.chennai@slrm.in
+'5015,Shankar Datt Lohani,MARKETING,OFFICER,sankarlohani263628@gmail.com,sankarlohani263628@gmail.com
+'5016,Ajay Kumar .,MARKETING,SENIOR OFFICER,coolajaybhardwaj12@gmail.com,coolajaybhardwaj12@gmail.com
+'5018,Soumyo Broto Das,MARKETING,SENIOR MANAGER,soumyoda@gmail.com,soumyo.das@slrm.in
+'5019,Sushil Kumar Patel,MARKETING,SENIOR MANAGER,sushilpatel2207@gmail.com,sushil@slrm.in
+'5020,Prabhakar Rangnath kulkarni,MARKETING,SENIOR DEPUTY GENERAL MANAGER,prkulkarni123@gmail.com,prkulkarni@slrm.in
+'5021,Sanjay  Wadhwa,FINANCE AND ACCOUNTS,ASSISTANT VICE PRESIDENT,swadhwa1972@gmail.com,sanjay.wadhwa@slrm.in
+'5022,Premkumar  Tiwari,MARKETING,ASSISTANT MANAGER,prem.tiwari81@yahoo.co.in,puneoffice@slrm.in
+'5025,Krishnaprakash  D,MARKETING,DEPUTY MANAGER,krishnaprakash17061985@yahoo.com,krishnaprakash@slrm.in
+'5027,Anil  Rajkumar  Pareek,MARKETING,ASSISTANT MANAGER,pareekanil74@gmail.com,pareekanil74@gmail.com
+'5028,Ram Bhaju Yadav,FINANCE AND ACCOUNTS,OFFICE ASSISTANT,rambajji788@gmail.com,rambajji788@gmail.com
+'5029,AKASH  GOYAL,FINANCE AND ACCOUNTS,ASSISTANT MANAGER,akashgoyal816@gmail.com,akash.goyal@slrm.in
+'5030,KUNAL  MADAAN,FINANCE AND ACCOUNTS,Company Secretary and Compliance Officer,,
+'5033,Manmohan  Singh,HR AND ADMIN,MANAGER,,
+'50000,Audit  Travel,AUDIT,OFFICER,,slrmaudit@slrm.in

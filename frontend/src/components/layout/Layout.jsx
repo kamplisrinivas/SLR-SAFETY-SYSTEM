@@ -20,18 +20,19 @@ import {
   Search,
   Activity,
   ChevronRight,
+  Users as UsersIcon,
 } from "lucide-react";
 
 import { useState, useEffect } from "react";
 import API from "../../api/api";
 import RespondModal from "../../pages/RespondModal";
-
 import "./Layout.css";
-import logo from "../../utils/SLR_Logo-removebg-preview.png";
+import logo from "../../utils/new_one.png";
 
 /* =========================================================
    NAVIGATION ITEMS
 ========================================================= */
+const user = JSON.parse(localStorage.getItem("user") || "{}");
 
 const NAV_ITEMS = [
   {
@@ -59,11 +60,17 @@ const NAV_ITEMS = [
     label: "Audit & Inspection",
     icon: <SearchCheck size={16} />,
   },
-  // {
-  //   to: "/reports",
-  //   label: "Reports",
-  //   icon: <FileText size={16} />,
-  // },
+
+  // Only ADMIN can see Users
+  ...(user?.role === "ADMIN"
+    ? [
+        {
+          to: "/users",
+          label: "Users",
+          icon: <UsersIcon size={16} />,
+        },
+      ]
+    : []),
 ];
 
 /* =========================================================
@@ -219,7 +226,13 @@ export default function Layout() {
       {/* TOP NAVBAR */}
       {/* ================================================= */}
 
-      <header className="topbar">
+      <header
+  className="topbar"
+  style={{
+    background:
+      "linear-gradient(110deg, #292d32 0%, #41464d 38%, #5a3030 70%, #7f1d1d 100%)",
+  }}
+>
         {/* LEFT SECTION */}
 
         <div className="topbar-left">
@@ -231,7 +244,7 @@ export default function Layout() {
             </div>
 
             <div className="brand-meta">
-              <span className="brand-name">SLR METALIKS</span>
+              <span className="brand-name">SLR Metaliks Limited.</span>
 
               <small>Enterprise Safety System</small>
             </div>
@@ -417,3 +430,4 @@ export default function Layout() {
     </div>
   );
 }
+

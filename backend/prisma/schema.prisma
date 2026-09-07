@@ -7,9 +7,467 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-//
-// ===================== ENUMS =====================
-//
+model ActivityLog {
+  id          Int      @id @default(autoincrement())
+  userId      String?
+  employeeId  String?
+  action      String
+  module      String
+  description String?
+  method      String?
+  endpoint    String?
+  ipAddress   String?
+  userAgent   String?
+  status      String
+  createdAt   DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id])
+}
+
+model User {
+  id                                      String                       @id @default(uuid())
+  name                                    String
+  email                                   String                       @unique
+  password                                String
+  role                                    String
+  createdAt                               DateTime                     @default(now())
+  department                              String?
+  employeeId                              String?                      @unique
+  isActive                                Boolean                      @default(true)
+  departmentId                            String?
+  divisionId                              String?
+  sectionId                               String?
+  mustChangePassword                      Boolean                      @default(true)
+  activityLog                             ActivityLog[]
+  auditsCreated                           Audit[]                      @relation("AuditCreatedBy")
+  auditsVerified                          Audit[]                      @relation("AuditVerifiedBy")
+  capasAssigned                           CAPA[]                       @relation("CAPAAssignedTo")
+  capasVerified                           CAPA[]                       @relation("CAPAVerifiedBy")
+  capaAssignments                         CAPAAssignment[]
+  capaHistory                             CAPAHistory[]
+  horizontalDeploymentsApproved           HorizontalDeployment[]       @relation("HorizontalDeploymentApprovedBy")
+  horizontalDeploymentsAssigned           HorizontalDeployment[]       @relation("HorizontalDeploymentAssignedBy")
+  horizontalDeploymentsAssignedByManager  HorizontalDeployment[]       @relation("HorizontalDeploymentAssignedByManager")
+  horizontalDeploymentsAssignedToEmployee HorizontalDeployment[]       @relation("HorizontalDeploymentEmployee")
+  horizontalDeploymentsAsManager          HorizontalDeployment[]       @relation("HorizontalDeploymentManager")
+  horizontalDeploymentsResponded          HorizontalDeployment[]       @relation("HorizontalDeploymentRespondedBy")
+  assignedHorizontalDeploymentActions     HorizontalDeploymentAction[]
+  nearMisses                              NearMiss[]                   @relation("UserNearMiss")
+  notifications                           Notification[]               @relation("UserNotifications")
+  markedTrainingAttendances               TrainingAttendance[]         @relation("TrainingMarkedBy")
+  createdTrainingSchedules                TrainingSchedule[]           @relation("TrainingScheduleCreatedBy")
+  departmentMaster                        Department?                  @relation(fields: [departmentId], references: [id])
+  division                                Division?                    @relation(fields: [divisionId], references: [id])
+  section                                 Section?                     @relation(fields: [sectionId], references: [id])
+}
+
+model NearMiss {
+  id                       String                    @id @default(uuid())
+  caseNumber               String                    @unique
+  reportType               String
+  eventDate                DateTime
+  hazardDetails            String
+  causeDetails             String?
+  preventionAction         String?
+  section                  String?
+  division                 String?
+  severity                 String
+  reportedById             String
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  status                   NearMissStatus            @default(SUBMITTED)
+  departmentId             String
+  category                 NearMissCategory?
+  investigationRequirement InvestigationRequirement?
+  locationId               String?
+  locationOther            String?
+  closurePhotos            Json?
+  incidentPhotos           Json?
+  divisionId               String?
+  sectionId                String?
+  sectionOther             String?
+
+  audits Audit[]
+  capas  CAPA[]
+
+  department     Department @relation(fields: [departmentId], references: [id])
+  divisionMaster Division?  @relation("NearMissDivision", fields: [divisionId], references: [id])
+  location       Location?  @relation(fields: [locationId], references: [id])
+  reportedBy     User       @relation("UserNearMiss", fields: [reportedById], references: [id])
+  sectionMaster  Section?   @relation("NearMissSection", fields: [sectionId], references: [id])
+}
+
+model Audit {
+  id           String         @id @default(uuid())
+  auditNumber  String         @unique
+  nearMissId   String
+  title        String
+  description  String?
+  auditDate    DateTime
+  targetDate   DateTime?
+  priority     String
+  department   String
+  createdById  String
+  verifiedById String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  status       AuditStatus    @default(OPEN)
+  createdBy    User           @relation("AuditCreatedBy", fields: [createdById], references: [id])
+  nearMiss     NearMiss       @relation(fields: [nearMissId], references: [id])
+  verifiedBy   User?          @relation("AuditVerifiedBy", fields: [verifiedById], references: [id])
+  findings     AuditFinding[]
+}
+
+model AuditFinding {
+  id                String    @id @default(uuid())
+  auditId           String
+  finding           String
+  rootCause         String?
+  correctiveAction  String?
+  responsiblePerson String?
+  targetDate        DateTime?
+  status            String    @default("OPEN")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  audit             Audit     @relation(fields: [auditId], references: [id])
+  capas             CAPA[]
+}
+
+model Employee {
+  id         String @id @default(uuid())
+  employeeId String @unique
+  name       String
+
+  // Organization
+  divisionId String?
+  division   Division? @relation(fields: [divisionId], references: [id])
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  sectionId String?
+  section   Section? @relation(fields: [sectionId], references: [id])
+
+  // Employee details
+  designation String?
+  gender      String?
+
+  personalEmail String?
+  companyEmail  String?
+  superiorName  String?
+  hodName       String?
+
+  createdAt DateTime @default(now())
+
+  trainingAttendances TrainingAttendance[] @relation("TrainingEmployee")
+}
+
+model CAPA {
+  id                     String                       @id @default(uuid())
+  capaNumber             String                       @unique
+  auditFindingId         String?
+  actionTitle            String
+  actionDescription      String?
+  assignedToId           String
+  dueDate                DateTime
+  completionDate         DateTime?
+  verificationNote       String?
+  verifiedById           String?
+  verifiedAt             DateTime?
+  createdAt              DateTime                     @default(now())
+  updatedAt              DateTime                     @updatedAt
+  status                 CAPAStatus                   @default(OPEN)
+  attachment             String?
+  nearMissId             String?
+  sourceType             String?
+  auditInspectionId      String?                      @unique
+  parentCapaId           String?
+  subPointNumber         String?
+  horizontalDeploymentId String?
+  assignedTo             User                         @relation("CAPAAssignedTo", fields: [assignedToId], references: [id])
+  auditFinding           AuditFinding?                @relation(fields: [auditFindingId], references: [id])
+  auditInspection        AuditInspection?             @relation("AuditInspectionToCAPA", fields: [auditInspectionId], references: [id])
+  nearMiss               NearMiss?                    @relation(fields: [nearMissId], references: [id])
+  parentCapa             CAPA?                        @relation("CAPAHierarchy", fields: [parentCapaId], references: [id])
+  subCAPAs               CAPA[]                       @relation("CAPAHierarchy")
+  verifiedBy             User?                        @relation("CAPAVerifiedBy", fields: [verifiedById], references: [id])
+  assignments            CAPAAssignment[]
+  history                CAPAHistory[]
+  horizontalDeployments  HorizontalDeployment[]
+  subPoints              HorizontalDeploymentAction[]
+}
+
+model HorizontalDeployment {
+  id                  String                       @id @default(uuid())
+  capaId              String
+  divisionId          String?
+  departmentId        String?
+  sectionId           String?
+  caution             String
+  assignedById        String
+  createdAt           DateTime                     @default(now())
+  respondedAt         DateTime?
+  respondedById       String?
+  responseRemark      String?
+  responseStatus      String?
+  actionTaken         String?
+  adminRemark         String?
+  approvalStatus      String                       @default("PENDING")
+  approvedAt          DateTime?
+  approvedById        String?
+  completionDate      DateTime?
+  completionPhotos    Json?
+  assignedByManagerId String?
+  employeeAssignedAt  DateTime?
+  employeeAssignedId  String?
+  managerId           String?
+  managerRemark       String?
+  managerReviewedAt   DateTime?
+  managerStatus       String                       @default("PENDING")
+  approvedBy          User?                        @relation("HorizontalDeploymentApprovedBy", fields: [approvedById], references: [id])
+  assignedBy          User                         @relation("HorizontalDeploymentAssignedBy", fields: [assignedById], references: [id])
+  assignedByManager   User?                        @relation("HorizontalDeploymentAssignedByManager", fields: [assignedByManagerId], references: [id])
+  capa                CAPA                         @relation(fields: [capaId], references: [id], onDelete: Cascade)
+  department          Department?                  @relation(fields: [departmentId], references: [id])
+  division            Division?                    @relation(fields: [divisionId], references: [id])
+  assignedEmployee    User?                        @relation("HorizontalDeploymentEmployee", fields: [employeeAssignedId], references: [id])
+  manager             User?                        @relation("HorizontalDeploymentManager", fields: [managerId], references: [id])
+  respondedBy         User?                        @relation("HorizontalDeploymentRespondedBy", fields: [respondedById], references: [id])
+  section             Section?                     @relation(fields: [sectionId], references: [id])
+  actions             HorizontalDeploymentAction[]
+}
+
+model HorizontalDeploymentAction {
+  id               String               @id @default(uuid())
+  deploymentId     String
+  capaId           String
+  parentNumber     String
+  subPointNumber   String               @unique
+  departmentId     String
+  sectionId        String
+  assignedToId     String?
+  title            String
+  description      String?
+  dueDate          DateTime?
+  status           String               @default("OPEN")
+  responseRemark   String?
+  actionTaken      String?
+  completionDate   DateTime?
+  completionPhotos Json?
+  approvalStatus   String               @default("PENDING")
+  adminRemark      String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  assignedTo       User?                @relation(fields: [assignedToId], references: [id])
+  capa             CAPA                 @relation(fields: [capaId], references: [id])
+  department       Department           @relation(fields: [departmentId], references: [id])
+  deployment       HorizontalDeployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  section          Section              @relation(fields: [sectionId], references: [id])
+}
+
+model AuditInspection {
+  id                   String                           @id @default(uuid())
+  date                 DateTime
+  division             String?
+  departmentId         String
+  sectionId            String?
+  observation          String
+  correctiveAction     String
+  responsiblePerson    String
+  targetDate           DateTime?
+  priority             String
+  status               String                           @default("Open")
+  condition            String?
+  immediateCauses      String?
+  source               String?
+  createdAt            DateTime                         @default(now())
+  updatedAt            DateTime                         @updatedAt
+  remark               String?
+  adminRemark          String?
+  approvalStatus       String                           @default("PENDING")
+  approvedAt           DateTime?
+  approvedBy           String?
+  completionStatus     String?                          @default("Open")
+  completionTargetDate DateTime?
+  auditNumber          String?                          @unique
+  department           Department                       @relation(fields: [departmentId], references: [id])
+  section              Section?                         @relation(fields: [sectionId], references: [id])
+  completionPhotos     AuditInspectionCompletionPhoto[] @relation("AuditCompletionPhotos")
+  photos               AuditInspectionPhoto[]           @relation("AuditInspectionPhotos")
+  capa                 CAPA?                            @relation("AuditInspectionToCAPA")
+}
+
+model AuditInspectionPhoto {
+  id                String          @id @default(uuid())
+  url               String
+  auditInspectionId String
+  createdAt         DateTime        @default(now())
+  auditInspection   AuditInspection @relation("AuditInspectionPhotos", fields: [auditInspectionId], references: [id])
+}
+
+model AuditInspectionCompletionPhoto {
+  id                String          @id @default(uuid())
+  url               String
+  auditInspectionId String
+  createdAt         DateTime        @default(now())
+  auditInspection   AuditInspection @relation("AuditCompletionPhotos", fields: [auditInspectionId], references: [id])
+}
+
+model CAPAAssignment {
+  id         String   @id @default(uuid())
+  capaId     String
+  employeeId String
+  assignedAt DateTime @default(now())
+  capa       CAPA     @relation(fields: [capaId], references: [id])
+  employee   User     @relation(fields: [employeeId], references: [id])
+
+  @@unique([capaId, employeeId])
+}
+
+model CAPAHistory {
+  id          String   @id @default(uuid())
+  capaId      String
+  action      String
+  fromStatus  String?
+  toStatus    String?
+  comment     String?
+  changedById String
+  createdAt   DateTime @default(now())
+  capa        CAPA     @relation(fields: [capaId], references: [id])
+  changedBy   User     @relation(fields: [changedById], references: [id])
+}
+
+model Department {
+  id                          String                       @id @default(uuid())
+  name                        String                       @unique
+  createdAt                   DateTime                     @default(now())
+  divisionId                  String?
+  auditInspections            AuditInspection[]
+  division                    Division?                    @relation(fields: [divisionId], references: [id])
+  employees                   Employee[]
+  HorizontalDeployment        HorizontalDeployment[]
+  horizontalDeploymentActions HorizontalDeploymentAction[]
+  nearMisses                  NearMiss[]
+  sections                    Section[]
+  trainingDepartments         TrainingDepartment[]
+  users                       User[]
+}
+
+model Section {
+  id           String   @id @default(uuid())
+  name         String
+  departmentId String?
+  createdAt    DateTime @default(now())
+
+  department Department? @relation(fields: [departmentId], references: [id])
+
+  employees Employee[]
+  users     User[]
+
+  auditInspections            AuditInspection[]
+  HorizontalDeployment        HorizontalDeployment[]
+  horizontalDeploymentActions HorizontalDeploymentAction[]
+  nearMisses                  NearMiss[]                   @relation("NearMissSection")
+
+  @@unique([name, departmentId])
+}
+
+model Division {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  departments Department[]
+  employees   Employee[]
+
+  HorizontalDeployment HorizontalDeployment[]
+  nearMisses           NearMiss[]             @relation("NearMissDivision")
+  users                User[]
+}
+
+model Location {
+  id         String     @id @default(uuid())
+  name       String     @unique
+  createdAt  DateTime   @default(now())
+  nearMisses NearMiss[]
+}
+
+model TrainingMaster {
+  id               String             @id @default(uuid())
+  trainingCode     String             @unique
+  trainingTitle    String
+  trainingCategory String
+  description      String?
+  applicableType   ApplicableType
+  createdAt        DateTime           @default(now())
+  frequency        String?
+  isActive         Boolean            @default(true)
+  updatedAt        DateTime           @updatedAt
+  validityMonths   Int?
+  schedules        TrainingSchedule[]
+}
+
+model TrainingSchedule {
+  id               String               @id @default(uuid())
+  trainingMasterId String
+  createdById      String
+  trainingDate     DateTime
+  venue            String?
+  trainerName      String?
+  createdAt        DateTime             @default(now())
+  remarks          String?
+  scheduleCode     String               @unique
+  status           String               @default("SCHEDULED")
+  updatedAt        DateTime             @updatedAt
+  attendances      TrainingAttendance[]
+  departments      TrainingDepartment[]
+  createdBy        User                 @relation("TrainingScheduleCreatedBy", fields: [createdById], references: [id])
+  trainingMaster   TrainingMaster       @relation(fields: [trainingMasterId], references: [id])
+}
+
+model TrainingDepartment {
+  id                 String           @id @default(uuid())
+  trainingScheduleId String
+  departmentId       String
+  createdAt          DateTime         @default(now())
+  department         Department       @relation(fields: [departmentId], references: [id])
+  trainingSchedule   TrainingSchedule @relation(fields: [trainingScheduleId], references: [id])
+
+  @@unique([trainingScheduleId, departmentId])
+}
+
+model TrainingAttendance {
+  id                 String           @id @default(uuid())
+  trainingScheduleId String
+  employeeId         String
+  markedById         String
+  remarks            String?
+  createdAt          DateTime         @default(now())
+  markedAt           DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  applicable         Boolean          @default(false)
+  attended           Boolean          @default(false)
+  employee           Employee         @relation("TrainingEmployee", fields: [employeeId], references: [id])
+  markedBy           User             @relation("TrainingMarkedBy", fields: [markedById], references: [id])
+  trainingSchedule   TrainingSchedule @relation(fields: [trainingScheduleId], references: [id])
+
+  @@unique([trainingScheduleId, employeeId])
+}
+
+model Notification {
+  id            String   @id @default(uuid())
+  userName      String?
+  title         String
+  message       String
+  type          String?
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  referenceId   String?
+  referenceType String?
+  userId        String?
+  user          User?    @relation("UserNotifications", fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+}
 
 enum CAPAStatus {
   OPEN
@@ -29,10 +487,10 @@ enum AuditStatus {
 
 enum NearMissStatus {
   SUBMITTED
-  RESPONDED       
   UNDER_REVIEW
   CLOSED
-} 
+  RESPONDED
+}
 
 enum NearMissCategory {
   WORKPLACE
@@ -54,754 +512,4 @@ enum ApplicableType {
   ALL
   DEPARTMENT
   DESIGNATION
-}
-
-model ActivityLog {
-  id          Int      @id @default(autoincrement())
-  userId      String?
-  employeeId  String?
-  action      String
-  module      String
-  description String?
-  method      String?
-  endpoint    String?
-  ipAddress   String?
-  userAgent   String?
-  status      String
-  createdAt   DateTime @default(now())
-
-  user User? @relation(fields: [userId], references: [id])
-}
-
-//
-// ===================== USER =====================
-//
-
-model User {
-  id         String  @id @default(uuid())
-  employeeId String? @unique
-  name       String
-  email      String  @unique
-  password   String
-  role       String
-
-  // NEW
-  mustChangePassword Boolean @default(true)
-
-  department String?
-
-  // NEW FIELDS (SAFE TO ADD)
-  divisionId   String?
-  departmentId String?
-  sectionId    String?
-
-  division Division? @relation(fields: [divisionId], references: [id])
-
-  departmentMaster Department? @relation(fields: [departmentId], references: [id])
-
-  section Section? @relation(fields: [sectionId], references: [id])
-
-  isActive Boolean @default(true)
-
-  createdAt DateTime @default(now())
-
-  // Near Miss
-  nearMisses NearMiss[] @relation("UserNearMiss")
-
-  notifications Notification[] @relation("UserNotifications")
-
-  // Audit
-  auditsCreated  Audit[] @relation("AuditCreatedBy")
-  auditsVerified Audit[] @relation("AuditVerifiedBy")
-
-  // CAPA
-  capasAssigned CAPA[] @relation("CAPAAssignedTo")
-  capasVerified CAPA[] @relation("CAPAVerifiedBy")
-
-  // NEW CAPA ASSIGNMENT RELATION
-  capaAssignments CAPAAssignment[]
-
-  capaHistory CAPAHistory[]
-
-  horizontalDeploymentsApproved HorizontalDeployment[] @relation("HorizontalDeploymentApprovedBy")
-
-  // Training
-  createdTrainingSchedules TrainingSchedule[] @relation("TrainingScheduleCreatedBy")
-
-  markedTrainingAttendances TrainingAttendance[] @relation("TrainingMarkedBy")
-
-  activityLog ActivityLog[] // ✅ ADD THIS
-
-  horizontalDeploymentsAssigned HorizontalDeployment[] @relation("HorizontalDeploymentAssignedBy")
-
-  horizontalDeploymentsResponded HorizontalDeployment[] @relation("HorizontalDeploymentRespondedBy")
-
-  assignedHorizontalDeploymentActions HorizontalDeploymentAction[]
-
-  horizontalDeploymentsAsManager HorizontalDeployment[] @relation("HorizontalDeploymentManager")
-
-  horizontalDeploymentsAssignedToEmployee HorizontalDeployment[] @relation("HorizontalDeploymentEmployee")
-
-  horizontalDeploymentsAssignedByManager HorizontalDeployment[] @relation("HorizontalDeploymentAssignedByManager")
-}
-
-//
-// ===================== NEAR MISS =====================
-//
-
-model NearMiss {
-  id         String @id @default(uuid())
-  caseNumber String @unique
-  reportType String
-
-  category NearMissCategory?
-
-  investigationRequirement InvestigationRequirement?
-
-  locationId String
-  location   Location @relation(fields: [locationId], references: [id])
-
-  eventDate DateTime
-
-  hazardDetails    String
-  causeDetails     String?
-  preventionAction String?
-
-  departmentId String
-  department   Department @relation(fields: [departmentId], references: [id])
-
-  section  String?
-  division String?
-
-  // NEW SAFE FK FIELDS
-  divisionId String?
-  sectionId  String?
-
-  divisionMaster Division? @relation("NearMissDivision", fields: [divisionId], references: [id])
-
-  sectionMaster Section? @relation("NearMissSection", fields: [sectionId], references: [id])
-
-  severity String
-  status   NearMissStatus @default(SUBMITTED)
-
-  incidentPhotos Json?
-  closurePhotos  Json?
-
-  reportedById String
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // Relations
-  reportedBy User @relation("UserNearMiss", fields: [reportedById], references: [id])
-
-  audits Audit[]
-
-  capas CAPA[]
-}
-
-//
-// ===================== AUDIT =====================
-//
-
-model Audit {
-  id          String @id @default(uuid())
-  auditNumber String @unique
-
-  nearMissId String
-
-  title       String
-  description String?
-
-  auditDate  DateTime
-  targetDate DateTime?
-
-  status     AuditStatus @default(OPEN)
-  priority   String
-  department String
-
-  createdById  String
-  verifiedById String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // Relations
-  nearMiss NearMiss @relation(fields: [nearMissId], references: [id])
-
-  createdBy User @relation("AuditCreatedBy", fields: [createdById], references: [id])
-
-  verifiedBy User? @relation("AuditVerifiedBy", fields: [verifiedById], references: [id])
-
-  findings AuditFinding[]
-}
-
-//
-// ===================== AUDIT FINDING =====================
-//
-
-model AuditFinding {
-  id String @id @default(uuid())
-
-  auditId String
-
-  finding          String
-  rootCause        String?
-  correctiveAction String?
-
-  responsiblePerson String?
-  targetDate        DateTime?
-
-  status String @default("OPEN")
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // Relations
-  audit Audit @relation(fields: [auditId], references: [id])
-
-  capas CAPA[]
-}
-
-model Employee {
-  id            String      @id @default(uuid())
-  employeeId    String      @unique
-  name          String
-  departmentId  String?
-  department    Department? @relation(fields: [departmentId], references: [id])
-  designation   String?
-  personalEmail String?
-  companyEmail  String?
-  superiorName  String?
-  hodName       String?
-  createdAt     DateTime    @default(now())
-
-  // ADD THIS
-  trainingAttendances TrainingAttendance[] @relation("TrainingEmployee")
-}
-
-//
-// ===================== CAPA =====================
-//
-
-model CAPA {
-  id String @id @default(uuid())
-
-  capaNumber String @unique
-
-  auditFindingId String?
-  nearMissId     String?
-
-  sourceType String?
-
-  actionTitle       String
-  actionDescription String?
-
-  attachment String?
-
-  assignedToId String
-
-  dueDate        DateTime
-  completionDate DateTime?
-
-  status CAPAStatus @default(OPEN)
-
-  verificationNote String?
-  verifiedById     String?
-  verifiedAt       DateTime?
-
-  horizontalDeploymentId String?
-
-  // Parent/Child
-  parentCapaId String?
-
-  parentCapa CAPA? @relation("CAPAHierarchy", fields: [parentCapaId], references: [id])
-
-  subCAPAs CAPA[] @relation("CAPAHierarchy")
-
-  subPointNumber String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  auditInspectionId String? @unique
-
-  auditInspection AuditInspection? @relation("AuditInspectionToCAPA", fields: [auditInspectionId], references: [id])
-
-  auditFinding AuditFinding? @relation(fields: [auditFindingId], references: [id])
-
-  nearMiss NearMiss? @relation(fields: [nearMissId], references: [id])
-
-  assignedTo User @relation("CAPAAssignedTo", fields: [assignedToId], references: [id])
-
-  verifiedBy User? @relation("CAPAVerifiedBy", fields: [verifiedById], references: [id])
-
-  assignments CAPAAssignment[]
-  history     CAPAHistory[]
-
-  horizontalDeployments HorizontalDeployment[]
-
-  subPoints HorizontalDeploymentAction[]
-}
-
-model HorizontalDeployment {
-  id String @id @default(uuid())
-
-  capaId String
-
-  divisionId   String?
-  departmentId String?
-  sectionId    String?
-
-  caution String
-
-  assignedById String
-
-  // =====================================
-  // NEW FIELDS
-  // =====================================
-
-  // Manager who receives the notification
-  managerId String?
-
-  // Employee selected by the manager
-  employeeAssignedId String?
-
-  // Manager who assigned the employee
-  assignedByManagerId String?
-
-  // Assignment timestamp
-  employeeAssignedAt DateTime?
-
-  // Manager review
-  managerStatus     String    @default("PENDING")
-  managerRemark     String?
-  managerReviewedAt DateTime?
-
-  createdAt DateTime @default(now())
-
-  // Department Response
-  responseStatus String?
-  responseRemark String?
-  actionTaken    String?
-
-  completionDate   DateTime?
-  completionPhotos Json?
-
-  respondedAt   DateTime?
-  respondedById String?
-
-  // Admin Verification
-  approvalStatus String  @default("PENDING")
-  adminRemark    String?
-
-  approvedById String?
-  approvedAt   DateTime?
-
-  actions HorizontalDeploymentAction[]
-
-  capa CAPA @relation(fields: [capaId], references: [id], onDelete: Cascade)
-
-  division Division? @relation(fields: [divisionId], references: [id])
-
-  department Department? @relation(fields: [departmentId], references: [id])
-
-  section Section? @relation(fields: [sectionId], references: [id])
-
-  assignedBy User @relation("HorizontalDeploymentAssignedBy", fields: [assignedById], references: [id])
-
-  respondedBy User? @relation("HorizontalDeploymentRespondedBy", fields: [respondedById], references: [id])
-
-  approvedBy User? @relation("HorizontalDeploymentApprovedBy", fields: [approvedById], references: [id])
-
-  // NEW RELATIONS
-  manager User? @relation("HorizontalDeploymentManager", fields: [managerId], references: [id])
-
-  assignedEmployee User? @relation("HorizontalDeploymentEmployee", fields: [employeeAssignedId], references: [id])
-
-  assignedByManager User? @relation("HorizontalDeploymentAssignedByManager", fields: [assignedByManagerId], references: [id])
-}
-
-model HorizontalDeploymentAction {
-  id String @id @default(uuid())
-
-  deploymentId String
-
-  capaId String
-
-  parentNumber String
-
-  subPointNumber String @unique
-
-  departmentId String
-
-  sectionId String
-
-  assignedToId String?
-
-  title String
-
-  description String?
-
-  dueDate DateTime?
-
-  status String @default("OPEN")
-
-  responseRemark String?
-
-  actionTaken String?
-
-  completionDate DateTime?
-
-  completionPhotos Json?
-
-  approvalStatus String @default("PENDING")
-
-  adminRemark String?
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  deployment HorizontalDeployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
-
-  capa CAPA @relation(fields: [capaId], references: [id])
-
-  department Department @relation(fields: [departmentId], references: [id])
-
-  section Section @relation(fields: [sectionId], references: [id])
-
-  assignedTo User? @relation(fields: [assignedToId], references: [id])
-}
-
-model AuditInspection {
-  id String @id @default(uuid())
-
-  auditNumber String? @unique // <-- Add this
-
-  date     DateTime
-  division String?
-
-  capa CAPA? @relation("AuditInspectionToCAPA")
-
-  departmentId String
-  department   Department @relation(fields: [departmentId], references: [id])
-
-  sectionId String?
-  section   Section? @relation(fields: [sectionId], references: [id])
-
-  observation      String
-  correctiveAction String
-
-  responsiblePerson String
-
-  remark               String?
-  completionTargetDate DateTime?
-  completionStatus     String?   @default("Open")
-
-  approvalStatus String    @default("PENDING")
-  adminRemark    String?
-  approvedBy     String?
-  approvedAt     DateTime?
-
-  targetDate DateTime?
-  priority   String
-  status     String    @default("Open")
-
-  condition       String?
-  immediateCauses String?
-  source          String?
-
-  photos AuditInspectionPhoto[] @relation("AuditInspectionPhotos")
-
-  completionPhotos AuditInspectionCompletionPhoto[] @relation("AuditCompletionPhotos")
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model AuditInspectionPhoto {
-  id String @id @default(uuid())
-
-  url String
-
-  auditInspectionId String
-  auditInspection   AuditInspection @relation("AuditInspectionPhotos", fields: [auditInspectionId], references: [id])
-
-  createdAt DateTime @default(now())
-}
-
-model AuditInspectionCompletionPhoto {
-  id String @id @default(uuid())
-
-  url String
-
-  auditInspectionId String
-  auditInspection   AuditInspection @relation("AuditCompletionPhotos", fields: [auditInspectionId], references: [id])
-
-  createdAt DateTime @default(now())
-}
-
-model CAPAAssignment {
-  id String @id @default(uuid())
-
-  capaId String
-
-  employeeId String
-
-  assignedAt DateTime @default(now())
-
-  capa CAPA @relation(fields: [capaId], references: [id])
-
-  employee User @relation(fields: [employeeId], references: [id])
-
-  @@unique([capaId, employeeId])
-}
-
-//
-// ===================== CAPA HISTORY =====================
-//
-
-model CAPAHistory {
-  id String @id @default(uuid())
-
-  capaId String
-
-  action String
-
-  fromStatus String?
-
-  toStatus String?
-
-  comment String?
-
-  changedById String
-
-  createdAt DateTime @default(now())
-
-  capa CAPA @relation(fields: [capaId], references: [id])
-
-  changedBy User @relation(fields: [changedById], references: [id])
-}
-
-//
-// ===================== DEPARTMENT =====================
-//
-
-model Department {
-  id   String @id @default(uuid())
-  name String @unique
-
-  divisionId String?
-  division   Division? @relation(fields: [divisionId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  nearMisses          NearMiss[]
-  users               User[]
-  sections            Section[]
-  trainingDepartments TrainingDepartment[]
-  auditInspections    AuditInspection[]
-
-  // ✅ ADD THIS LINE (important)
-  employees            Employee[]
-  HorizontalDeployment HorizontalDeployment[]
-
-  horizontalDeploymentActions HorizontalDeploymentAction[]
-}
-
-model Section {
-  id String @id @default(uuid())
-
-  name String
-
-  departmentId String?
-
-  department Department? @relation(fields: [departmentId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  nearMisses NearMiss[] @relation("NearMissSection")
-
-  users User[]
-
-  auditInspections     AuditInspection[]
-  HorizontalDeployment HorizontalDeployment[]
-
-  horizontalDeploymentActions HorizontalDeploymentAction[]
-
-  @@unique([name, departmentId])
-}
-
-model Division {
-  id        String   @id @default(uuid())
-  name      String   @unique
-  createdAt DateTime @default(now())
-
-  departments Department[]
-
-  users User[]
-
-  nearMisses           NearMiss[]             @relation("NearMissDivision")
-  HorizontalDeployment HorizontalDeployment[]
-}
-
-//
-// ===================== LOCATION =====================
-//
-
-model Location {
-  id        String   @id @default(uuid())
-  name      String   @unique
-  createdAt DateTime @default(now())
-
-  nearMisses NearMiss[]
-}
-
-//
-// ===================== TRAINING MASTER =====================
-//
-
-//
-// ===================== TRAINING MASTER =====================
-//
-
-model TrainingMaster {
-  id String @id @default(uuid())
-
-  // MASTER TRAINING ID
-  trainingCode String @unique
-
-  trainingTitle String
-
-  trainingCategory String
-
-  description String?
-
-  // APPLICABILITY
-  applicableType ApplicableType
-
-  // ACTIVE / INACTIVE
-  isActive Boolean @default(true)
-
-  // FREQUENCY
-  frequency String?
-
-  // VALIDITY
-  validityMonths Int?
-
-  schedules TrainingSchedule[]
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-}
-
-//
-// ===================== TRAINING SCHEDULE =====================
-//
-
-model TrainingSchedule {
-  id String @id @default(uuid())
-
-  scheduleCode String @unique
-
-  trainingMasterId String
-
-  createdById String
-
-  trainingDate DateTime
-
-  venue String?
-
-  trainerName String?
-
-  remarks String?
-
-  status String @default("SCHEDULED")
-
-  trainingMaster TrainingMaster @relation(fields: [trainingMasterId], references: [id])
-
-  createdBy User @relation("TrainingScheduleCreatedBy", fields: [createdById], references: [id])
-
-  departments TrainingDepartment[]
-
-  attendances TrainingAttendance[]
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-}
-
-//
-// ===================== TRAINING DEPARTMENT =====================
-//
-
-model TrainingDepartment {
-  id String @id @default(uuid())
-
-  trainingScheduleId String
-
-  departmentId String
-
-  trainingSchedule TrainingSchedule @relation(fields: [trainingScheduleId], references: [id])
-
-  department Department @relation(fields: [departmentId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  @@unique([trainingScheduleId, departmentId])
-}
-
-//
-// ===================== TRAINING ATTENDANCE =====================
-//
-
-model TrainingAttendance {
-  id String @id @default(uuid())
-
-  trainingScheduleId String
-  employeeId         String
-  markedById         String
-
-  applicable Boolean @default(false)
-  attended   Boolean @default(false)
-
-  remarks  String?
-  markedAt DateTime @default(now())
-
-  trainingSchedule TrainingSchedule @relation(fields: [trainingScheduleId], references: [id])
-
-  // FIXED: was User, now Employee
-  employee Employee @relation("TrainingEmployee", fields: [employeeId], references: [id])
-
-  markedBy User @relation("TrainingMarkedBy", fields: [markedById], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([trainingScheduleId, employeeId])
-}
-
-model Notification {
-  id String @id @default(uuid())
-
-  userId String?
-  user   User?   @relation("UserNotifications", fields: [userId], references: [id])
-
-  userName String?
-
-  title   String
-  message String
-
-  type String?
-
-  referenceId   String?
-  referenceType String?
-
-  isRead Boolean @default(false)
-
-  createdAt DateTime @default(now())
-
-  @@index([userId, isRead])
 }

@@ -10,6 +10,7 @@ import AuditInspection from "./pages/AuditInspection";
 import Findings from "./pages/Findings";
 import Training from "./pages/Training";
 import ChangePassword from "./pages/ChangePassword";
+import Users from "./pages/Users";
 
 import Layout from "./components/layout/Layout";
 
@@ -49,6 +50,26 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
+// ================= ADMIN ROUTE =================
+const AdminRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user?.mustChangePassword) {
+    return <Navigate to="/change-password" replace />;
+  }
+
+  if (user?.role !== "ADMIN") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+};
+
 //
 // ================= APP =================
 //
@@ -80,6 +101,15 @@ export default function App() {
         <Route path="audit-inspection" element={<AuditInspection />} />
         <Route path="findings" element={<Findings />} />
         <Route path="training" element={<Training />} />
+
+        <Route
+  path="users"
+  element={
+    <AdminRoute>
+      <Users />
+    </AdminRoute>
+  }
+/>
 
       </Route>
 

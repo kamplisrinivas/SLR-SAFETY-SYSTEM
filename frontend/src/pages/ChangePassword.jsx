@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import safetyImg from "../utils/safety.jpg";
+import safetyImg from "../utils/aus.jpg";
 
 export default function ChangePassword() {
 
@@ -18,12 +18,12 @@ export default function ChangePassword() {
     if (newPassword !== confirmPassword) {
       return alert("Passwords do not match");
     }
-
+ 
     try {
       const token = localStorage.getItem("token");
 
       await axios.post(
-        "http://192.168.11.38:5000/api/auth/change-password",
+        "http://192.168.1.19:5000/api/auth/change-password",
         {
           currentPassword,
           newPassword,

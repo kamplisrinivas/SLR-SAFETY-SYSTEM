@@ -42,7 +42,9 @@ app.use(
   cors({
     origin: [
       "http://localhost:5174",
-      "http://192.168.11.38:5174",
+      "http://192.168.1.19:5174",
+      "http://localhost:8081",
+      "http://192.168.1.19:8081",
     ],
     credentials: true,
   })

@@ -237,3 +237,50 @@
     height: 27px;
 }
 
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+  padding: 4px;
+
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+
+  color: #666;
+}
+
+.password-toggle:hover {
+  color: #222;
+}
+
+.login-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.login-logo img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+

@@ -10,6 +10,7 @@ const EMPTY = {
   category: "",
   investigationRequirement: "",
   locationId: "",
+  locationOther: "",
   eventDate: "",
   eventTime: "",
   hazardDetails: "",
@@ -19,6 +20,7 @@ const EMPTY = {
   departmentId: "",
   divisionId: "",
   sectionId: "",
+  sectionOther: "",
   severity: "",
   incidentPhotos: [],
   closurePhotos: [],
@@ -93,7 +95,33 @@ const closurePhotoRef = useRef(null);
   /* ============================= */
 
   useEffect(() => {
-    API.get("/departments").then((r) => setDepartments(r.data.data || []));
+    API.get("/divisions")
+  .then((r) => {
+    console.log("DIVISION API RESPONSE:", r.data);
+    console.log("DIVISION DATA:", r.data.data);
+    setDivisions(r.data.data || []);
+  })
+  .catch((err) => {
+    console.error(
+      "DIVISION API ERROR:",
+      err.response?.status,
+      err.response?.data || err.message
+    );
+    setDivisions([]);
+  });
+
+  API.get("/departments")
+  .then((r) => {
+    console.log("DEPARTMENT RESPONSE:", r.data);
+    console.log("DEPARTMENT DATA:", r.data.data);
+    console.log("FIRST DEPARTMENT:", r.data.data?.[0]);
+
+    setDepartments(r.data.data || []);
+  })
+  .catch((err) => {
+    console.error("DEPARTMENT ERROR:", err.response?.data || err);
+    setDepartments([]);
+  });
     API.get("/locations").then((r) => setLocations(r.data.data || []));
     API.get("/sections").then((r) => setSections(r.data.data || []));
     API.get("/divisions")
@@ -179,25 +207,42 @@ const closurePhotoRef = useRef(null);
 
 
   const validateStep = () => {
-    let err = {};
+  let err = {};
 
-    if (step === 0) {
-      if (!form.reportType) err.reportType = "Required";
-      if (!form.category) err.category = "Required";
-      if (!form.severity) err.severity = "Required";
+  if (step === 0) {
+    if (!form.reportType) {
+      err.reportType = "Required";
     }
 
-    if (step === 2) {
-      if (!form.hazardDetails) err.hazardDetails = "Required";
-
-      if (form.severity === "HIGH" && !form.investigationRequirement) {
-        err.investigationRequirement = "Investigation Required";
-      }
+    if (form.reportType && form.reportType !== "NEAR_MISS") {
+      err.reportType = "Only Near Miss reports can proceed.";
     }
 
-    setErrors(err);
-    return Object.keys(err).length === 0;
-  };
+    if (!form.category) {
+      err.category = "Required";
+    }
+
+    if (!form.severity) {
+      err.severity = "Required";
+    }
+  }
+
+  if (step === 2) {
+    if (!form.hazardDetails) {
+      err.hazardDetails = "Required";
+    }
+
+    if (
+      form.severity === "HIGH" &&
+      !form.investigationRequirement
+    ) {
+      err.investigationRequirement = "Investigation Required";
+    }
+  }
+
+  setErrors(err);
+  return Object.keys(err).length === 0;
+};
 
   const getSuggestion = () => {
     if (!form.hazardDetails) return "";
@@ -226,35 +271,48 @@ const closurePhotoRef = useRef(null);
     try {
       const formData = new FormData();
 
-      formData.append("reportType", form.reportType);
-      formData.append("category", form.category);
-      formData.append("investigationRequirement", form.investigationRequirement);
-      formData.append("locationId", form.locationId);
+formData.append("reportType", form.reportType);
+formData.append("category", form.category);
+formData.append(
+  "investigationRequirement",
+  form.investigationRequirement || ""
+);
 
-      const eventDateTime =
-        form.eventDate && form.eventTime ? `${form.eventDate}T${form.eventTime}:00` : "";
+formData.append("locationId", form.locationId);
+formData.append("locationOther", form.locationOther || "");
 
-      formData.append("eventDate", eventDateTime);
+const eventDateTime =
+  form.eventDate && form.eventTime
+    ? `${form.eventDate}T${form.eventTime}:00`
+    : "";
 
-      formData.append(
-        "causeDetails",
-        form.causeDetails === "Other" ? form.causeOther : form.causeDetails
-      );
+formData.append("eventDate", eventDateTime);
 
-      formData.append("hazardDetails", form.hazardDetails);
-      formData.append("preventionAction", form.preventionAction);
-      formData.append("departmentId", form.departmentId);
-      formData.append("sectionId", form.sectionId);
-      formData.append("divisionId", form.divisionId);
-      formData.append("severity", form.severity);
+formData.append(
+  "causeDetails",
+  form.causeDetails === "Other"
+    ? form.causeOther
+    : form.causeDetails
+);
 
-      (form.incidentPhotos || []).forEach((file) => {
-        formData.append("incidentPhotos", file);
-      });
+formData.append("hazardDetails", form.hazardDetails);
+formData.append("preventionAction", form.preventionAction);
 
-      (form.closurePhotos || []).forEach((file) => {
-        formData.append("closurePhotos", file);
-      });
+formData.append("departmentId", form.departmentId);
+
+formData.append("sectionId", form.sectionId || "");
+formData.append("sectionOther", form.sectionOther || "");
+
+formData.append("divisionId", form.divisionId || "");
+formData.append("severity", form.severity);
+
+(form.incidentPhotos || []).forEach((file) => {
+  formData.append("incidentPhotos", file);
+});
+
+(form.closurePhotos || []).forEach((file) => {
+  formData.append("closurePhotos", file);
+});
 
       await API.post("/near-miss", formData, {
         headers: { "Content-Type": "multipart/form-data" },
@@ -267,15 +325,24 @@ const closurePhotoRef = useRef(null);
         onSuccess && onSuccess();
       }, 900);
     } catch (err) {
-      alert(
-        err.response?.data?.message || JSON.stringify(err.response?.data) || err.message
-      );
-    } finally {
+  console.error("NEAR MISS ERROR:", err.response?.data);
+  console.error("STATUS:", err.response?.status);
+  console.error("REQUEST DATA:", err.config?.data);
+
+  alert(
+    err.response?.data?.message ||
+    JSON.stringify(err.response?.data) ||
+    err.message
+  );
+}finally {
       setSubmitting(false);
     }
   };
 
   const today = new Date().toISOString().split("T")[0];
+
+
+
 
   /* ============================= */
 
@@ -476,39 +543,89 @@ const closurePhotoRef = useRef(null);
 
                     <div className="nm-field">
                       <label>Department</label>
-                      <select name="departmentId" value={form.departmentId} onChange={handleChange}>
-                        <option value="">Select</option>
-                        {departments.map((d) => (
-                          <option key={d.id} value={d.id}>
-                            {d.name}
-                          </option>
-                        ))}
-                      </select>
+                      <select
+  name="departmentId"
+  value={form.departmentId}
+  onChange={handleChange}
+>
+  <option value="">Select Department</option>
+
+  {departments.map((d, index) => (
+    <option
+      key={d.id ?? index}
+      value={d.id}
+    >
+      {d.name ?? "NO NAME"}
+    </option>
+  ))}
+</select>
                     </div>
 
                     <div className="nm-field">
-                      <label>Location</label>
-                      <select name="locationId" value={form.locationId} onChange={handleChange}>
-                        <option value="">Select</option>
-                        {locations.map((l) => (
-                          <option key={l.id} value={l.id}>
-                            {l.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+  <label>Location</label>
+
+  <select
+    name="locationId"
+    value={form.locationId}
+    onChange={handleChange}
+  >
+    <option value="">Select</option>
+
+    <option value="OTHER">Other</option>
+
+    {locations.map((l) => (
+      <option key={l.id} value={l.id}>
+        {l.name}
+      </option>
+    ))}
+  </select>
+</div>
+
+{form.locationId === "OTHER" && (
+  <div className="nm-field">
+    <label>Specify Location</label>
+    <input
+      type="text"
+      name="locationOther"
+      value={form.locationOther}
+      onChange={handleChange}
+      placeholder="Enter location"
+    />
+  </div>
+)}
 
                     <div className="nm-field">
-                      <label>Section</label>
-                      <select name="sectionId" value={form.sectionId} onChange={handleChange}>
-                        <option value="">Select Section</option>
-                        {sections.map((section) => (
-                          <option key={section.id} value={section.id}>
-                            {section.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+  <label>Section</label>
+
+  <select
+    name="sectionId"
+    value={form.sectionId}
+    onChange={handleChange}
+  >
+    <option value="">Select Section</option>
+
+    <option value="OTHER">Other</option>
+
+    {sections.map((section) => (
+      <option key={section.id} value={section.id}>
+        {section.name}
+      </option>
+    ))}
+  </select>
+</div>
+
+{form.sectionId === "OTHER" && (
+  <div className="nm-field">
+    <label>Specify Section</label>
+    <input
+      type="text"
+      name="sectionOther"
+      value={form.sectionOther}
+      onChange={handleChange}
+      placeholder="Enter section"
+    />
+  </div>
+)}
                   </div>
                 </>
               )}
@@ -671,18 +788,14 @@ const closurePhotoRef = useRef(null);
 
                 {step < 2 ? (
                   <button
-                    type="button"
-                    className="nm-btn-primary"
-                    onClick={() => {
-                      if (!validateStep()) return;
+  type="button"
+  className="nm-btn-primary"
+  onClick={() => {
+    if (!validateStep()) return;
 
-                      if (step === 0 && form.reportType === "UNSAFE_CONDITION") {
-                        setStep(2);
-                      } else {
-                        setStep(step + 1);
-                      }
-                    }}
-                  >
+    setStep(step + 1);
+  }}
+>
                     Next
                   </button>
                 ) : (

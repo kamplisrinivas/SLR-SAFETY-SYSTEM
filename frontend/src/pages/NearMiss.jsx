@@ -643,12 +643,12 @@ const rejectNearMiss = async (id) => {
                     <td>
                       {r.incidentPhotos?.length ? (
                         <img
-                          src={`http://192.168.11.38:5000/${r.incidentPhotos[0]}`}
+                          src={`http://192.168.1.19:5000/${r.incidentPhotos[0]}`}
                           alt="Incident"
                           className="nm-photo"
                           onClick={() =>
                             window.open(
-                              `http://192.168.11.38:5000/${r.incidentPhotos[0]}`,
+                              `http://192.168.1.19:5000/${r.incidentPhotos[0]}`,
                               "_blank"
                             )
                           }
@@ -668,12 +668,12 @@ const rejectNearMiss = async (id) => {
                     <td>
                       {r.closurePhotos?.length ? (
                         <img
-                          src={`http://192.168.11.38:5000/${r.closurePhotos[0]}`}
+                          src={`http://192.168.1.19:5000/${r.closurePhotos[0]}`}
                           alt="Closure"
                           className="nm-photo"
                           onClick={() =>
                             window.open(
-                              `http://192.168.11.38:5000/${r.closurePhotos[0]}`,
+                              `http://192.168.1.19:5000/${r.closurePhotos[0]}`,
                               "_blank"
                             )
                           }
