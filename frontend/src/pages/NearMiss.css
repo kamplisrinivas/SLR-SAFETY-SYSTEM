@@ -1935,3 +1935,25 @@ body::before{
         transform: translateY(0);
     }
 }
+
+.my-reported-row {
+  background: #eff6ff !important;
+  border-left: 4px solid #2563eb;
+}
+
+.my-reported-row:hover {
+  background: #dbeafe !important;
+}
+
+.reported-by-you {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

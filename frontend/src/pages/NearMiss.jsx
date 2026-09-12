@@ -588,6 +588,7 @@ const rejectNearMiss = async (id) => {
           <table className="nm-table">
             <thead>
               <tr>
+                <th>Reported By</th>
               <th>Date</th>
               <th>Type</th>
               <th>Category</th>
@@ -625,7 +626,19 @@ const rejectNearMiss = async (id) => {
 
               {!loading &&
                 pagedRecords.map((r) => (
-                  <tr key={r.id || r._id}>
+                  <tr
+  key={r.id || r._id}
+  className={r.reportedById === loggedInUser?.id ? "my-reported-row" : ""}
+>
+                    <td>
+  {r.reportedById === loggedInUser?.id ? (
+    <span className="reported-by-you">
+      👤 Reported by You
+    </span>
+  ) : (
+    r.reportedBy?.name || "—"
+  )}
+</td>
                     <td>{fmtDate(r.eventDate)}</td>
                     <td>{REPORT_TYPE_LABEL[r.reportType] || r.reportType || "—"}</td>
                     <td>{r.category === "WORKPLACE" ? "Workplace" : r.category === "PROCESS_NEAR" ? "Process" : r.category || "—"}</td>
@@ -730,20 +743,21 @@ const rejectNearMiss = async (id) => {
     )}
 
   {/* EMPLOYEE / REPORTER / MANAGEMENT */}
-  {["EMPLOYEE", "REPORTER", "MANAGEMENT"].includes(loggedInUser?.role) &&
-    r.status !== "CLOSED" &&
-    r.status !== "UNDER_REVIEW" && (
-      <button
-        className="nm-btn-primary"
-        onClick={() => {
-          setSelectedNearMiss(r);
-          setShowRespondModal(true);
-        }}
-      >
-        Respond
-      </button>
-    )}
-
+  {/* RESPOND - Only concerned department users can respond */}
+{["EMPLOYEE", "REPORTER", "MANAGEMENT"].includes(loggedInUser?.role) &&
+  r.reportedById !== loggedInUser?.id &&
+  r.status !== "CLOSED" &&
+  r.status !== "UNDER_REVIEW" && (
+    <button
+      className="nm-btn-primary"
+      onClick={() => {
+        setSelectedNearMiss(r);
+        setShowRespondModal(true);
+      }}
+    >
+      Respond
+    </button>
+)}
   {/* CLOSED */}
   {r.status === "CLOSED" && (
     <span style={{ color: "green", fontWeight: 600 }}>

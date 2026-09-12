@@ -210,6 +210,16 @@ const closurePhotoRef = useRef(null);
   let err = {};
 
   if (step === 0) {
+
+    if (!form.eventDate) {
+  err.eventDate = "Event date is required";
+} else if (
+  form.eventDate < minDate ||
+  form.eventDate > maxDate
+) {
+  err.eventDate = "Event date must be within 3 days before today and 1 day after today.";
+}
+
     if (!form.reportType) {
       err.reportType = "Required";
     }
@@ -339,7 +349,27 @@ formData.append("severity", form.severity);
     }
   };
 
-  const today = new Date().toISOString().split("T")[0];
+  const formatDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+const currentDate = new Date();
+
+// 3 days before today
+const minEventDate = new Date(currentDate);
+minEventDate.setDate(currentDate.getDate() - 3);
+
+// 1 day after today
+const maxEventDate = new Date(currentDate);
+maxEventDate.setDate(currentDate.getDate() + 1);
+
+const today = formatDate(currentDate);
+const minDate = formatDate(minEventDate);
+const maxDate = formatDate(maxEventDate);
 
 
 
@@ -495,12 +525,18 @@ formData.append("severity", form.severity);
         <label>Date</label>
 
         <input
-          type="date"
-          name="eventDate"
-          value={form.eventDate}
-          onChange={handleChange}
-          min={today}
-        />
+  type="date"
+  name="eventDate"
+  value={form.eventDate}
+  onChange={handleChange}
+  min={minDate}
+  max={maxDate}
+/>
+{errors.eventDate && (
+  <small className="nm-error">
+    {errors.eventDate}
+  </small>
+)}
       </div>
 
       <div className="nm-field nm-date-field">

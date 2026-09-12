@@ -9,9 +9,34 @@ const {
 /* ============================= */
 
 const generateCaseNumber = async () => {
-  const count = await prisma.nearMiss.count();
-  return `NM-${String(count + 1).padStart(5, '0')}`;
+  const nearMisses = await prisma.nearMiss.findMany({
+    where: {
+      caseNumber: {
+        startsWith: "NM-",
+      },
+    },
+    select: {
+      caseNumber: true,
+    },
+  });
+
+  let maxNumber = 0;
+
+  for (const item of nearMisses) {
+    const match = item.caseNumber?.match(/^NM-(\d+)$/);
+
+    if (match) {
+      const number = Number(match[1]);
+
+      if (number > maxNumber) {
+        maxNumber = number;
+      }
+    }
+  }
+
+  return `NM-${String(maxNumber + 1).padStart(5, "0")}`;
 };
+
 
 // Notifications are matched by userName (via Employee), not a userId FK.
 // This resolves the canonical name for a given User the same way notification.controller.js does.
@@ -228,137 +253,175 @@ const notifyDepartment = async (
 /* ============================= */
 
 const createNearMiss = async (data, userId) => {
-  const caseNumber = await generateCaseNumber();
+  let nearMiss = null;
 
-  const nearMiss = await prisma.nearMiss.create({
-  data: {
-    caseNumber,
+  // Prevent case-number collisions from concurrent submissions
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const caseNumber = await generateCaseNumber();
 
-    reportType: data.reportType,
-    category: data.category || null,
-    investigationRequirement: data.investigationRequirement || null,
+    try {
+      nearMiss = await prisma.nearMiss.create({
+        data: {
+          caseNumber,
 
-    // Location
-    locationId:
-      data.locationId && data.locationId !== "OTHER"
-        ? data.locationId
-        : null,
+          reportType: data.reportType,
+          category: data.category || null,
+          investigationRequirement:
+            data.investigationRequirement || null,
 
-    locationOther:
-      data.locationId === "OTHER"
-        ? data.locationOther || null
-        : null,
+          // Location
+          locationId:
+            data.locationId && data.locationId !== "OTHER"
+              ? data.locationId
+              : null,
 
-    eventDate: new Date(data.eventDate),
+          locationOther:
+            data.locationId === "OTHER"
+              ? data.locationOther || null
+              : null,
 
-    hazardDetails: data.hazardDetails,
+          eventDate: new Date(data.eventDate),
 
-    causeDetails: data.causeDetails || null,
+          hazardDetails: data.hazardDetails,
 
-    preventionAction: data.preventionAction || null,
+          causeDetails: data.causeDetails || null,
 
-    departmentId: data.departmentId,
+          preventionAction: data.preventionAction || null,
 
-    // Section
-    sectionId:
-      data.sectionId && data.sectionId !== "OTHER"
-        ? data.sectionId
-        : null,
+          departmentId: data.departmentId,
 
-    sectionOther:
-      data.sectionId === "OTHER"
-        ? data.sectionOther || null
-        : null,
+          // Section
+          sectionId:
+            data.sectionId && data.sectionId !== "OTHER"
+              ? data.sectionId
+              : null,
 
-    // Division
-    divisionId:
-      data.divisionId && data.divisionId !== "OTHER"
-        ? data.divisionId
-        : null,
+          sectionOther:
+            data.sectionId === "OTHER"
+              ? data.sectionOther || null
+              : null,
 
-    severity: data.severity,
+          // Division
+          divisionId:
+            data.divisionId && data.divisionId !== "OTHER"
+              ? data.divisionId
+              : null,
 
-    incidentPhotos: data.incidentPhotos || [],
-    closurePhotos: data.closurePhotos || [],
+          severity: data.severity,
 
-    reportedById: userId,
-  },
-});
+          incidentPhotos: data.incidentPhotos || [],
+          closurePhotos: data.closurePhotos || [],
 
-  // Assign the auto-CAPA to a member of the affected department, fall back to the reporter
-  const DESIGNATIONS = [
-  "MANAGING DIRECTOR",
-  "VICE PRESIDENT",
-  "ASSISTANT VICE PRESIDENT",
-  "GENERAL MANAGER",
-  "SENIOR DEPUTY GENERAL MANAGER",
-  "SENIOR GENERAL MANAGER",
-  "SENIOR ASSISTANT GENERAL MANAGER",
-  "ASSISTANT GENERAL MANAGER",
-  "SENIOR MANAGER",
-  "DEPUTY MANAGER",
-  "MANAGER",
-  "CHIEF OPERATING OFFICER",
-  "DEPUTY GENERAL MANAGER",
-  "CHIEF FINANCE OFFICER",
-  "DEPUTY CFO",
-];
+          reportedById: userId,
+        },
+      });
 
-const employees = await prisma.employee.findMany({
-  where: {
-    departmentId: data.departmentId,
-    designation: {
-      in: DESIGNATIONS,
+      // Creation succeeded
+      break;
+    } catch (error) {
+      // Case number collision
+      if (
+        error.code === "P2002" &&
+        error.meta?.target?.includes("caseNumber")
+      ) {
+        console.warn(
+          `Near Miss case number collision. Retry ${attempt + 1}/10`
+        );
+
+        continue;
+      }
+
+      // Any other database error should immediately fail
+      throw error;
+    }
+  }
+
+  if (!nearMiss) {
+    const err = new Error(
+      "Unable to generate a unique Near Miss case number"
+    );
+
+    err.status = 500;
+    throw err;
+  }
+
+  // =====================================================
+  // AUTO-CAPA ASSIGNMENT
+  // =====================================================
+
+  const employees = await prisma.employee.findMany({
+    where: {
+      departmentId: data.departmentId,
+      designation: {
+        in: DESIGNATIONS,
+      },
     },
-  },
-  orderBy: {
-    designation: "asc",
-  },
-});
-
-const deptMember = await prisma.user.findFirst({
-  where: {
-    employeeId: {
-      in: employees.map((e) => e.employeeId),
+    orderBy: {
+      designation: "asc",
     },
-    isActive: true,
-  },
-});
+  });
+
+  const deptMember = await prisma.user.findFirst({
+    where: {
+      employeeId: {
+        in: employees.map((e) => e.employeeId),
+      },
+      isActive: true,
+    },
+  });
+
+  // =====================================================
+  // CREATE CAPA
+  // =====================================================
 
   const capa = await prisma.cAPA.create({
     data: {
       capaNumber: `CAPA-${Date.now()}`,
       nearMissId: nearMiss.id,
-      sourceType: 'NEAR_MISS',
+      sourceType: "NEAR_MISS",
       actionTitle: `Action for ${nearMiss.caseNumber}`,
       actionDescription: nearMiss.hazardDetails,
       assignedToId: deptMember?.id || userId,
-      dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      status: 'OPEN',
+      dueDate: new Date(
+        Date.now() + 7 * 24 * 60 * 60 * 1000
+      ),
+      status: "OPEN",
     },
   });
+
+  // =====================================================
+  // CAPA HISTORY
+  // =====================================================
 
   await prisma.cAPAHistory.create({
     data: {
       capaId: capa.id,
-      action: 'CREATED',
-      toStatus: 'OPEN',
+      action: "CREATED",
+      toStatus: "OPEN",
       comment: `Auto-created from Near Miss ${nearMiss.caseNumber}`,
       changedById: userId,
     },
   });
 
+  // =====================================================
+  // NOTIFICATIONS
+  // =====================================================
+
   await notifyDepartment(data.departmentId, {
-    title: 'New Near Miss Reported',
+    title: "New Near Miss Reported",
     message: `${nearMiss.caseNumber}: ${nearMiss.hazardDetails}. Please review and submit a corrective action.`,
     referenceId: nearMiss.id,
-    referenceType: 'NEAR_MISS',
+    referenceType: "NEAR_MISS",
   });
 
-  console.log('✅ CAPA created for NearMiss:', nearMiss.id);
+  console.log(
+    "CAPA created for NearMiss:",
+    nearMiss.id
+  );
 
   return nearMiss;
 };
+
 
 /* ============================= */
 /* GET SINGLE NEAR MISS */
@@ -412,35 +475,37 @@ const getAllNearMisses = async (query, user) => {
   ].includes(user.role);
 
   if (!isAdmin) {
-    let departmentId = user.departmentId;
+  let departmentId = user.departmentId;
 
-    // User may not have departmentId in JWT/database.
-    // Resolve it from Employee using employeeId.
-    if (!departmentId && user.employeeId) {
-      const employee = await prisma.employee.findUnique({
-        where: {
-          employeeId: user.employeeId,
-        },
-        select: {
-          departmentId: true,
-        },
-      });
+  if (!departmentId && user.employeeId) {
+    const employee = await prisma.employee.findUnique({
+      where: { employeeId: user.employeeId },
+      select: {
+        departmentId: true,
+      },
+    });
 
-      departmentId = employee?.departmentId;
-    }
-
-    if (departmentId) {
-      where.departmentId = departmentId;
-    } else {
-      console.log(
-        `⚠️ No department found for employee ${user.employeeId}`
-      );
-
-      // Don't query with departmentId: null.
-      // Employee has no department assigned.
-      where.reportedById = user.id;
-    }
+    departmentId = employee?.departmentId;
   }
+
+  if (departmentId) {
+    where.OR = [
+      // Concerned department can see it
+      {
+        departmentId: departmentId,
+      },
+
+      // Person who raised it can see it
+      {
+        reportedById: user.id,
+      },
+    ];
+  } else {
+    // If department is not mapped, user can still see
+    // the Near Misses raised by themselves
+    where.reportedById = user.id;
+  }
+}
 
   console.log("===== WHERE FILTER =====");
   console.log(where);
