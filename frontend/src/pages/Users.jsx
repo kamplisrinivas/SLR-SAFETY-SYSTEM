@@ -17,7 +17,7 @@ const Users = () => {
     const fetchUsers = async () => {
         try {
             const response = await axios.get(
-                "http://localhost:5000/api/auth/users",
+                "http://192.168.1.19:5000/api/auth/users",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -106,7 +106,7 @@ const Users = () => {
             setResetting(true);
 
             const response = await axios.put(
-                `http://localhost:5000/api/auth/users/${selectedUser.id}/reset-password`,
+                `http://192.168.1.19:5000/api/auth/users/${selectedUser.id}/reset-password`,
                 {
                     newPassword
                 },

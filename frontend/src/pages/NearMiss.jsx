@@ -10,7 +10,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Inbox,
+  Download,
 } from "lucide-react";
+
+import * as XLSX from "xlsx";
 import Nmf from "./Nmf";
 import "./NearMiss.css";
 import RespondModal from "./RespondModal";
@@ -264,10 +267,16 @@ export default function NearMiss() {
       if (filters.dateTo && new Date(r.eventDate) > new Date(filters.dateTo)) return false;
 
       if (filters.search) {
-        const q = filters.search.toLowerCase();
-        const haystack = `${r.hazardDetails || ""} ${r.causeDetails || ""}`.toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
+  const q = filters.search.toLowerCase().trim();
+
+  const haystack = `
+    ${r.hazardDetails || ""}
+    ${r.causeDetails || ""}
+    ${r.reportedBy?.name || ""}
+  `.toLowerCase();
+
+  if (!haystack.includes(q)) return false;
+}
 
       return true;
     });
@@ -285,6 +294,84 @@ export default function NearMiss() {
     setFilters(EMPTY_FILTERS);
     setPage(1);
   };
+
+
+  const exportToExcel = () => {
+  if (!filteredRecords.length) {
+    alert("No records available to export.");
+    return;
+  }
+
+  const excelData = filteredRecords.map((r) => ({
+    "Reported By": r.reportedBy?.name || "—",
+    "Reporter Department":
+      r.reportedBy?.department?.name ||
+      r.department?.name ||
+      departments.find(
+        (d) => String(d.id) === String(r.departmentId)
+      )?.name ||
+      "—",
+    "Event Date": r.eventDate
+      ? fmtDate(r.eventDate)
+      : "—",
+    "Report Type":
+      REPORT_TYPE_LABEL[r.reportType] || r.reportType || "—",
+    Category:
+      r.category === "WORKPLACE"
+        ? "Workplace"
+        : r.category === "PROCESS_NEAR"
+        ? "Process"
+        : r.category || "—",
+    Severity: r.severity || "—",
+    Department:
+      r.department?.name ||
+      departments.find(
+        (d) => String(d.id) === String(r.departmentId)
+      )?.name ||
+      r.departmentId ||
+      "—",
+    "Hazard Details": r.hazardDetails || "—",
+    "Cause Details": r.causeDetails || "—",
+    "Incident Photo": r.incidentPhotos?.[0] || "—",
+    "Corrective Action":
+      r.capas?.[0]?.actionDescription || "—",
+    "Corrective Photo": r.closurePhotos?.[0] || "—",
+    Status: r.status || "PENDING",
+    "Admin Review": r.capas?.[0]?.verificationNote || "—",
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(excelData);
+
+  worksheet["!cols"] = [
+    { wch: 22 },
+    { wch: 22 },
+    { wch: 16 },
+    { wch: 20 },
+    { wch: 18 },
+    { wch: 12 },
+    { wch: 22 },
+    { wch: 45 },
+    { wch: 40 },
+    { wch: 35 },
+    { wch: 40 },
+    { wch: 35 },
+    { wch: 18 },
+    { wch: 35 },
+  ];
+
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    "Near Miss Reports"
+  );
+
+  XLSX.writeFile(
+    workbook,
+    `Near_Miss_Reports_${formatDate(new Date())}.xlsx`
+  );
+};
 
   /* ============================= */
   /* CHART DATA */
@@ -431,10 +518,25 @@ const rejectNearMiss = async (id) => {
           </div>
         </div>
 
-        <button type="button" className="nm-btn-primary nm-add-btn" onClick={() => setShowForm(true)}>
-          <Plus size={18} />
-          Add Near Miss
-        </button>
+        <div className="nm-header-actions">
+  <button
+    type="button"
+    className="nm-btn-secondary nm-export-btn"
+    onClick={exportToExcel}
+  >
+    <Download size={18} />
+    Export Excel
+  </button>
+
+  <button
+    type="button"
+    className="nm-btn-primary nm-add-btn"
+    onClick={() => setShowForm(true)}
+  >
+    <Plus size={18} />
+    Add Near Miss
+  </button>
+</div>
       </div>
 
       {/* CHARTS */}
@@ -510,7 +612,7 @@ const rejectNearMiss = async (id) => {
               <Search size={14} />
               <input
                 type="text"
-                placeholder="Search hazard or cause..."
+                placeholder="Search Name,hazard or cause..."
                 value={filters.search}
                 onChange={(e) => updateFilter("search", e.target.value)}
               />
@@ -636,7 +738,15 @@ const rejectNearMiss = async (id) => {
       👤 Reported by You
     </span>
   ) : (
-    r.reportedBy?.name || "—"
+    <div className="reported-by-info">
+      <div className="reported-by-name">
+        {r.reportedBy?.name || "—"}
+      </div>
+
+      <small className="reported-by-department">
+        {r.reportedBy?.department?.name || "—"}
+      </small>
+    </div>
   )}
 </td>
                     <td>{fmtDate(r.eventDate)}</td>

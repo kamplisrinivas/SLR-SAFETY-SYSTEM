@@ -24,6 +24,7 @@
     "react-select": "^5.10.2",
     "react-toastify": "^11.1.0",
     "recharts": "^3.8.1",
+    "xlsx": "^0.18.5",
     "yup": "^1.7.1"
   },
   "devDependencies": {

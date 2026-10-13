@@ -433,7 +433,19 @@ const getNearMissById = async (id) => {
     include: {
       department: { select: { id: true, name: true } },
       location: { select: { id: true, name: true } },
-      reportedBy: { select: { id: true, name: true, employeeId: true } },
+      reportedBy: {
+  select: {
+    id: true,
+    name: true,
+    employeeId: true,
+    department: {
+      select: {
+        id: true,
+        name: true,
+      },
+    },
+  },
+},
       capas: true,
     },
   });
@@ -551,7 +563,10 @@ const getAllNearMisses = async (query, user) => {
     where,
   });
 
-  const data = await prisma.nearMiss.findMany({
+  let data;
+
+try {
+  data = await prisma.nearMiss.findMany({
     where,
     include: {
       department: {
@@ -560,22 +575,19 @@ const getAllNearMisses = async (query, user) => {
           name: true,
         },
       },
-
       location: {
         select: {
           id: true,
           name: true,
         },
       },
-
       reportedBy: {
         select: {
           id: true,
           name: true,
-          email: true,
+          employeeId: true,
         },
       },
-
       capas: {
         select: {
           id: true,
@@ -591,20 +603,71 @@ const getAllNearMisses = async (query, user) => {
         },
       },
     },
-
     skip: Number(skip),
     take: Number(limit),
     orderBy: {
       createdAt: "desc",
     },
   });
+} catch (error) {
+  console.error("GET ALL NEAR MISSES PRISMA ERROR:", error);
+  throw error;
+}
+
+
+// Get unique employee IDs of Near Miss reporters
+const employeeIds = [
+  ...new Set(
+    data
+      .map((record) => record.reportedBy?.employeeId)
+      .filter(Boolean)
+  ),
+];
+
+// Fetch each reporting employee's department
+const employees = await prisma.employee.findMany({
+  where: {
+    employeeId: {
+      in: employeeIds,
+    },
+  },
+  select: {
+    employeeId: true,
+    department: {
+      select: {
+        id: true,
+        name: true,
+      },
+    },
+  },
+});
+
+// Map employees by employeeId
+const employeeMap = new Map(
+  employees.map((employee) => [
+    employee.employeeId,
+    employee,
+  ])
+);
+
+// Attach the reporting employee's department
+const recordsWithReporterDepartment = data.map((record) => ({
+  ...record,
+  reportedBy: record.reportedBy
+    ? {
+        ...record.reportedBy,
+        department:
+          employeeMap.get(record.reportedBy.employeeId)?.department || null,
+      }
+    : null,
+}));
 
   return {
-    total,
-    page: Number(page),
-    limit: Number(limit),
-    data,
-  };
+  total,
+  page: Number(page),
+  limit: Number(limit),
+  data: recordsWithReporterDepartment,
+};
 };
 /* ============================= */
 /* STATS */
